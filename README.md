@@ -1,0 +1,50 @@
+# Feuerwehrseite Belgershain
+
+## Ausführung
+
+### Front-end
+
+Abhängigkeiten installieren:
+```bash
+npm install
+```
+
+Entwicklungs-Server starten:
+```bash
+npm run dev
+```
+
+### Back-end
+
+TODO
+
+## Konventionen
+
+- Variablennamen, Kommentare usw. werden soweit möglich in Deutsch geschrieben.
+- Funktionalität im Back-end wird mit Unit-Tests getestet.
+- Änderungen werden auf einem separatem git-Branch gemacht.
+    - Neuen Branch erstellen und auswählen:
+      ```bash
+      git checkout -b "feature/xyz"
+      ```
+    - Änderungen vornehmen.
+    - Änderungen committen (ggf. Warnungen für ignorierte Dateien ausschalten) und hochladen:
+      ```bash
+      git add *
+      (git config advice.addIgnoredFile false)
+      git commit -am "Commitnachricht"
+      git push
+      ```
+- Branches durchlaufen ein PR-Review auf GitHub bevor diese in `main` gemerged werden.
+
+## Software
+
+|Komponente|Verwendungszweck|
+|-|-|
+|Apache Maven|Back-end Paketverwaltung/Buildsystem|
+|Spring Boot|Back-end Framework|
+|JUnit|Back-end Testing Framework|
+|Lombok|Automatische Getter und Setter in Java|
+|npm|Front-end Paketverwaltung|
+|Vite|Front-end Buildsystem/Entwicklungs-Server|
+|Vue|Front-end Framework|
