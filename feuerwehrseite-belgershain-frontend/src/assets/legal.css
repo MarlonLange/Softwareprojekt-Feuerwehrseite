@@ -1,0 +1,51 @@
+.legal-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+.legal-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.legal-title h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.legal-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.legal-card h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+  color: #b00000;
+}
+
+.legal-card p {
+  line-height: 1.6;
+}
+
+.legal-card a,
+.legal-card a:visited {
+  color: #b00000;
+  text-decoration: none;
+}
+
+.legal-card a:hover {
+  text-decoration: underline;
+}
+
+.legal-card a:active {
+  color: #b00000;
+}
+
+.legal-list {
+  line-height: 1.7;
+}

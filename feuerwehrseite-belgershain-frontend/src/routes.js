@@ -4,6 +4,7 @@ import Dienstplan from './components/Einsatzabteilung/Dienstplan.vue'
 import Satzung from './components/Einsatzabteilung/Satzung.vue'
 import Kontakt from './components/Einsatzabteilung/Kontakt.vue'
 import Impressum from './components/Impressum.vue'
+import Datenschutzerklaerung from "./components/Datenschutzerklaerung.vue";
 
 export default [
   { path: '/', component: Start},
@@ -11,5 +12,6 @@ export default [
   {path: '/Einsatzabteilung/Satzung', component: Satzung },
   {path: '/Einsatzabteilung/Dienstplan', component: Dienstplan },
   {path: '/Einsatzabteilung/Kontakt', component: Kontakt},
-  {path: '/Impressum', component: Impressum}
+  {path: '/Impressum', component: Impressum},
+  {path: "/Datenschutzerklaerung", component: Datenschutzerklaerung}
 ]
