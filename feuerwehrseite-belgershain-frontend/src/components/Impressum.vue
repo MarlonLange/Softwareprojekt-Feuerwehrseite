@@ -1,4 +1,30 @@
+<script>
+</script>
+
+<script setup>
+import { strapi } from '@strapi/client';
+import { ref, onMounted } from "vue";
+
+const client = strapi({
+  baseURL: `${import.meta.env.VITE_STRAPI_URL}`,
+  auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
+});
+
+const impressum = ref(null);
+
+onMounted(async () => {
+  impressum.value = (await client.single('impressum').find()).data.Text;
+});
+</script>
+
 <template>
+  <div v-if="impressum">
+    <p>{{ impressum }}</p>
+  </div>
+</template>
+
+
+<!-- <template>
   <div class="legal-wrapper">
     <div class="legal-title">
       <h1>Impressum</h1>
@@ -45,7 +71,7 @@
       <p>Gegründet im Jahr 1927</p>
     </div>
   </div>
-</template>
+</template> -->
 
 <style scoped>
 @import "@/assets/legal.css";
