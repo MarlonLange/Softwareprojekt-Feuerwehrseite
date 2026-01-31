@@ -11,8 +11,15 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "Text": {
-      "type": "richtext"
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": false
+    },
+    "Textabschnitt": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": true
     }
   }
 }

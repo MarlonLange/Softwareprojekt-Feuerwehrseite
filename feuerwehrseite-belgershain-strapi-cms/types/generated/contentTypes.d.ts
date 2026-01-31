@@ -451,7 +451,14 @@ export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Text: Schema.Attribute.RichText;
+    Seitentitel: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      false
+    >;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      true
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

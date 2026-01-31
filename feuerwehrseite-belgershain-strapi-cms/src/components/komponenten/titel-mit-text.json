@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_titel_mit_texts",
+  "info": {
+    "displayName": "Titel-mit-Text"
+  },
+  "options": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Text": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}
