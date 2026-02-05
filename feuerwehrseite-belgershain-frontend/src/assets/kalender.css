@@ -1,0 +1,381 @@
+.kalender-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+/* ---------- Toolbar ---------- */
+.kalender-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.kalender-toolbar .nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.current-label {
+  min-width: 160px;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kalender-toolbar button {
+  padding: 0.4rem 0.6rem;
+}
+
+/* ---------- Month grid ---------- */
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* Tages-Zelle */
+.day-cell {
+  min-height: 6rem;
+  border-radius: 12px;
+  background: #fafafa;
+  padding: 0.5rem;
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.06);
+  overflow: visible;
+}
+
+.day-cell.empty {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.day-cell.today {
+  background: rgba(64, 158, 255, 0.14);
+  border: 1px solid rgba(64, 158, 255, 0.35);
+  box-shadow: 0 10px 24px rgba(64, 158, 255, 0.10);
+}
+
+.day-cell.weekend {
+  background: rgba(255, 159, 64, 0.14);
+  border: 1px solid rgba(255, 159, 64, 0.35);
+  box-shadow: 0 10px 24px rgba(255, 159, 64, 0.10);
+}
+
+.day-number {
+  font-size: 0.75rem;
+  color: #888;
+  user-select: none;
+}
+
+/* Event Chip: NICHT absolute! */
+.event-chip {
+  margin-top: 6px;
+  display: block;
+  padding: 6px 8px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  color: #fff;
+  cursor: pointer;
+  position: relative;
+  overflow: visible;
+  user-select: none;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+}
+
+/* Hover Preview (Desktop) */
+.event-preview {
+  display: none;
+}
+
+.event-chip:hover .event-preview {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 220px;
+  max-width: 260px;
+  background: #2b2b2b;
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  z-index: 50;
+  white-space: normal;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* kleines "Pfeilchen" */
+.event-chip:hover .event-preview::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+  background: #2b2b2b;
+  transform: rotate(45deg);
+}
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 999;
+}
+
+.modal-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 16px;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Views Buttons */
+.view-btn.active {
+  background-color: var(--el-color-primary);
+  color: white;
+  border-color: var(--el-color-primary);
+}
+
+/* ---------- Wochenansicht (Timeline) ---------- */
+.week-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 220px);
+}
+
+.week-timeline-head {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  background: #fbfbfb;
+}
+
+.week-timeline-corner {
+  height: 54px;
+}
+
+/* Desktop Spaltenbreite */
+:root {
+  --week-col: 160px;
+}
+
+.week-timeline-days {
+  display: grid;
+  grid-template-columns: repeat(7, var(--week-col));
+  width: calc(7 * var(--week-col));
+}
+
+.week-timeline-head .week-x-scroll{
+  width: calc(100% - var(--week-sbw, 0px));
+}
+
+.week-timeline-dayhead {
+  height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-left: 1px solid rgba(0,0,0,0.06);
+}
+
+.week-timeline-dayhead.today {
+  background: rgba(64, 158, 255, 0.08);
+}
+
+.week-timeline-dayhead.weekend {
+  background: rgba(255, 159, 64, 0.14);
+}
+
+.week-timeline-dayhead .dow {
+  font-weight: 700;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.week-timeline-dayhead .dom {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.week-timeline-body {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-items: stretch;
+  scrollbar-gutter: stable;
+}
+
+.week-timeline-body > .week-x-scroll {
+  align-self: stretch;
+  height: auto;
+  min-height: 100%;
+  display: block;
+}
+
+.week-timeline-hours {
+  height: auto;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  background: #fbfbfb;
+}
+
+.week-timeline-hours .hour {
+  height: 56px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  /*padding-top: 6px;*/
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.week-timeline-grid {
+  height: auto;
+  display: grid;
+  grid-template-columns: repeat(7, var(--week-col));
+  width: calc(7 * var(--week-col));
+}
+
+.week-x-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.week-timeline-daycol {
+  position: relative;
+  border-left: 1px solid rgba(0,0,0,0.06);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.00) 0px,
+      rgba(0,0,0,0.00) 55px,
+      rgba(0,0,0,0.08) 56px
+    );
+  box-sizing: border-box;
+}
+
+.week-timeline-daycol.today {
+  background:
+    linear-gradient(rgba(64, 158, 255, 0.05), rgba(64, 158, 255, 0.05)),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.00) 0px,
+      rgba(0,0,0,0) 55px,
+      rgba(0,0,0,0.08) 56px
+    );
+}
+
+.week-timeline-daycol.weekend {
+  background:
+    linear-gradient(rgba(255, 159, 64, 0.14), rgba(255, 159, 64, 0.14)),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.00) 0px,
+      rgba(0,0,0,0.00) 55px,
+      rgba(0,0,0,0.08) 56px
+    );
+}
+
+.week-timeline-daycol .hour-line {
+  height: auto;
+  border-bottom: 1px dashed rgba(0,0,0,0.06);
+  width: 100%;
+  box-sizing: border-box;
+  display: none;
+}
+
+.timeline-event {
+  box-sizing: border-box;
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  border-radius: 14px;
+  color: #fff;
+  padding: 8px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.timeline-event .event-preview {
+  display: none;
+}
+
+.timeline-event:hover .event-preview {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #2b2b2b;
+  padding: 10px 12px;
+  border-radius: 12px;
+  z-index: 60;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  white-space: normal;
+}
+
+/* Hinweiszeile (optional) */
+.week-swipe-hint {
+  display: none;
+  padding: 10px 12px;
+  font-size: 12px;
+  opacity: 0.7;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  :root { --week-col: 240px; }
+
+  .month-grid {
+    gap: 0.25rem;
+  }
+
+  .day-cell {
+    min-height: 4.8rem;
+    padding: 0.45rem;
+  }
+
+  .event-preview {
+    display: none !important; /* hover auf touch deaktivieren */
+  }
+
+  .week-timeline-days,
+  .week-timeline-grid {
+    grid-template-columns: repeat(7, minmax(240px, 1fr));
+    min-width: 1680px;
+  }
+
+  .week-swipe-hint {
+    display: block;
+  }
+
+  .current-label {
+    min-width: unset;
+    width: 100%;
+    text-align: left;
+  }
+}
