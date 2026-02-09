@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "impressums",
+  "info": {
+    "singularName": "impressum",
+    "pluralName": "impressums",
+    "displayName": "Impressum"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": false
+    },
+    "Textabschnitt": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": true
+    }
+  }
+}

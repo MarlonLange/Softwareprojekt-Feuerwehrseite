@@ -14,6 +14,14 @@ Entwicklungs-Server starten:
 npm run dev
 ```
 
+### Strapi CMS
+
+`.env`-Datei im Front-end Ordner duplizieren als `.env.local` im selben Verzeichnis.
+
+`.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden.
+
+Sonst gleich wie beim Front-end.
+
 ### Back-end
 
 TODO
@@ -48,3 +56,4 @@ TODO
 |npm|Front-end Paketverwaltung|
 |Vite|Front-end Buildsystem/Entwicklungs-Server|
 |Vue|Front-end Framework|
+|Strapi|Content Management System (CMS)|
