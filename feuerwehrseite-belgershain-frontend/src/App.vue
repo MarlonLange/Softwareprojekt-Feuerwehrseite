@@ -49,6 +49,7 @@ const props = defineProps({
         <el-menu-item index="3-3">Veranstaltungen</el-menu-item>
       </el-sub-menu>
       <el-menu-item index="4">Technik</el-menu-item>
+      <el-menu-item index="/Kalenderbereich/Kalender">Kalender</el-menu-item>
     </el-menu>
       </el-header>
       <el-main>
