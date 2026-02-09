@@ -134,20 +134,167 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.6);
+  background: rgba(10, 10, 10, 0.62);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 16px;
   z-index: 999;
+  backdrop-filter: blur(6px);
 }
 
 .modal-card {
+  position: relative;
   background: #fff;
-  padding: 1.5rem;
-  border-radius: 16px;
-  max-width: 420px;
-  width: 100%;
+  border-radius: 18px;
+  width: min(560px, 100%);
+  max-height: min(82vh, 720px);
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.25);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* farbiger Akzentstreifen */
+.modal-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 100%;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 12px 22px;
+}
+
+.modal-title-wrap {
+  min-width: 0;
+}
+
+.modal-title {
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.modal-sub {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: rgba(0,0,0,0.60);
+  font-size: 0.9rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  background: rgba(0,0,0,0.06);
+  color: rgba(0,0,0,0.70);
+}
+
+.dot {
+  opacity: 0.5;
+}
+
+.modal-close {
+  border: 0;
+  background: rgba(0,0,0,0.06);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.modal-close:hover {
+  background: rgba(0,0,0,0.10);
+  transform: translateY(-1px);
+}
+
+.modal-close:focus-visible,
+.modal-actions button:focus-visible,
+.event-chip:focus-visible,
+.timeline-event:focus-visible {
+  outline: 3px solid rgba(64,158,255,0.45);
+  outline-offset: 2px;
+}
+
+.modal-body {
+  padding: 0 18px 18px 22px;
+}
+
+.info-grid {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0 14px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.info-label {
+  font-size: 0.85rem;
+  color: rgba(0,0,0,0.55);
+  font-weight: 700;
+}
+
+.info-value {
+  font-size: 0.95rem;
+  color: rgba(0,0,0,0.80);
+  overflow-wrap: anywhere;
+}
+
+.desc {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(0,0,0,0.78);
+  background: rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.06);
+  padding: 12px 12px;
+  border-radius: 14px;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.modal-actions .primary {
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-weight: 800;
+  cursor: pointer;
+  background: var(--el-color-primary, #409EFF);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(64,158,255,0.25);
+}
+
+.modal-actions .primary:hover {
+  filter: brightness(0.98);
 }
 
 /* Views Buttons */
@@ -378,4 +525,78 @@
     width: 100%;
     text-align: left;
   }
+  
+  /*   Modal    */
+  .modal-card {
+    width: 100%;
+    max-height: 88vh;
+  }
+
+  .info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-head {
+    padding: 16px 14px 10px 18px;
+  }
+
+  .modal-body {
+    padding: 0 14px 14px 18px;
+  }
 }
+
+/* ---------- Ultra-compact / 500% Zoom ---------- */
+@media (max-width: 520px) {
+  .kalender-container {
+    padding: 10px;
+  }
+
+  .kalender-toolbar {
+    gap: 10px;
+  }
+
+  .kalender-toolbar .nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .kalender-toolbar button,
+  .kalender-toolbar select {
+    min-height: 44px;
+  }
+
+  .month-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .weekday {
+    display: none; 
+  }
+
+  .day-cell {
+    min-height: unset;
+    padding: 10px 10px;
+    border-radius: 16px;
+  }
+
+  .day-number {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: rgba(0,0,0,0.75);
+  }
+
+  .event-chip {
+    font-size: 0.92rem;
+    padding: 10px 12px;
+    border-radius: 14px;
+    margin-top: 10px;
+  }
+
+  :root { --week-col: 280px; }
+
+  .week-timeline-hours {
+    width: 74px;
+  }
+}
+

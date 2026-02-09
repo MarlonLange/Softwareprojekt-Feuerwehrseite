@@ -1,6 +1,11 @@
 <template>
   <div class="modal-backdrop" @click.self="$emit('close')">
-    <div class="modal-card">
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="`Termin: ${event.title}`"
+    >
       <div class="modal-head">
         <div class="modal-title-wrap">
           <div class="modal-title">{{ event.title }}</div>
@@ -11,7 +16,7 @@
           </div>
         </div>
 
-        <button class="modal-close" @click="$emit('close')" aria-label="Schließen">✕</button>
+        <button ref="closeBtn" class="modal-close" @click="$emit('close')" aria-label="Schließen">✕</button>
       </div>
 
       <div class="modal-body">
@@ -56,6 +61,9 @@ export default {
       if (e.key === "Escape") this.$emit("close");
     };
     window.addEventListener("keydown", this._onKey);
+    this.$nextTick(() => {
+      this.$refs.closeBtn?.focus?.();
+    });
   },
   beforeUnmount() {
     window.removeEventListener("keydown", this._onKey);
