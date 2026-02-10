@@ -43,6 +43,10 @@ TODO
       git commit -am "Commitnachricht"
       git push
       ```
+    - Branch zurück auf Main wechseln
+      ```bash
+      git checkout main
+      ```
 - Branches durchlaufen ein PR-Review auf GitHub bevor diese in `main` gemerged werden.
 
 ## Software
