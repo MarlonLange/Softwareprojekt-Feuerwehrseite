@@ -1,0 +1,66 @@
+{
+  "collectionName": "components_komponenten_dienstplaneintrags",
+  "info": {
+    "displayName": "Dienstplaneintrag"
+  },
+  "options": {},
+  "attributes": {
+    "Tag": {
+      "type": "enumeration",
+      "default": "Freitag",
+      "enum": [
+        "Montag",
+        "Dienstag",
+        "Mittwoch",
+        "Donnerstag",
+        "Freitag",
+        "Samstag",
+        "Sonntag"
+      ]
+    },
+    "Datum": {
+      "type": "date",
+      "required": true
+    },
+    "Thema": {
+      "type": "string",
+      "required": true
+    },
+    "Gruppe": {
+      "type": "string",
+      "default": "Alle",
+      "required": true
+    },
+    "Verantwortlicher": {
+      "type": "string"
+    },
+    "Von": {
+      "type": "time",
+      "required": true,
+      "default": "18:30:00.000"
+    },
+    "Bis": {
+      "type": "time",
+      "required": true,
+      "default": "20:45:00.000"
+    },
+    "Termintyp": {
+      "type": "enumeration",
+      "required": true,
+      "default": "Dienst",
+      "enum": [
+        "Dienst",
+        "Arbeitseinsatz",
+        "Weiterbildung",
+        "Veranstaltung",
+        "wichtiger Dienst/Sicherheitsbelehrung"
+      ]
+    },
+    "Intern": {
+      "type": "boolean",
+      "required": true,
+      "default": false
+    }
+  },
+  "config": {}
+}
