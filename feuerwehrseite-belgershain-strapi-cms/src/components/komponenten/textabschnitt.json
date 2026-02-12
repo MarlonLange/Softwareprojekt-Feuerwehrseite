@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_textabschnitts",
+  "info": {
+    "displayName": "Textabschnitt"
+  },
+  "options": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Text": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

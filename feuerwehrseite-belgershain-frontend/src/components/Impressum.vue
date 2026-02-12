@@ -1,13 +1,10 @@
-<script>
-</script>
-
 <script setup>
 // TODO: TypeScript-Datentypen benutzen
 import { strapi } from '@strapi/client';
 import { ref, onMounted } from "vue";
 
 const client = strapi({
-  baseURL: `${import.meta.env.VITE_STRAPI_URL}`,
+  baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
   auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
 });
 

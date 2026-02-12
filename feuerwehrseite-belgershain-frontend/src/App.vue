@@ -26,7 +26,6 @@ const props = defineProps({
       index="1"
       active-text-color="white">
         <template #title>Einsatzabteilung</template>
-        <el-menu-item index="/Einsatzabteilung/Satzung">Satzung</el-menu-item>
         <el-menu-item index="/Einsatzabteilung/Dienstplan">Dienstplan</el-menu-item>
         <el-menu-item index="/Einsatzabteilung/Kontakt">Kontakt</el-menu-item>
         <el-menu-item index="1-4">Einsatzchronik</el-menu-item>
@@ -44,7 +43,7 @@ const props = defineProps({
       index="3"
       active-text-color="white">
         <template #title>Förderverein</template>
-        <el-menu-item index="3-1">Satzung mit Antrag</el-menu-item>
+        <el-menu-item index="/Foerderverein/Satzung_Foerderverein">Satzung und Mitgliedsantrag</el-menu-item>
         <el-menu-item index="3-2">Aktuelle Projekte</el-menu-item>
         <el-menu-item index="3-3">Veranstaltungen</el-menu-item>
       </el-sub-menu>
@@ -58,18 +57,6 @@ const props = defineProps({
          </router-view>
         </el-card>
         </el-main>
-
-         <!-- 
-        <el-footer id="footer">
-          <div style="display: flex;flex-direction: row;justify-content: space-between;margin-bottom: 5px;">
-             <span>Weiteres von uns:</span>
-             <RouterLink to="/Impressum">Impressum</RouterLink>
-             <RouterLink to="/Datenschutzerklärung">Datenschutzerklärung</RouterLink>
-          </div>
-          <a href="https://www.instagram.com/feuerwehr_belgershain/" target="_blank">
-            <img src="./components/icons/instagram-brands.svg" alt="" width="50">
-          </img></a>
-        </el-footer>      -->
 
         <el-footer>
           <AppFooter />

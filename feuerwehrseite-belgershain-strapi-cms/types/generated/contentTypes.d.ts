@@ -430,6 +430,39 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiDatenschutzerklaerungDatenschutzerklaerung
+  extends Struct.SingleTypeSchema {
+  collectionName: 'datenschutzerklaerungs';
+  info: {
+    displayName: 'Datenschutzerkl\u00E4rung';
+    pluralName: 'datenschutzerklaerungs';
+    singularName: 'datenschutzerklaerung';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::datenschutzerklaerung.datenschutzerklaerung'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Seitentitel: Schema.Attribute.Component<'komponenten.titel-mit-text', true>;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      true
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
   collectionName: 'dienstplans';
   info: {
@@ -481,13 +514,53 @@ export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
       'api::impressum.impressum'
     > &
       Schema.Attribute.Private;
+    MitgliedsantragPDF: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
     publishedAt: Schema.Attribute.DateTime;
+    SatzungPDF: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
     Seitentitel: Schema.Attribute.Component<
       'komponenten.titel-mit-text',
       false
     >;
     Textabschnitt: Schema.Attribute.Component<
       'komponenten.titel-mit-text',
+      true
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
+  collectionName: 'satzungs';
+  info: {
+    displayName: 'Satzung';
+    pluralName: 'satzungs';
+    singularName: 'satzung';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::satzung.satzung'
+    > &
+      Schema.Attribute.Private;
+    MitgliedsantragPDF: Schema.Attribute.Media<'files'>;
+    publishedAt: Schema.Attribute.DateTime;
+    SatzungPDF: Schema.Attribute.Media<'files'>;
+    Seitentitel: Schema.Attribute.Component<'komponenten.titel-mit-text', true>;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.textabschnitt',
       true
     >;
     updatedAt: Schema.Attribute.DateTime;
@@ -1006,8 +1079,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
       'api::impressum.impressum': ApiImpressumImpressum;
+      'api::satzung.satzung': ApiSatzungSatzung;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
