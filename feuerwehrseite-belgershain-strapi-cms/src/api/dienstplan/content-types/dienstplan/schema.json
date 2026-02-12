@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dienstplans",
+  "info": {
+    "singularName": "dienstplan",
+    "pluralName": "dienstplans",
+    "displayName": "Dienstplan"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Dienstplaneintrag": {
+      "type": "component",
+      "component": "komponenten.dienstplaneintrag",
+      "repeatable": true
+    }
+  }
+}
