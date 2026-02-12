@@ -1,6 +1,3 @@
-<script>
-</script>
-
 <script setup>
 // TODO: TypeScript-Datentypen benutzen
 import { strapi } from '@strapi/client';
