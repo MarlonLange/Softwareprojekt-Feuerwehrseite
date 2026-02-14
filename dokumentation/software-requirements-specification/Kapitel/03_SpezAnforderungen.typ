@@ -201,6 +201,8 @@ Die Daten vom Kalender werden besonders häufig abgerufen. Wenn der Kalender abo
 
 Die Daten im Kalender und im Dienstplan lassen sich als folgende Entitäten abbilden ...
 
+#image("../images/ER.png")
+
 Um die Integrität der Daten zu schützen, müssen bei der Eingabe von Daten Validierungen geschehen, damit bestimmte Werte nicht Null sind oder es Dopplungen von Daten kommt.
 
 Eine Sicherung der Daten ist notwendig. Backups müssen in regelmäßigen Abständen, am besten täglich erstellt werden.
