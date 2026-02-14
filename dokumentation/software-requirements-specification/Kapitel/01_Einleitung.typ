@@ -26,27 +26,35 @@ Durch die Bereitstellung relevanter Informationen auf der Website können zusät
 
 #table(
   columns: 2,
- [FFW],[Freiwillige Feuerwehr],
- [SRS],[Software Requirements Specification],
- [CMS], [Content Management System],
- [API],[Application Programming Interface],
- [JSON], [JavaScript Object Notation],
- [REST], [Representational State Transfer],
-[HTTP(S)],[Hypertext Transfer Protocol (Secure)]
-
-
+  [API],      [Application Programming Interface],
+  [CDN],      [Content Delivery Network],
+  [CMS],      [Content Management System],
+  [CSS],      [Cascading Style Sheets],
+  [FFW],      [Freiwillige Feuerwehr],
+  [HSTS],     [HTTP Strict Transport Security],
+  [HTTP(S)],  [Hypertext Transfer Protocol (Secure)],
+  [JSON],     [JavaScript Object Notation],
+  [REST],     [Representational State Transfer],
+  [SRS],      [Software Requirements Specification],
+  [TCP],      [Transfer Control Protocol],
+  [TLS],      [Transport Layer Security],
+  [WCAG],     [Web Content Accessibility Guidelines],
 )
 
 == Referenzen
 
-IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications.
+- IEEE Std 830-1998, IEEE Recommended Practice for Software Requirements Specifications.
+- W3C Recommendation, Web Content Accessibility Guidelines (WCAG) 2.2
+- Digitale-Dienste-Gesetz (DDG) § 5 Allgemeine Informationspflichten
+- Art. 13 DSGVO Informationspflicht bei Erhebung von personenbezogenen Daten bei der betroffenen Person
+
+#pagebreak()
 
 == Überblick
-Es werden Schnittstellen, Einschränkungen, Zielgruppen und Abhängigkeiten der Website geklärt. Dabei werden auch die wichtigsten Funktionen beschrieben. Diese Funktionen werden dann nochmal genauer beschrieben. Dabei sollen die Eingaben, Verarbeitung und die letztlichen Ausgaben erklärt werden. Dabei muss auch geklärt werden, welche Anforderungen es zur Performance gibt und auch zu den Attributen  der Software wie zum Beispiel Sicherheit und Wartbarkeit.
+Es werden Schnittstellen, Einschränkungen, Zielgruppen und Abhängigkeiten der Website geklärt. Die wichtigsten Funktionen werden dann nochmal genauer beschrieben. Dabei sollen die Eingaben, Verarbeitung und die letztlichen Ausgaben erklärt werden. Dabei muss auch geklärt werden, welche Anforderungen es zur Performance gibt und auch zu den Attributen  der Software wie zum Beispiel Sicherheit und Wartbarkeit.
 
 #linebreak()
 
 Im zweiten Abschnitt geht es darum, welche Schnittstellen die Website nutzt und welche Abhängigkeiten es besitzt. Hier werden auch die Bedingungen genannt, die für das Betreiben der Website wichtig sind. Im dritten Abschnitt werden dann die Anforderungen und Funktionen gestellt, um daraus die Umsetzung zu planen.
-
 
 #pagebreak()

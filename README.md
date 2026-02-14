@@ -16,9 +16,11 @@ npm run dev
 
 ### Strapi CMS
 
-`.env`-Datei im Front-end Ordner duplizieren als `.env.local` im selben Verzeichnis.
+`.env`-Datei im Frontend-Ordner duplizieren als `.env.local` im selben Verzeichnis.
 
-`.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden.
+`.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden:
+- `VITE_STRAPI_URL=http://localhost:1337` (lokal)
+- `VITE_STRAPI_API_TOKEN` findet sich im CMS unter `Einstellungen > API-Tokens > Read-Only > View Token`, ggf. vorher neu generieren.
 
 Sonst gleich wie beim Front-end.
 
@@ -46,6 +48,10 @@ TODO
     - Branch zurück auf Main wechseln
       ```bash
       git checkout main
+      ```
+    - Neue Änderungen von GitHub herunterladen
+      ```bash
+      git pull
       ```
 - Branches durchlaufen ein PR-Review auf GitHub bevor diese in `main` gemerged werden.
 
