@@ -135,11 +135,63 @@
 import KalenderToolbar from "./KalenderToolbar.vue";
 import KalenderEventModal from "./KalenderEventModal.vue";
 import "@/assets/kalender.css";
+import { strapi } from '@strapi/client';
+import { ref, onMounted } from "vue";    
 
 export default {
   components: { KalenderToolbar, KalenderEventModal },
 
   data() {
+    const client = strapi({
+      baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
+      auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
+    });
+
+    const events = ref([]);
+
+    onMounted(async () => {
+      let dienstplaene = (await client.collection('dienstplans').find({
+        populate: "*",
+      }));
+
+      /*
+      Bis: "20:45:00.000"
+      Datum: "2026-02-05"
+      Gruppe: "Alle"
+      Intern: false
+      Tag: "Donnerstag"
+      Termintyp: "Dienst"
+      Thema: "Dienstabend"
+      Verantwortlicher: null
+      Von: "18:30:00.000"
+      id: 4
+      */
+
+      const color_scheme = {
+        "Dienst": "#e53935",
+        "Arbeitseinsatz": "#1e88e5",
+        "Weiterbildung": "#1e88e5",
+        "Veranstaltung": "#1e88e5",
+        "wichtiger Dienst/Sicherheitsbelehrung": "#1e88e5",
+      }
+
+      for (let dienstplan of dienstplaene.data) {
+        for (let eintrag of dienstplan.Dienstplaneintrag) {
+          events.value.push({
+            id: eintrag.id,
+            title: eintrag.Thema,
+            date: eintrag.Datum,
+            time: eintrag.Von.split(":").slice(0, 2).join(":"),
+            endTime: eintrag.Bis.split(":").slice(0, 2).join(":"),
+            location: "TODO",
+            description: "Regulärer Dienstabend.",
+            category: eintrag.Termintyp,
+            color: color_scheme[eintrag.Termintyp],
+          })
+        }
+      }
+    });
+
     return {
       view: "month",
       currentDate: new Date(),
@@ -160,7 +212,7 @@ export default {
       weekFocusEndHour: 20,
 
       // 🔴 Später aus DB/API laden
-      events: [
+      events: events /* [
         {
           id: 1,
           title: "Dienstabend",
@@ -183,7 +235,7 @@ export default {
           category: "Übung",
           color: "#1e88e5",
         },
-      ],
+      ], */
     };
   },
 
