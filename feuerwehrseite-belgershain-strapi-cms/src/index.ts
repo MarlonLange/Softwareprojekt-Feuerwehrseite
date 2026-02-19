@@ -1,4 +1,22 @@
 import type { Core } from '@strapi/strapi';
+import type { UID } from '@strapi/types'
+import { Input } from '@strapi/types/dist/modules/documents/params/data';
+
+async function single_type_fixture_laden<T extends UID.ContentType>(api_endpunkt: T, objekt: Input<T>) {
+  const existing = (await strapi.db.query(api_endpunkt).count()) > 0;
+  if (!existing) {
+    console.log("INFO: " + api_endpunkt + " geladen.");
+    const doc_service = strapi.documents(api_endpunkt);
+    const doc = await doc_service.create({ 
+      data: objekt,
+    });
+    if ("publish" in doc_service) {
+      await (doc_service as typeof doc_service & { publish: (params: { documentId: string }) => Promise<any>; }).publish({
+          documentId: doc.documentId,
+      });
+    }
+  }
+}
 
 export default {
   /**
@@ -17,9 +35,7 @@ export default {
    * run jobs, or perform some special logic.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    const impressum_api = "api::impressum.impressum";
-    const impressum =
-    {
+    single_type_fixture_laden("api::impressum.impressum", {
       Seitentitel: {
         Text: "Angaben gemäß § 5 TMG",
         Titel: "Impressum",
@@ -46,23 +62,9 @@ export default {
           Titel: "Gründung",
         },
       ],
-      publishedAt: new Date(),
-    };
+    });
 
-    const existing = (await strapi.db.query(impressum_api).count()) > 0;
-    if (!existing) {
-      console.log("INFO: Impressum geladen");
-      const doc = await strapi.documents(impressum_api).create({ 
-        data: impressum,
-      });
-      await strapi.documents(impressum_api).publish({
-        documentId: doc.documentId
-      });
-    }
-
-    const datenschutzerklaerungs_api = "api::datenschutzerklaerung.datenschutzerklaerung";
-    const datenschutzerklaerungs =
-    {
+    single_type_fixture_laden("api::datenschutzerklaerung.datenschutzerklaerung", {
       Seitentitel: [{
         Text: "Informationen gemäß Art. 13 DSGVO",
         Titel: "Datenschutzerklärung",
@@ -109,23 +111,9 @@ export default {
           Text: "Betroffene Personen haben das Recht, sich bei einer Datenschutzaufsichtsbehörde zu beschweren.",
         },
       ],
-      publishedAt: new Date(),
-    };
+    });
 
-    const existing2 = (await strapi.db.query(datenschutzerklaerungs_api).count()) > 0;
-    if (!existing2) {
-      console.log("INFO: Datenschutzerklärung geladen");
-      const doc = await strapi.documents(datenschutzerklaerungs_api).create({ 
-        data: datenschutzerklaerungs,
-      });
-      await strapi.documents(datenschutzerklaerungs_api).publish({
-        documentId: doc.documentId
-      });
-    }
-
-    const satzung_api = "api::satzung.satzung";
-    const satzung =
-    {
+    single_type_fixture_laden("api::satzung.satzung", {
       Seitentitel: [{
         Titel: "Satzung und Mitgliedsantrag",
       }],
@@ -133,18 +121,6 @@ export default {
         {
         },
       ],
-      publishedAt: new Date(),
-    };
-
-    const existing3 = (await strapi.db.query(satzung_api).count()) > 0;
-    if (!existing3) {
-      console.log("INFO: Satzung geladen");
-      const doc = await strapi.documents(satzung_api).create({ 
-        data: satzung,
-      });
-      await strapi.documents(satzung_api).publish({
-        documentId: doc.documentId
-      });
-    }
+    });
   },
 };
