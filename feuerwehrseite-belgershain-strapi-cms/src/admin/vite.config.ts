@@ -1,3 +1,4 @@
+import test from 'node:test';
 import { mergeConfig, type UserConfig } from 'vite';
 
 export default (config: UserConfig) => {
@@ -10,3 +11,5 @@ export default (config: UserConfig) => {
     },
   });
 };
+
+test('it should work', async () => {})
