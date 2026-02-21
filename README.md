@@ -16,8 +16,6 @@ npm run dev
 
 ### Strapi CMS
 
-`.env.example`-Datei im CMS-Ordner duplizieren als `.env` im selben Verzeichnis.
-
 `.env`-Datei im Frontend-Ordner duplizieren als `.env.local` im selben Verzeichnis.
 
 `.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden:
@@ -35,7 +33,7 @@ TODO
 - Variablennamen, Kommentare usw. werden soweit möglich in Deutsch geschrieben.
 - Funktionalität im Back-end wird mit Unit-Tests getestet.
 - Änderungen werden auf einem separatem git-Branch gemacht.
-    - Neuen Branch erstellen und auswählen:y
+    - Neuen Branch erstellen und auswählen:
       ```bash
       git checkout -b "feature/xyz"
       ```
