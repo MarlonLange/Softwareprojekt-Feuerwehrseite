@@ -58,19 +58,7 @@ const props = defineProps({
          </router-view>
         </el-card>
         </el-main>
-
-         <!-- 
-        <el-footer id="footer">
-          <div style="display: flex;flex-direction: row;justify-content: space-between;margin-bottom: 5px;">
-             <span>Weiteres von uns:</span>
-             <RouterLink to="/Impressum">Impressum</RouterLink>
-             <RouterLink to="/Datenschutzerklärung">Datenschutzerklärung</RouterLink>
-          </div>
-          <a href="https://www.instagram.com/feuerwehr_belgershain/" target="_blank">
-            <img src="./components/icons/instagram-brands.svg" alt="" width="50">
-          </img></a>
-        </el-footer>      -->
-
+        
         <el-footer>
           <AppFooter />
         </el-footer>
