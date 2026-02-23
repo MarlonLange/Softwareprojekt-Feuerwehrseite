@@ -46,7 +46,7 @@ const props = defineProps({
       index="3"
       active-text-color="white">
         <template #title>Förderverein</template>
-        <el-menu-item index="/Foerderverein/Satzung_Foerderverein">Satzung und Mitgliedsantrag</el-menu-item>
+        <el-menu-item index="/foerderverein/satzung">Satzung und Mitgliedsantrag</el-menu-item>
         <el-menu-item index="3-2">Aktuelle Projekte</el-menu-item>
         <el-menu-item index="3-3">Veranstaltungen</el-menu-item>
       </el-sub-menu>
