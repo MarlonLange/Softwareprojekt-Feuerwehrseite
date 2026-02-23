@@ -82,7 +82,7 @@ const props = defineProps({
          </router-view>
         </el-card>
         </el-main>
-
+        
         <el-footer>
           <AppFooter />
         </el-footer>
