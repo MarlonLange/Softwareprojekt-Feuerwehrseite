@@ -28,7 +28,6 @@ const props = defineProps({
       index="1"
       active-text-color="white">
         <template #title>Einsatzabteilung</template>
-        <el-menu-item index="/einsatzabteilung/satzung">Satzung</el-menu-item>
         <el-menu-item index="/einsatzabteilung/dienstplan">Dienstplan</el-menu-item>
         <el-menu-item index="/einsatzabteilung/kontakt">Kontakt</el-menu-item>
         <el-menu-item index="1-4">Einsatzchronik</el-menu-item>
