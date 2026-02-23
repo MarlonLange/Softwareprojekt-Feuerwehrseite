@@ -132,8 +132,8 @@
 </template>
 
 <script>
-import KalenderToolbar from "./KalenderToolbar.vue";
-import KalenderEventModal from "./KalenderEventModal.vue";
+import KalenderToolbar from "./kalendertoolbar.vue";
+import KalenderEventModal from "./kalendereventmodal.vue";
 import "@/assets/kalender.css";
 
 export default {

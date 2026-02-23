@@ -28,9 +28,9 @@ const props = defineProps({
       index="1"
       active-text-color="white">
         <template #title>Einsatzabteilung</template>
-        <el-menu-item index="/Einsatzabteilung/Satzung">Satzung</el-menu-item>
-        <el-menu-item index="/Einsatzabteilung/Dienstplan">Dienstplan</el-menu-item>
-        <el-menu-item index="/Einsatzabteilung/Kontakt">Kontakt</el-menu-item>
+        <el-menu-item index="/einsatzabteilung/satzung">Satzung</el-menu-item>
+        <el-menu-item index="/einsatzabteilung/dienstplan">Dienstplan</el-menu-item>
+        <el-menu-item index="/einsatzabteilung/kontakt">Kontakt</el-menu-item>
         <el-menu-item index="1-4">Einsatzchronik</el-menu-item>
         <el-menu-item index="1-5">Aktuelles</el-menu-item>
       </el-sub-menu>
@@ -51,7 +51,7 @@ const props = defineProps({
         <el-menu-item index="3-3">Veranstaltungen</el-menu-item>
       </el-sub-menu>
       <el-menu-item index="4">Technik</el-menu-item>
-      <el-menu-item index="/Kalenderbereich/Kalender" class="calendar-item" aria-label="Kalender">
+      <el-menu-item index="/kalenderbereich/kalender" class="calendar-item" aria-label="Kalender">
         <svg
           class="menu-icon"
           xmlns="http://www.w3.org/2000/svg"
