@@ -47,6 +47,17 @@ export interface KomponentenDienstplaneintrag extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenTextabschnitt extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_textabschnitts';
+  info: {
+    displayName: 'Textabschnitt';
+  };
+  attributes: {
+    Text: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
+  };
+}
+
 export interface KomponentenTitelMitText extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_titel_mit_texts';
   info: {
@@ -62,6 +73,7 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
+      'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;
     }
   }

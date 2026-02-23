@@ -16,9 +16,13 @@ npm run dev
 
 ### Strapi CMS
 
-`.env`-Datei im Front-end Ordner duplizieren als `.env.local` im selben Verzeichnis.
+`.env.example`-Datei im CMS-Ordner duplizieren als `.env` im selben Verzeichnis.
 
-`.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden.
+`.env`-Datei im Frontend-Ordner duplizieren als `.env.local` im selben Verzeichnis.
+
+`.env.local` (**wichtig**: nicht `.env`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden:
+- `VITE_STRAPI_URL=http://localhost:1337` (lokal)
+- `VITE_STRAPI_API_TOKEN` findet sich im CMS unter `Einstellungen > API-Tokens > Read-Only > View Token`, ggf. vorher neu generieren.
 
 Sonst gleich wie beim Front-end.
 
@@ -31,7 +35,7 @@ TODO
 - Variablennamen, Kommentare usw. werden soweit möglich in Deutsch geschrieben.
 - Funktionalität im Back-end wird mit Unit-Tests getestet.
 - Änderungen werden auf einem separatem git-Branch gemacht.
-    - Neuen Branch erstellen und auswählen:
+    - Neuen Branch erstellen und auswählen:y
       ```bash
       git checkout -b "feature/xyz"
       ```
@@ -46,6 +50,10 @@ TODO
     - Branch zurück auf Main wechseln
       ```bash
       git checkout main
+      ```
+    - Neue Änderungen von GitHub herunterladen
+      ```bash
+      git pull
       ```
 - Branches durchlaufen ein PR-Review auf GitHub bevor diese in `main` gemerged werden.
 

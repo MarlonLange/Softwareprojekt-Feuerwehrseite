@@ -1,0 +1,25 @@
+{
+  "kind": "singleType",
+  "collectionName": "datenschutzerklaerungs",
+  "info": {
+    "singularName": "datenschutzerklaerung",
+    "pluralName": "datenschutzerklaerungs",
+    "displayName": "Datenschutzerklärung"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": true
+    },
+    "Textabschnitt": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": true
+    }
+  }
+}
