@@ -7,8 +7,8 @@
       </div>
 
       <div class="footer-links">
-        <RouterLink to="/Impressum">Impressum</RouterLink>
-        <RouterLink to="/Datenschutzerklaerung">Datenschutz</RouterLink>
+        <RouterLink to="/impressum">Impressum</RouterLink>
+        <RouterLink to="/datenschutzerklaerung">Datenschutz</RouterLink>
       </div>
 
       <div class="footer-social">
