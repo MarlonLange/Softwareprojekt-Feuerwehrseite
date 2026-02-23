@@ -51,7 +51,7 @@ const props = defineProps({
         <el-menu-item index="3-3">Veranstaltungen</el-menu-item>
       </el-sub-menu>
       <el-menu-item index="4">Technik</el-menu-item>
-      <el-menu-item index="/Kalenderbereich/Kalender" class="calendar-item">
+      <el-menu-item index="/Kalenderbereich/Kalender" class="calendar-item" aria-label="Kalender">
         <svg
           class="menu-icon"
           xmlns="http://www.w3.org/2000/svg"
