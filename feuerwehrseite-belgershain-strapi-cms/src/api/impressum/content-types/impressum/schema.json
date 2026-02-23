@@ -20,6 +20,26 @@
       "type": "component",
       "component": "komponenten.titel-mit-text",
       "repeatable": true
+    },
+    "SatzungPDF": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "MitgliedsantragPDF": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
     }
   }
 }

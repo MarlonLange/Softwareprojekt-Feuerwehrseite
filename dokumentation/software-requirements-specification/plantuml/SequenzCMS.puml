@@ -1,0 +1,19 @@
+@startuml
+
+database    Datenbank
+participant CMS
+participant Webserver
+participant Client
+
+Webserver            <- Client    : HTTP(S)-Request
+Webserver            -> Client    : HTTP(S)-Response (HTML, CSS, JS)
+Client -> Client : Darstellung statischer Inhalte,\nAusführung JavaScript
+Webserver            <- Client    : REST-Request
+CMS                  <- Webserver : REST-Request
+Datenbank            <- CMS       : SQL-Abfrage
+Datenbank            -> CMS       : Abfrageergebnis
+CMS                  -> Webserver : REST-Response
+Webserver            -> Client    : REST-Response
+Client -> Client : Darstellung dynamischer Inhalte
+
+@enduml

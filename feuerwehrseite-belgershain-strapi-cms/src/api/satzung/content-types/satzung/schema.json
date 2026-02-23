@@ -1,0 +1,39 @@
+{
+  "kind": "singleType",
+  "collectionName": "satzungs",
+  "info": {
+    "singularName": "satzung",
+    "pluralName": "satzungs",
+    "displayName": "Satzung"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": true
+    },
+    "Textabschnitt": {
+      "type": "component",
+      "component": "komponenten.textabschnitt",
+      "repeatable": true
+    },
+    "SatzungPDF": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "MitgliedsantragPDF": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    }
+  }
+}
