@@ -1,5 +1,5 @@
 <script setup>
-import AppFooter from "@/AppFooter.vue"
+import appFooter from "@/appFooter.vue"
 const props = defineProps({
 })
 </script>
@@ -84,7 +84,7 @@ const props = defineProps({
         </el-main>
         
         <el-footer>
-          <AppFooter />
+          <appFooter />
         </el-footer>
 
     </el-container>
