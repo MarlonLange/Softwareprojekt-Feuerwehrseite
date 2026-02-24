@@ -132,14 +132,14 @@
 </template>
 
 <script>
-import KalenderToolbar from "./KalenderToolbar.vue";
-import KalenderEventModal from "./KalenderEventModal.vue";
+import kalenderToolbar from "./kalenderToolbar.vue";
+import kalenderEventModal from "./kalenderEventModal.vue";
 import "@/assets/kalender.css";
 import { strapi } from '@strapi/client';
 import { ref, onMounted } from "vue";    
 
 export default {
-  components: { KalenderToolbar, KalenderEventModal },
+  components: { kalenderToolbar, kalenderEventModal },
 
   data() {
     const client = strapi({
