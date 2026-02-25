@@ -2,6 +2,7 @@ import type { Core } from '@strapi/strapi';
 import type { UID } from '@strapi/types';
 import { Input } from '@strapi/types/dist/modules/documents/params/data';
 
+export async function single_type_fixture_laden<T extends UID.ContentType>(api_endpunkt: T, objekt: Input<T>) {
 async function single_type_fixture_laden<T extends UID.ContentType>(
   api_endpunkt: T,
   objekt: Input<T>
@@ -24,6 +25,8 @@ async function single_type_fixture_laden<T extends UID.ContentType>(
     }
   }
 }
+
+// Die Funktionen von Strapi selbst werden beim Testen ignoriert
 
 export default {
     /**
@@ -211,4 +214,6 @@ export default {
       Textabschnitt_22: "Das 85-jährige Jubiläum wurde mit der ganzen Gemeinde gefeiert."
     });
   },
+};
+/* v8 ignore stop */
 };  

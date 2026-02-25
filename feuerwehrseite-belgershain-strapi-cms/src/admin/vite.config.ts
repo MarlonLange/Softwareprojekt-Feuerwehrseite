@@ -8,5 +8,20 @@ export default (config: UserConfig) => {
         '@': '/src',
       },
     },
+    test: {
+      watch: false,
+      coverage: {
+        provider: 'v8',
+        reporter: ['text', 'html', 'lcov'],
+        reportOnFailure: true,
+
+        all: true,
+
+        thresholds: {
+          branches: 90,
+          functions: 90,
+        },
+      }
+    }
   });
 };
