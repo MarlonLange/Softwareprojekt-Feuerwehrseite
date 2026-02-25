@@ -10,6 +10,8 @@
       :year="year"
       :view="view"
       :calendarWeek="calendarWeek"
+      :isMobile="isMobile"
+      :allowWeek="!isMobile"
       @prev="prev"
       @next="next"
       @today="goToday"
@@ -17,106 +19,155 @@
       @changeDate="setDate"
     />
 
-    <!-- MONATSANSICHT -->
-    <div v-if="view === 'month'" class="month-grid">
+    <!-- MONTH (DESKTOP/TABLET): classic 7-column grid -->
+    <div v-if="view === 'month' && !isMobile" class="month-grid" role="grid" aria-label="Monatsansicht">
       <div
         class="weekday"
         v-for="(d, idx) in weekdays"
         :key="d"
         :class="{ weekend: idx >= 5 }"
-      > {{ d }}
+        role="columnheader"
+      >
+        {{ d }}
       </div>
-
 
       <div
         v-for="day in days"
         :key="day.date"
         class="day-cell"
         :class="{ empty: day.empty, today: day.isToday, weekend: day.isWeekend }"
+        role="gridcell"
       >
         <template v-if="!day.empty">
           <span class="day-number">{{ day.day }}</span>
 
-          <div
+          <!-- Use native buttons for keyboard + touch correctness -->
+          <button
             v-for="event in day.events"
             :key="event.id"
+            type="button"
             class="event-chip"
-            :style="{ background: event.color }"
+            :style="{ background: event.color || 'var(--kal-primary)' }"
+            :aria-label="eventAriaLabel(event)"
             @click="openEvent(event)"
           >
             {{ event.title }}
 
             <div class="event-preview">
-              {{ event.time }}<span v-if="event.endTime">–{{ event.endTime }}</span>
-              · {{ event.location }}
+              {{ event.time || '—' }}<span v-if="event.endTime">–{{ event.endTime }}</span>
+              <span v-if="event.location"> · {{ event.location }}</span>
             </div>
-          </div>
+          </button>
         </template>
       </div>
     </div>
 
-    <!-- WOCHENANSICHT (TIMELINE) -->
-    <div v-if="view === 'week'" class="week-timeline-wrap">
-      <div class="week-timeline-head">
-      <div class="week-timeline-corner"></div>
+    <!-- MONTH (MOBILE): agenda (days-with-events only) -->
+    <div v-if="view === 'month' && isMobile" class="agenda-wrap" aria-label="Monatstermine">
+      <div v-if="isLoading" class="agenda-empty">Lade Termine…</div>
+      <div v-else-if="loadError" class="agenda-empty">{{ loadError }}</div>
 
-      <!-- gemeinsamer X-Scroller -->
-      <div class="week-x-scroll" ref="weekXScroll" @scroll="syncWeekXScrollHead">
-        <div class="week-timeline-days">
-          <div
-            class="week-timeline-dayhead"
-            v-for="d in weekDaysComputed"
-            :key="d.date"
-            :class="{ today: d.isToday, weekend: d.isWeekend }"
+      <template v-else>
+        <section
+          v-for="d in monthAgenda"
+          :key="d.date"
+          class="agenda-day"
+          :class="{ today: d.isToday, weekend: d.isWeekend }"
+        >
+          <header class="agenda-day-head">
+            <div class="agenda-day-title">{{ d.pretty }}</div>
+            <div class="agenda-day-sub">{{ d.weekday }}</div>
+          </header>
+
+          <button
+            v-for="event in d.events"
+            :key="event.id"
+            type="button"
+            class="agenda-event"
+            :style="{ borderLeftColor: event.color || 'var(--kal-primary)' }"
+            :aria-label="eventAriaLabel(event)"
+            @click="openEvent(event)"
           >
-            <div class="dow">{{ d.weekday }}</div>
-            <div class="dom">{{ d.day }}</div>
-          </div>
+            <div class="time">
+              {{ event.time || '—' }}<span v-if="event.endTime">–{{ event.endTime }}</span>
+            </div>
+            <div class="title">{{ event.title }}</div>
+            <div class="meta">{{ event.location || '—' }}</div>
+          </button>
+        </section>
+
+        <div v-if="monthAgenda.length === 0" class="agenda-empty">
+          Keine Termine in diesem Monat.
         </div>
-      </div>
+      </template>
     </div>
 
-    <!-- Y-Scroller -->
-    <div class="week-timeline-body" ref="timelineScroll">
-      <div class="week-timeline-hours">
-        <div class="hour" v-for="h in timelineHourLabels" :key="h">
-          {{ String(h).padStart(2, "0") }}:00
-        </div>
-      </div>
+    <!-- WEEK (DESKTOP ONLY) -->
+    <div v-if="view === 'week' && !isMobile" class="week-timeline-wrap" aria-label="Wochenansicht">
+      <div class="week-timeline-head">
+        <div class="week-timeline-corner"></div>
 
-      <!-- gleicher X-Scroller wie oben -->
-      <div class="week-x-scroll" ref="weekXScrollBody" @scroll="syncWeekXScroll">
-        <div class="week-timeline-grid">
-          <div
-            class="week-timeline-daycol"
-            v-for="d in weekTimelineDays"
-            :key="d.date"
-            :class="{ today: d.isToday, weekend: d.isWeekend }"
-            :style="{ height: dayColHeight + 'px' }"
-          >
-            <div class="hour-line" v-for="n in timelineSlotCount" :key="n"></div>
-
+        <!-- shared X-scroller -->
+        <div class="week-x-scroll" ref="weekXScroll" @scroll="syncWeekXScrollHead">
+          <div class="week-timeline-days">
             <div
-              v-for="e in d.timelineEvents"
-              :key="e.id"
-              class="timeline-event"
-              :style="{
-                top: e.topPx + 'px',
-                height: e.heightPx + 'px',
-                background: e.color
-              }"
-              @click="openEvent(e)"
+              class="week-timeline-dayhead"
+              v-for="d in weekDaysComputed"
+              :key="d.date"
+              :class="{ today: d.isToday, weekend: d.isWeekend }"
             >
-              <div class="timeline-title">{{ e.title }}</div>
-              <div class="timeline-meta">
-                {{ e.time }}<span v-if="e.endTime">–{{ e.endTime }}</span> · {{ e.location }}
-              </div>
-              <div class="event-preview">{{ e.description }}</div>
+              <div class="dow">{{ d.weekday }}</div>
+              <div class="dom">{{ d.day }}</div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- Y-scroller -->
+      <div class="week-timeline-body" ref="timelineScroll">
+        <div class="week-timeline-hours" aria-hidden="true">
+          <div class="hour" v-for="h in timelineHourLabels" :key="h">
+            {{ String(h).padStart(2, "0") }}:00
+          </div>
+        </div>
+
+        <!-- same X-scroller as header -->
+        <div class="week-x-scroll" ref="weekXScrollBody" @scroll="syncWeekXScroll">
+          <div class="week-timeline-grid">
+            <div
+              class="week-timeline-daycol"
+              v-for="d in weekTimelineDays"
+              :key="d.date"
+              :class="{ today: d.isToday, weekend: d.isWeekend }"
+              :style="{ height: dayColHeight + 'px' }"
+            >
+              <div class="hour-line" v-for="n in timelineSlotCount" :key="n"></div>
+
+              <!-- timeline events are buttons -->
+              <button
+                v-for="e in d.timelineEvents"
+                :key="e.id"
+                type="button"
+                class="timeline-event"
+                :style="{
+                  top: e.topPx + 'px',
+                  height: e.heightPx + 'px',
+                  background: e.color || 'var(--kal-primary)'
+                }"
+                :aria-label="eventAriaLabel(e)"
+                @click="openEvent(e)"
+              >
+                <div class="timeline-title">{{ e.title }}</div>
+                <div class="timeline-meta">
+                  {{ e.time || '—' }}<span v-if="e.endTime">–{{ e.endTime }}</span>
+                  <span v-if="e.location"> · {{ e.location }}</span>
+                </div>
+                <div class="event-preview">{{ e.description }}</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <div class="week-swipe-hint">
         <span>⇆ Wische links/rechts zum Wochenwechsel</span>
@@ -132,70 +183,36 @@
 </template>
 
 <script>
-import KalenderToolbar from "./KalenderToolbar.vue";
-import KalenderEventModal from "./KalenderEventModal.vue";
+import KalenderToolbar from "./kalenderToolbar.vue";
+import KalenderEventModal from "./kalenderEventModal.vue";
 import "@/assets/kalender.css";
-import { strapi } from '@strapi/client';
-import { ref, onMounted } from "vue";    
+import { strapi } from "@strapi/client";
 
 export default {
+  name: "Kalender",
   components: { KalenderToolbar, KalenderEventModal },
 
   data() {
-    const client = strapi({
-      baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
-      auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
-    });
-
-    const events = ref([]);
-
-    onMounted(async () => {
-      let dienstplaene = (await client.collection('dienstplans').find({
-        populate: "*",
-      }));
-
-      /*
-      Bis: "20:45:00.000"
-      Datum: "2026-02-05"
-      Gruppe: "Alle"
-      Intern: false
-      Tag: "Donnerstag"
-      Termintyp: "Dienst"
-      Thema: "Dienstabend"
-      Verantwortlicher: null
-      Von: "18:30:00.000"
-      id: 4
-      */
-
-      const color_scheme = {
-        "Dienst": "#e53935",
-        "Arbeitseinsatz": "#1e88e5",
-        "Weiterbildung": "#1e88e5",
-        "Veranstaltung": "#1e88e5",
-        "wichtiger Dienst/Sicherheitsbelehrung": "#1e88e5",
-      }
-
-      for (let dienstplan of dienstplaene.data) {
-        for (let eintrag of dienstplan.Dienstplaneintrag) {
-          events.value.push({
-            id: eintrag.id,
-            title: eintrag.Thema,
-            date: eintrag.Datum,
-            time: eintrag.Von.split(":").slice(0, 2).join(":"),
-            endTime: eintrag.Bis.split(":").slice(0, 2).join(":"),
-            location: "TODO",
-            description: "Regulärer Dienstabend.",
-            category: eintrag.Termintyp,
-            color: color_scheme[eintrag.Termintyp],
-          })
-        }
-      }
-    });
-
     return {
       view: "month",
       currentDate: new Date(),
       selectedEvent: null,
+
+      // Data
+      events: [],
+      isLoading: false,
+      loadError: null,
+
+      // Reactive mobile detection (matchMedia)
+      isMobile: false,
+      _mql: null,
+      _onMqChange: null,
+
+      // Window listeners
+      _onResize: null,
+
+      // Strapi client
+      _strapiClient: null,
 
       // Swipe state
       touchStartX: 0,
@@ -210,32 +227,6 @@ export default {
       timelineHourHeight: 56,
       weekFocusStartHour: 8,
       weekFocusEndHour: 20,
-
-      // 🔴 Später aus DB/API laden
-      events: events /* [
-        {
-          id: 1,
-          title: "Dienstabend",
-          date: "2026-02-05",
-          time: "18:00",
-          endTime: "20:00",
-          location: "Gerätehaus",
-          description: "Regulärer Dienstabend.",
-          category: "Dienst",
-          color: "#e53935",
-        },
-        {
-          id: 2,
-          title: "Übung",
-          date: "2026-02-12",
-          time: "19:00",
-          endTime: "21:00",
-          location: "Halle 2",
-          description: "Übung mit Atemschutz.",
-          category: "Übung",
-          color: "#1e88e5",
-        },
-      ], */
     };
   },
 
@@ -254,6 +245,7 @@ export default {
     },
 
     calendarWeek() {
+      // ISO week number (Monday-based)
       const date = new Date(this.currentDate);
       date.setHours(0, 0, 0, 0);
       date.setDate(date.getDate() + 3 - ((date.getDay() + 6) % 7));
@@ -271,6 +263,29 @@ export default {
       return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
     },
 
+    /**
+     * Index events by ISO date for cheaper lookups than repeated .filter().
+     */
+    eventsByDate() {
+      const map = Object.create(null);
+      for (const e of this.events || []) {
+        if (!e || !e.date) continue;
+        (map[e.date] ||= []).push(e);
+      }
+      // Sort events within each day by start time
+      for (const date of Object.keys(map)) {
+        map[date].sort((a, b) => {
+          const am = this.parseTimeToMinutes(a.time) ?? 0;
+          const bm = this.parseTimeToMinutes(b.time) ?? 0;
+          return am - bm;
+        });
+      }
+      return map;
+    },
+
+    /**
+     * Desktop month grid cells (includes leading empty alignment cells).
+     */
     days() {
       const y = this.year;
       const m = this.month;
@@ -283,12 +298,11 @@ export default {
 
       const cells = [];
 
-      // Leere Zellen vor dem 1.
+      // Leading empty cells for grid alignment
       for (let i = 0; i < firstWeekday; i++) {
         cells.push({ date: `empty-${i}`, empty: true });
       }
 
-      // Echte Tage
       for (let d = 1; d <= lastOfMonth.getDate(); d++) {
         const dt = new Date(y, m, d);
         const dow = dt.getDay(); // So=0 ... Sa=6
@@ -302,11 +316,52 @@ export default {
           date: dateStr,
           isToday: dateStr === this.todayISO,
           isWeekend,
-          events: this.events.filter((e) => e.date === dateStr),
+          events: this.eventsByDate[dateStr] || [],
         });
       }
 
       return cells;
+    },
+
+    /**
+     * Mobile agenda: days-with-events only, grouped by date for current month.
+     */
+    monthAgenda() {
+      const y = this.year;
+      const m = this.month;
+      const first = new Date(y, m, 1);
+      const last = new Date(y, m + 1, 0);
+
+      const startISO = this.toLocalISO(first);
+      const endISO = this.toLocalISO(last);
+
+      const dates = Object.keys(this.eventsByDate)
+        .filter((iso) => iso >= startISO && iso <= endISO)
+        .sort();
+
+      return dates.map((iso) => {
+        const d = this.safeLocalDateFromISO(iso);
+        const dow = d ? d.getDay() : 0;
+        const isWeekend = dow === 0 || dow === 6;
+
+        return {
+          date: iso,
+          isToday: iso === this.todayISO,
+          isWeekend,
+          weekday: d
+            ? d.toLocaleDateString("de-DE", { weekday: "long" })
+            : "—",
+          pretty: d
+            ? d.toLocaleDateString("de-DE", {
+                weekday: "short",
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+              })
+            : iso,
+          events: this.eventsByDate[iso] || [],
+        };
+      });
     },
 
     weekDaysComputed() {
@@ -326,7 +381,6 @@ export default {
           date: dateStr,
           isToday: dateStr === this.todayISO,
           isWeekend,
-          events: this.events.filter((e) => e.date === dateStr),
         };
       });
     },
@@ -338,7 +392,7 @@ export default {
       return 24;
     },
     timelineHourLabels() {
-      return Array.from({ length: 24 }, (_, i) => i); // 0..23
+      return Array.from({ length: 24 }, (_, i) => i);
     },
 
     weekTimelineDays() {
@@ -352,11 +406,9 @@ export default {
         const dow = d.getDay();
         const isWeekend = dow === 0 || dow === 6;
 
-        const dayEvents = this.events
-          .filter((e) => e.date === dateStr)
-          .map((e) => this.toTimelineEvent(e));
-
-        dayEvents.sort((a, b) => a.startMinutes - b.startMinutes);
+        const dayEvents = (this.eventsByDate[dateStr] || [])
+          .map((e) => this.toTimelineEvent(e))
+          .sort((a, b) => a.startMinutes - b.startMinutes);
 
         return {
           date: dateStr,
@@ -369,19 +421,44 @@ export default {
   },
 
   mounted() {
-    if (this.view === "week") {
+    // Create Strapi client and fetch events using Options API lifecycle (no Composition API hooks here)
+    this.setupStrapiClient();
+    this.fetchEventsFromStrapi();
+
+    // Reactive mobile detection via matchMedia + change event
+    this.setupMobileMediaQuery();
+
+    // Keep timeline scrollbar width accurate (desktop week view only).
+    this._onResize = () => {
+      if (this.view === "week" && !this.isMobile) this.updateWeekScrollbarWidth();
+    };
+    window.addEventListener("resize", this._onResize);
+
+    // If week view is active on mount, align scroll to focus hours.
+    if (this.view === "week" && !this.isMobile) {
       this.scrollWeekToFocus();
       this.$nextTick(() => this.updateWeekScrollbarWidth());
     }
-    window.addEventListener("resize", this.updateWeekScrollbarWidth);
   },
+
   beforeUnmount() {
-    window.removeEventListener("resize", this.updateWeekScrollbarWidth);
+    // matchMedia cleanup
+    if (this._mql && this._onMqChange) {
+      if (this._mql.removeEventListener) this._mql.removeEventListener("change", this._onMqChange);
+      else if (this._mql.removeListener) this._mql.removeListener(this._onMqChange);
+    }
+    this._mql = null;
+    this._onMqChange = null;
+
+    // resize cleanup
+    if (this._onResize) window.removeEventListener("resize", this._onResize);
+    this._onResize = null;
   },
+
   watch: {
     view() {
       this.$nextTick(() => {
-        if (this.view === "week") {
+        if (this.view === "week" && !this.isMobile) {
           this.scrollWeekToFocus();
           this.updateWeekScrollbarWidth();
         }
@@ -389,16 +466,204 @@ export default {
     },
     currentDate() {
       this.$nextTick(() => {
-        if (this.view === "week") {
+        if (this.view === "week" && !this.isMobile) {
           this.scrollWeekToFocus();
           this.updateWeekScrollbarWidth();
         }
       });
     },
+    isMobile(newVal) {
+      // Force month view when entering mobile layouts
+      if (newVal && this.view === "week") this.view = "month";
+    },
   },
 
   methods: {
+    setupMobileMediaQuery() {
+      if (typeof window === "undefined" || !window.matchMedia) return;
+
+      this._mql = window.matchMedia("(max-width: 768px)");
+
+      const apply = (matches) => {
+        this.isMobile = !!matches;
+        if (this.isMobile && this.view === "week") this.view = "month";
+      };
+
+      // initial
+      apply(this._mql.matches);
+
+      // reactive changes (rotate/resize)
+      this._onMqChange = (e) => apply(e.matches);
+
+      if (this._mql.addEventListener) this._mql.addEventListener("change", this._onMqChange);
+      else if (this._mql.addListener) this._mql.addListener(this._onMqChange);
+    },
+
+    setupStrapiClient() {
+      const base = (import.meta.env.VITE_STRAPI_URL || "").trim();
+      const token = (import.meta.env.VITE_STRAPI_API_TOKEN || "").trim();
+
+      if (!base) {
+        this.loadError = "Strapi URL fehlt (VITE_STRAPI_URL).";
+        return;
+      }
+
+      const baseURL = `${base.replace(/\/+$/, "")}/api`;
+
+      try {
+        this._strapiClient = strapi({
+          baseURL,
+          auth: token || undefined,
+        });
+      } catch (e) {
+        console.error(e);
+        this.loadError = "Strapi Client konnte nicht initialisiert werden.";
+      }
+    },
+
+    extractArray(candidate) {
+      // Tolerate a few common shapes (array, {data:[]}, etc.)
+      if (Array.isArray(candidate)) return candidate;
+      if (Array.isArray(candidate?.data)) return candidate.data;
+      if (Array.isArray(candidate?.results)) return candidate.results;
+      return [];
+    },
+
+    normalizeISODate(value) {
+      if (!value) return null;
+      const s = String(value).trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+    },
+
+    normalizeHHMM(value) {
+      if (!value) return "";
+      const s = String(value).trim().replace(".", ":");
+      const parts = s.split(":");
+      if (parts.length < 2) return "";
+      const h = Number(parts[0]);
+      const m = Number(parts[1]);
+      if (!Number.isFinite(h) || !Number.isFinite(m)) return "";
+      const hh = String(Math.max(0, Math.min(23, h))).padStart(2, "0");
+      const mm = String(Math.max(0, Math.min(59, m))).padStart(2, "0");
+      return `${hh}:${mm}`;
+    },
+
+    async fetchEventsFromStrapi() {
+      if (!this._strapiClient) return;
+
+      this.isLoading = true;
+      this.loadError = null;
+
+      const colorScheme = {
+        Dienst: "#e53935",
+        Arbeitseinsatz: "#1e88e5",
+        Weiterbildung: "#1e88e5",
+        Veranstaltung: "#1e88e5",
+        "wichtiger Dienst/Sicherheitsbelehrung": "#1e88e5",
+      };
+
+      try {
+        // Strapi Client: collection().find(queryParams) (Strapi docs)
+        const res = await this._strapiClient.collection("dienstplans").find({
+          populate: "*",
+        });
+
+        const dienstplaene = Array.isArray(res?.data) ? res.data : [];
+        const out = [];
+
+        for (const dp of dienstplaene) {
+          const dpRaw = dp?.attributes ?? dp;
+
+          // Attempt to locate entries across common Strapi shapes
+          const entriesCandidate =
+            dpRaw?.Dienstplaneintrag ??
+            dpRaw?.dienstplaneintrag ??
+            dpRaw?.Dienstplaneintrags ??
+            dpRaw?.dienstplaneintrags ??
+            dpRaw?.entries ??
+            [];
+
+          const entries = this.extractArray(entriesCandidate);
+
+          for (const entry of entries) {
+            const raw = entry?.attributes ?? entry;
+
+            const dateISO = this.normalizeISODate(raw?.Datum ?? raw?.date ?? raw?.datum);
+            if (!dateISO) continue;
+
+            const category = String(raw?.Termintyp ?? raw?.category ?? raw?.termintyp ?? "").trim();
+            const title = String(raw?.Thema ?? raw?.title ?? "Termin").trim();
+
+            const start = this.normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
+            const end = this.normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
+
+            out.push({
+              id: raw?.id ?? entry?.id ?? `${dateISO}-${title}-${start || "x"}`,
+              title,
+              date: dateISO,
+              time: start,
+              endTime: end,
+              location: String(raw?.Ort ?? raw?.location ?? raw?.Location ?? "").trim(),
+              description: String(raw?.Beschreibung ?? raw?.description ?? "").trim(),
+              category,
+              color: colorScheme[category] || "#1e88e5",
+            });
+          }
+        }
+
+        this.events = out;
+      } catch (e) {
+        console.error(e);
+        this.loadError = "Termine konnten nicht geladen werden.";
+      } finally {
+        this.isLoading = false;
+      }
+    },
+
+    // Accessibility helpers
+    eventAriaLabel(event) {
+      const parts = [];
+      if (event?.title) parts.push(event.title);
+
+      // Date: create local-safe date from ISO components (avoid UTC-only parsing pitfall)
+      const d = this.safeLocalDateFromISO(event?.date);
+      if (d) {
+        parts.push(
+          d.toLocaleDateString("de-DE", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+          })
+        );
+      }
+
+      const t = event?.time || "";
+      const te = event?.endTime ? ` bis ${event.endTime}` : "";
+      if (t) parts.push(`um ${t}${te}`);
+
+      if (event?.location) parts.push(`Ort ${event.location}`);
+
+      return parts.join(", ");
+    },
+
+    safeLocalDateFromISO(iso) {
+      if (!iso) return null;
+      const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return null;
+      const y = Number(m[1]);
+      const mo = Number(m[2]);
+      const d = Number(m[3]);
+      if (!y || !mo || !d) return null;
+      return new Date(y, mo - 1, d);
+    },
+
+    // Navigation / view
     changeView(v) {
+      // Week view is intentionally not available on mobile
+      if (this.isMobile && v === "week") return;
+
       this.view = v;
       if (this.view === "week") {
         this.currentDate = this.getWeekStart(this.currentDate);
@@ -406,9 +671,9 @@ export default {
     },
 
     updateWeekScrollbarWidth() {
-      const el = this.$refs.timelineScroll; // dein Y-Scroller
+      const el = this.$refs.timelineScroll;
       if (!el) return;
-      const sbw = el.offsetWidth - el.clientWidth; // echte Scrollbar-Breite
+      const sbw = el.offsetWidth - el.clientWidth;
       this.$el.style.setProperty("--week-sbw", `${sbw}px`);
     },
 
@@ -416,7 +681,7 @@ export default {
       const base = new Date(date);
       base.setHours(0, 0, 0, 0);
       const day = base.getDay() || 7; // So=0 -> 7
-      base.setDate(base.getDate() - day + 1); // Monday
+      base.setDate(base.getDate() - day + 1);
       return base;
     },
 
@@ -451,6 +716,7 @@ export default {
       const d = new Date(this.currentDate);
       d.setFullYear(year);
       d.setMonth(month);
+      // If week view, align to Monday
       this.currentDate = this.view === "week" ? this.getWeekStart(d) : d;
     },
 
@@ -458,7 +724,7 @@ export default {
       this.selectedEvent = event;
     },
 
-    // -------- Swipe handling (mobile) --------
+    // Swipe handling (mobile)
     onTouchStart(e) {
       const t = e.touches[0];
       this.touchStartX = t.clientX;
@@ -487,40 +753,40 @@ export default {
       else this.next();
     },
 
-    // -------- Timeline helpers --------
-    parseTimeToMinutes(hhmm) {
-      if (!hhmm) return null;
-      const s = String(hhmm).trim();
-
-      // erlaubt "18:00" und "18.00"
-      const normalized = s.replace(".", ":");
-      const parts = normalized.split(":");
-      if (parts.length !== 2) return null;
+    // Time helpers
+    parseTimeToMinutes(value) {
+      if (!value) return null;
+      const s = String(value).trim().replace(".", ":");
+      const parts = s.split(":");
+      if (parts.length < 2) return null;
 
       const h = Number(parts[0]);
       const m = Number(parts[1]);
 
       if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
-      return h * 60 + m;
+
+      const hh = Math.max(0, Math.min(23, h));
+      const mm = Math.max(0, Math.min(59, m));
+      return hh * 60 + mm;
     },
 
     toTimelineEvent(event) {
       const start = this.parseTimeToMinutes(event.time);
       const endRaw = this.parseTimeToMinutes(event.endTime);
 
-      // wenn start fehlt -> nicht rendern (oder auf 0 setzen)
       const safeStart = start ?? 0;
-      const safeEnd = (endRaw ?? (safeStart + 60));
+      let safeEnd = endRaw ?? (safeStart + 60);
 
-      // timeline range in minutes
+      // If end <= start (bad data), assume +60 minutes
+      if (safeEnd <= safeStart) safeEnd = safeStart + 60;
+
       const minStart = 0;
       const maxEnd = 24 * 60;
 
-      // clamp
       const clampedStart = Math.max(safeStart, minStart);
       const clampedEnd = Math.min(safeEnd, maxEnd);
 
-      const minutesFromStart = clampedStart - minStart; // immer ab 0:00
+      const minutesFromStart = clampedStart - minStart;
       const duration = Math.max(20, clampedEnd - clampedStart);
 
       const topPx = (minutesFromStart / 60) * this.timelineHourHeight;
@@ -534,6 +800,7 @@ export default {
         heightPx,
       };
     },
+
     toLocalISO(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, "0");

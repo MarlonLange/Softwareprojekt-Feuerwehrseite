@@ -46,10 +46,10 @@
 
 <style scoped>
 .app-footer {
-  background: #1e1e1e;
   color: #e0e0e0;
   padding: 2rem 1.5rem 1rem;
   font-size: 0.9rem;
+  background-color: #111;
 }
 
 .footer-top {

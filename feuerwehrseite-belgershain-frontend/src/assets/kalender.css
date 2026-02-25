@@ -1,7 +1,63 @@
+/* kalender.css
+   Modernized responsive + accessibility improvements
+   - CSS variables for consistent theming
+   - Desktop month grid + (desktop-only) week timeline
+   - Mobile agenda month view
+   - Hover previews gated behind (hover:hover) and (pointer:fine)
+   - prefers-reduced-motion support
+*/
+
+:root {
+  --kal-max-width: 1250px;
+  --kal-gap: 12px;
+
+  --kal-radius: 18px;
+  --kal-radius-sm: 12px;
+
+  --kal-surface: #ffffff;
+  --kal-surface-muted: #fafafa;
+  --kal-surface-soft: rgba(0, 0, 0, 0.03);
+
+  --kal-border: rgba(0, 0, 0, 0.06);
+  --kal-border-strong: rgba(0, 0, 0, 0.12);
+
+  --kal-text: rgba(0, 0, 0, 0.82);
+  --kal-text-muted: rgba(0, 0, 0, 0.60);
+
+  --kal-primary: var(--el-color-primary, #409EFF);
+  --kal-weekend-accent: rgba(255, 159, 64, 0.14);
+
+  --kal-shadow-sm: 0 6px 16px rgba(0,0,0,0.10);
+  --kal-shadow-md: 0 10px 24px rgba(0,0,0,0.12);
+  --kal-shadow-primary: 0 10px 24px rgba(64, 158, 255, 0.10);
+
+  --kal-focus: rgba(64,158,255,0.45);
+
+  /* touch target baseline */
+  --kal-hit: 44px;
+
+  /* week timeline sizing */
+  --week-col: 160px;
+  --week-sbw: 0px;
+}
+
 .kalender-container {
-  max-width: 1250px;
+  max-width: var(--kal-max-width);
   margin: 0 auto;
   padding: 12px;
+  color: var(--kal-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- Toolbar ---------- */
@@ -21,18 +77,77 @@
   gap: 6px;
 }
 
+.kalender-toolbar .views {
+  display: flex;
+  gap: 8px;
+}
+
+/* Pfeile größer (wenn du die Klasse nav-arrow setzt) */
+.kalender-toolbar .nav-arrow {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Selects größer (Text) */
+.kalender-toolbar .el-select {
+  font-size: 16px;
+}
+
+/* Select “Input”-Höhe/Padding (Element Plus v2: häufig el-select__wrapper) */
+.kalender-toolbar .el-select .el-select__wrapper,
+.kalender-toolbar .el-select .el-input__wrapper {
+  min-height: 44px;
+  padding: 6px 10px;
+}
+
 .current-label {
   min-width: 160px;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+  color: var(--kal-text);
 }
 
-.kalender-toolbar button {
-  padding: 0.4rem 0.6rem;
+.view-btn.active {
+  background-color: var(--kal-primary);
+  color: white;
+  border-color: var(--kal-primary);
 }
 
-/* ---------- Month grid ---------- */
+/* help Element Plus buttons meet touch target baselines */
+.kalender-toolbar .el-button,
+.kalender-toolbar .el-select {
+  min-height: var(--kal-hit);
+}
+
+/* Mobile toolbar layout hooks (used by KalenderToolbar.vue) */
+.kalender-toolbar.is-mobile {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.toolbar-mobile-top {
+  display: grid;
+  grid-template-columns: var(--kal-hit) 1fr var(--kal-hit);
+  gap: 10px;
+  align-items: center;
+}
+
+.toolbar-mobile-top .current-label {
+  min-width: unset;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.toolbar-mobile-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ---------- Month grid (desktop/tablet) ---------- */
 .month-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -41,18 +156,18 @@
 
 .weekday {
   text-align: center;
-  font-weight: 700;
+  font-weight: 800;
   opacity: 0.7;
+  user-select: none;
 }
 
-/* Tages-Zelle */
 .day-cell {
   min-height: 6rem;
   border-radius: 12px;
-  background: #fafafa;
+  background: var(--kal-surface-muted);
   padding: 0.5rem;
   position: relative;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid var(--kal-border);
   overflow: visible;
 }
 
@@ -65,69 +180,174 @@
 .day-cell.today {
   background: rgba(64, 158, 255, 0.14);
   border: 1px solid rgba(64, 158, 255, 0.35);
-  box-shadow: 0 10px 24px rgba(64, 158, 255, 0.10);
+  box-shadow: var(--kal-shadow-primary);
 }
 
 .day-cell.weekend {
-  background: rgba(255, 159, 64, 0.14);
+  background: var(--kal-weekend-accent);
   border: 1px solid rgba(255, 159, 64, 0.35);
   box-shadow: 0 10px 24px rgba(255, 159, 64, 0.10);
 }
 
 .day-number {
   font-size: 0.75rem;
-  color: #888;
+  color: rgba(0,0,0,0.55);
   user-select: none;
 }
 
-/* Event Chip: NICHT absolute! */
+/* Event buttons (month grid) */
 .event-chip {
   margin-top: 6px;
   display: block;
+  width: 100%;
+
   padding: 6px 8px;
   border-radius: 10px;
   font-size: 0.78rem;
   line-height: 1.15;
   color: #fff;
   cursor: pointer;
+
   position: relative;
   overflow: visible;
   user-select: none;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+  box-shadow: var(--kal-shadow-sm);
+
+  /* button reset */
+  border: 0;
+  text-align: left;
+  background: #666;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Hover Preview (Desktop) */
-.event-preview {
-  display: none;
+.event-chip:focus-visible,
+.timeline-event:focus-visible,
+.agenda-event:focus-visible,
+.modal-actions button:focus-visible {
+  outline: 3px solid var(--kal-focus);
+  outline-offset: 2px;
 }
 
-.event-chip:hover .event-preview {
-  display: block;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  min-width: 220px;
-  max-width: 260px;
-  background: #2b2b2b;
-  color: #fff;
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 0.75rem;
-  z-index: 50;
-  white-space: normal;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+/* Hover preview: default hidden, enabled only on hover-capable devices */
+.event-preview { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .event-chip:hover .event-preview,
+  .timeline-event:hover .event-preview {
+    display: block;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 220px;
+    max-width: 260px;
+    background: #2b2b2b;
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    z-index: 60;
+    white-space: normal;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+  }
+
+  .event-chip:hover .event-preview::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    background: #2b2b2b;
+    transform: rotate(45deg);
+  }
 }
 
-/* kleines "Pfeilchen" */
-.event-chip:hover .event-preview::before {
-  content: "";
-  position: absolute;
-  top: -6px;
-  left: 14px;
-  width: 12px;
-  height: 12px;
-  background: #2b2b2b;
-  transform: rotate(45deg);
+/* ---------- Mobile agenda month view ---------- */
+.agenda-wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.agenda-day {
+  border-radius: var(--kal-radius);
+  background: var(--kal-surface);
+  border: 1px solid var(--kal-border);
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.agenda-day.today {
+  border-color: rgba(64, 158, 255, 0.35);
+  box-shadow: var(--kal-shadow-primary);
+}
+
+.agenda-day.weekend {
+  background: rgba(255, 159, 64, 0.08);
+  border-color: rgba(255, 159, 64, 0.25);
+}
+
+.agenda-day-head {
+  padding: 12px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(0,0,0,0.02);
+}
+
+.agenda-day-title {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: var(--kal-text);
+}
+
+.agenda-day-sub {
+  font-weight: 700;
+  font-size: 0.8rem;
+  opacity: 0.65;
+  white-space: nowrap;
+}
+
+.agenda-event {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: var(--kal-surface);
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+  cursor: pointer;
+
+  border-top: 1px solid var(--kal-border);
+  border-left: 8px solid var(--kal-primary);
+  min-height: var(--kal-hit);
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.agenda-event .time {
+  font-weight: 900;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.agenda-event .title {
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1.2;
+}
+
+.agenda-event .meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.agenda-empty {
+  padding: 14px;
+  border-radius: var(--kal-radius);
+  background: var(--kal-surface-soft);
+  border: 1px dashed var(--kal-border-strong);
+  opacity: 0.85;
 }
 
 /* ---------- Modal ---------- */
@@ -138,14 +358,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px;
-  z-index: 999;
+  padding: 20px;
   backdrop-filter: blur(6px);
 }
 
 .modal-card {
   position: relative;
-  background: #fff;
+  background: var(--kal-surface);
   border-radius: 18px;
   width: min(560px, 100%);
   max-height: min(82vh, 720px);
@@ -154,7 +373,6 @@
   border: 1px solid rgba(0,0,0,0.08);
 }
 
-/* farbiger Akzentstreifen */
 .modal-accent {
   position: absolute;
   left: 0;
@@ -171,12 +389,10 @@
   padding: 18px 18px 12px 22px;
 }
 
-.modal-title-wrap {
-  min-width: 0;
-}
+.modal-title-wrap { min-width: 0; }
 
 .modal-title {
-  font-weight: 800;
+  font-weight: 900;
   font-size: 1.1rem;
   line-height: 1.2;
   letter-spacing: 0.2px;
@@ -188,7 +404,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  color: rgba(0,0,0,0.60);
+  color: var(--kal-text-muted);
   font-size: 0.9rem;
 }
 
@@ -198,51 +414,22 @@
   height: 24px;
   padding: 0 10px;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 0.78rem;
   background: rgba(0,0,0,0.06);
   color: rgba(0,0,0,0.70);
 }
 
-.dot {
-  opacity: 0.5;
-}
+.dot { opacity: 0.5; }
 
-.modal-close {
-  border: 0;
-  background: rgba(0,0,0,0.06);
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 120ms ease, background 120ms ease;
-}
-
-.modal-close:hover {
-  background: rgba(0,0,0,0.10);
-  transform: translateY(-1px);
-}
-
-.modal-close:focus-visible,
-.modal-actions button:focus-visible,
-.event-chip:focus-visible,
-.timeline-event:focus-visible {
-  outline: 3px solid rgba(64,158,255,0.45);
-  outline-offset: 2px;
-}
-
-.modal-body {
-  padding: 0 18px 18px 22px;
-}
+.modal-body { padding: 0 18px 18px 22px; }
 
 .info-grid {
   display: grid;
   gap: 10px;
   padding: 12px 0 14px;
-  border-top: 1px solid rgba(0,0,0,0.06);
-  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-top: 1px solid var(--kal-border);
+  border-bottom: 1px solid var(--kal-border);
 }
 
 .info-row {
@@ -255,7 +442,7 @@
 .info-label {
   font-size: 0.85rem;
   color: rgba(0,0,0,0.55);
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .info-value {
@@ -269,8 +456,8 @@
   font-size: 0.95rem;
   line-height: 1.5;
   color: rgba(0,0,0,0.78);
-  background: rgba(0,0,0,0.03);
-  border: 1px solid rgba(0,0,0,0.06);
+  background: var(--kal-surface-soft);
+  border: 1px solid var(--kal-border);
   padding: 12px 12px;
   border-radius: 14px;
 }
@@ -286,25 +473,16 @@
   border: 0;
   border-radius: 14px;
   padding: 10px 14px;
-  font-weight: 800;
+  font-weight: 900;
   cursor: pointer;
-  background: var(--el-color-primary, #409EFF);
+  background: var(--kal-primary);
   color: #fff;
   box-shadow: 0 10px 22px rgba(64,158,255,0.25);
 }
 
-.modal-actions .primary:hover {
-  filter: brightness(0.98);
-}
+.modal-actions .primary:hover { filter: brightness(0.98); }
 
-/* Views Buttons */
-.view-btn.active {
-  background-color: var(--el-color-primary);
-  color: white;
-  border-color: var(--el-color-primary);
-}
-
-/* ---------- Wochenansicht (Timeline) ---------- */
+/* ---------- Week timeline (desktop only via Kalender.vue) ---------- */
 .week-timeline-wrap {
   display: flex;
   flex-direction: column;
@@ -314,18 +492,11 @@
 .week-timeline-head {
   display: grid;
   grid-template-columns: 86px 1fr;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
+  border-bottom: 1px solid var(--kal-border);
   background: #fbfbfb;
 }
 
-.week-timeline-corner {
-  height: 54px;
-}
-
-/* Desktop Spaltenbreite */
-:root {
-  --week-col: 160px;
-}
+.week-timeline-corner { height: 54px; }
 
 .week-timeline-days {
   display: grid;
@@ -333,8 +504,8 @@
   width: calc(7 * var(--week-col));
 }
 
-.week-timeline-head .week-x-scroll{
-  width: calc(100% - var(--week-sbw, 0px));
+.week-timeline-head .week-x-scroll {
+  width: calc(100% - var(--week-sbw));
 }
 
 .week-timeline-dayhead {
@@ -343,25 +514,20 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-left: 1px solid rgba(0,0,0,0.06);
+  border-left: 1px solid var(--kal-border);
 }
 
-.week-timeline-dayhead.today {
-  background: rgba(64, 158, 255, 0.08);
-}
-
-.week-timeline-dayhead.weekend {
-  background: rgba(255, 159, 64, 0.14);
-}
+.week-timeline-dayhead.today { background: rgba(64, 158, 255, 0.08); }
+.week-timeline-dayhead.weekend { background: var(--kal-weekend-accent); }
 
 .week-timeline-dayhead .dow {
-  font-weight: 700;
+  font-weight: 800;
   opacity: 0.7;
   font-size: 12px;
 }
 
 .week-timeline-dayhead .dom {
-  font-weight: 800;
+  font-weight: 900;
   font-size: 14px;
 }
 
@@ -384,7 +550,7 @@
 
 .week-timeline-hours {
   height: auto;
-  border-right: 1px solid rgba(0,0,0,0.06);
+  border-right: 1px solid var(--kal-border);
   background: #fbfbfb;
 }
 
@@ -393,9 +559,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  /*padding-top: 6px;*/
   font-size: 12px;
   opacity: 0.65;
+  user-select: none;
 }
 
 .week-timeline-grid {
@@ -412,7 +578,7 @@
 
 .week-timeline-daycol {
   position: relative;
-  border-left: 1px solid rgba(0,0,0,0.06);
+  border-left: 1px solid var(--kal-border);
   background:
     repeating-linear-gradient(
       to bottom,
@@ -436,7 +602,7 @@
 
 .week-timeline-daycol.weekend {
   background:
-    linear-gradient(rgba(255, 159, 64, 0.14), rgba(255, 159, 64, 0.14)),
+    linear-gradient(var(--kal-weekend-accent), var(--kal-weekend-accent)),
     repeating-linear-gradient(
       to bottom,
       rgba(0,0,0,0.00) 0px,
@@ -445,14 +611,9 @@
     );
 }
 
-.week-timeline-daycol .hour-line {
-  height: auto;
-  border-bottom: 1px dashed rgba(0,0,0,0.06);
-  width: 100%;
-  box-sizing: border-box;
-  display: none;
-}
+.week-timeline-daycol .hour-line { display: none; }
 
+/* Timeline events are buttons now */
 .timeline-event {
   box-sizing: border-box;
   position: absolute;
@@ -464,139 +625,71 @@
   cursor: pointer;
   overflow: hidden;
   box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+
+  border: 0;
+  text-align: left;
+  background: #666;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.timeline-event .event-preview {
-  display: none;
-}
+.timeline-event .event-preview { display: none; }
 
-.timeline-event:hover .event-preview {
-  display: block;
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  background: #2b2b2b;
-  padding: 10px 12px;
-  border-radius: 12px;
-  z-index: 60;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
-  white-space: normal;
-}
-
-/* Hinweiszeile (optional) */
 .week-swipe-hint {
   display: none;
   padding: 10px 12px;
   font-size: 12px;
   opacity: 0.7;
-  border-top: 1px solid rgba(0,0,0,0.06);
+  border-top: 1px solid var(--kal-border);
 }
 
-/* ---------- Mobile ---------- */
+/* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  :root { --week-col: 240px; }
+  :root { --week-col: 240px; } /* retained for completeness */
 
-  .month-grid {
-    gap: 0.25rem;
-  }
+  .kalender-container { padding: 14px; }
 
-  .day-cell {
-    min-height: 4.8rem;
-    padding: 0.45rem;
-  }
+  /* Quick-fix guard: if month-grid ever becomes 1-column, hide alignment empties */
+  .day-cell.empty { display: none; }
 
-  .event-preview {
-    display: none !important; /* hover auf touch deaktivieren */
-  }
+  /* Disable hover previews on touch-first widths (capability guard also exists) */
+  .event-preview { display: none !important; }
 
-  .week-timeline-days,
-  .week-timeline-grid {
-    grid-template-columns: repeat(7, minmax(240px, 1fr));
-    min-width: 1680px;
-  }
+  .week-swipe-hint { display: block; }
 
-  .week-swipe-hint {
-    display: block;
-  }
-
-  .current-label {
-    min-width: unset;
-    width: 100%;
-    text-align: left;
-  }
-  
-  /*   Modal    */
   .modal-card {
     width: 100%;
     max-height: 88vh;
   }
 
-  .info-row {
-    grid-template-columns: 1fr;
-  }
+  .info-row { grid-template-columns: 1fr; }
 
-  .modal-head {
-    padding: 16px 14px 10px 18px;
-  }
-
-  .modal-body {
-    padding: 0 14px 14px 18px;
-  }
+  .modal-head { padding: 16px 14px 10px 18px; }
+  .modal-body { padding: 0 14px 14px 18px; }
 }
 
-/* ---------- Ultra-compact / 500% Zoom ---------- */
 @media (max-width: 520px) {
-  .kalender-container {
-    padding: 10px;
-  }
-
-  .kalender-toolbar {
-    gap: 10px;
-  }
-
-  .kalender-toolbar .nav {
+  .modal-card {
     width: 100%;
-    justify-content: space-between;
-  }
-
-  .kalender-toolbar button,
-  .kalender-toolbar select {
-    min-height: 44px;
-  }
-
-  .month-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .weekday {
-    display: none; 
-  }
-
-  .day-cell {
-    min-height: unset;
-    padding: 10px 10px;
-    border-radius: 16px;
-  }
-
-  .day-number {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: rgba(0,0,0,0.75);
-  }
-
-  .event-chip {
-    font-size: 0.92rem;
-    padding: 10px 12px;
-    border-radius: 14px;
-    margin-top: 10px;
-  }
-
-  :root { --week-col: 280px; }
-
-  .week-timeline-hours {
-    width: 74px;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    background: white;
   }
 }
 
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
