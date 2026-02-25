@@ -1,5 +1,4 @@
 <script setup>
-// TODO: TypeScript-Datentypen benutzen
 import { strapi } from "@strapi/client";
 import { ref, onMounted, computed } from "vue";
 
@@ -15,11 +14,9 @@ const errorMsg = ref("");
 const hasOpenedSatzung = ref(false);
 const confirmedRead = ref(false);
 
-// optional: Vorschau-Accordion
 const showPreview = ref(false);
 
 function normalizeFile(field) {
-  // Strapi Media kann als { data: {...} } oder direkt als Objekt/Array kommen (je nach Setup)
   if (!field) return null;
 
   // Variante: { data: { attributes: { url, name } } }
@@ -41,7 +38,6 @@ function normalizeFile(field) {
     };
   }
 
-  // Variante: Array (nimmt das erste)
   if (Array.isArray(field) && field.length) {
     return normalizeFile(field[0]);
   }
@@ -75,7 +71,6 @@ function openSatzung() {
   if (!satzungUrl.value) return;
   hasOpenedSatzung.value = true;
 
-  // Öffnen in neuem Tab (gilt als "Satzung geöffnet")
   window.open(satzungUrl.value, "_blank", "noopener,noreferrer");
 }
 
@@ -428,8 +423,8 @@ onMounted(load);
 
 .preview-wide-frame iframe {
   width: 100%;
-  height: 75vh;      /* groß über ganze Seite */
-  min-height: 520px; /* fallback */
+  height: 75vh;
+  min-height: 520px;
   border: 0;
 }
 

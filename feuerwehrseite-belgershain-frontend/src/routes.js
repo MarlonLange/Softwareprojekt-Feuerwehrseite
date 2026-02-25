@@ -1,19 +1,27 @@
-import Start from './components/start.vue'
-import Login from './components/login.vue'
-import Dienstplan from './components/Einsatzabteilung/Dienstplan.vue'
-import Kontakt from './components/Einsatzabteilung/Kontakt.vue'
-import Impressum from './components/Impressum.vue'
-import Datenschutzerklaerung from './components/Datenschutzerklaerung.vue'
-import Kalender from './components/Kalenderbereich/Kalender.vue'
-import Satzung_Foerderverein from './components/Foerderverein/Satzung_Foerderverein.vue'
+import start from './components/start.vue'
+import login from './components/login.vue'
+import dienstplan from './components/einsatzabteilung/dienstplan.vue'
+import kontakt from './components/einsatzabteilung/kontakt.vue'
+import impressum from './components/impressum.vue'
+import datenschutzerklaerung from './components/datenschutzerklaerung.vue'
+import kalender from './components/kalenderbereich/kalender.vue'
+import satzung_foerderverein from './components/foerderverein/satzung.vue'
+import ueberUnsein from './components/ueberUns/einsatzabteilung.vue'
+import ueberUnsjug from './components/ueberUns/jugendfeuerwehr.vue'
+import ueberUnsfoe from './components/ueberUns/foerderverein.vue'
+import historie from './components/historie.vue';
 
 export default [
-  { path: '/', component: Start},
-  { path: '/login', component: Login },
-  { path: '/Einsatzabteilung/Dienstplan', component: Dienstplan },
-  { path: '/Einsatzabteilung/Kontakt', component: Kontakt },
-  { path: '/Impressum', component: Impressum },
-  { path: '/Datenschutzerklaerung', component: Datenschutzerklaerung },
-  { path: '/Kalenderbereich/Kalender', component: Kalender },
-  { path: '/Foerderverein/Satzung_Foerderverein', component: Satzung_Foerderverein}
+  { path: '/', component: start},
+  { path: '/login', component: login },
+  { path: '/einsatzabteilung/dienstplan', component: dienstplan },
+  { path: '/einsatzabteilung/kontakt', component: kontakt },
+  { path: '/impressum', component: impressum },
+  { path: '/datenschutzerklaerung', component: datenschutzerklaerung },
+  { path: '/kalenderbereich/kalender', component: kalender },
+  { path: '/foerderverein/satzung', component: satzung_foerderverein},
+  { path: '/ueberUns/einsatzabteilung', component: ueberUnsein },
+  { path: '/ueberUns/jugendfeuerwehr', component: ueberUnsjug },
+  { path: '/ueberUns/foerderverein', component: ueberUnsfoe },
+  { path: '/historie', component: historie }
 ]

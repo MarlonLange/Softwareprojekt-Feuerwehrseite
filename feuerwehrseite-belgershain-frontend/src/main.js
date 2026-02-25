@@ -3,7 +3,7 @@ import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
-import App from './App.vue'
+import App from './app.vue'
 import router from './router'
 
 const app = createApp(App)

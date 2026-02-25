@@ -1,41 +1,78 @@
-.legal-wrapper {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 2.5rem 1.5rem;
+/* legal.css – modern, clean, readable */
+
+:root{
+  --brand: #b00000;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: rgba(17, 24, 39, 0.10);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
 }
 
+.legal-wrapper {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 3vw, 1.75rem);
+}
+
+/* Title */
 .legal-title {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .legal-title h1 {
-  font-size: 2.2rem;
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  color: var(--text);
 }
 
+/* Optional subtitle paragraph under h1 */
+.legal-title p {
+  margin: 0 auto;
+  max-width: 70ch;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* Card */
 .legal-card {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 1.8rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  border-radius: 16px;
+  padding: clamp(1.1rem, 2.2vw, 1.8rem);
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(17, 24, 39, 0.06);
 }
 
 .legal-card h2 {
-  margin-bottom: 0.8rem;
-  font-size: 1.3rem;
-  color: #b00000;
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--brand);
 }
 
+/* Text */
 .legal-card p {
-  line-height: 1.6;
+  margin: 0;
+  line-height: 1.75;
+  color: var(--text);
+  font-size: 1.02rem;
 }
 
+/* Make many paragraphs look nicer (your history uses multiple <p> or many <p> blocks) */
+.legal-card p + p {
+  margin-top: 0.9rem;
+}
+
+/* Links */
 .legal-card a,
 .legal-card a:visited {
-  color: #b00000;
+  color: var(--brand);
   text-decoration: none;
+  font-weight: 600;
 }
 
 .legal-card a:hover {
@@ -43,9 +80,41 @@
 }
 
 .legal-card a:active {
-  color: #b00000;
+  color: var(--brand);
 }
 
 .legal-list {
-  line-height: 1.7;
+  line-height: 1.8;
+}
+
+/* Nice “section” styling for many history blocks (if you used .history-section in the Vue) */
+.history-section {
+  padding: 0.75rem 0 0.75rem 0.95rem;
+  border-left: 3px solid rgba(176, 0, 0, 0.35);
+}
+
+.history-section + .history-section {
+  border-top: 1px dashed rgba(17, 24, 39, 0.10);
+}
+
+/* Images grid if present */
+.history-images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.history-images img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+}
+
+@media (max-width: 700px) {
+  .history-images {
+    grid-template-columns: 1fr;
+  }
 }
