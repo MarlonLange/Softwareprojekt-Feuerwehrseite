@@ -494,6 +494,58 @@ export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
+  collectionName: 'histories';
+  info: {
+    displayName: 'Historie';
+    pluralName: 'histories';
+    singularName: 'historie';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Bild1: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Bild2: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::historie.historie'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Textabschnitt_1: Schema.Attribute.Text;
+    Textabschnitt_10: Schema.Attribute.Text;
+    Textabschnitt_11: Schema.Attribute.Text;
+    Textabschnitt_12: Schema.Attribute.Text;
+    Textabschnitt_13: Schema.Attribute.Text;
+    Textabschnitt_14: Schema.Attribute.Text;
+    Textabschnitt_15: Schema.Attribute.Text;
+    Textabschnitt_16: Schema.Attribute.Text;
+    Textabschnitt_17: Schema.Attribute.Text;
+    Textabschnitt_18: Schema.Attribute.Text;
+    Textabschnitt_19: Schema.Attribute.Text;
+    Textabschnitt_2: Schema.Attribute.Text;
+    Textabschnitt_20: Schema.Attribute.Text;
+    Textabschnitt_21: Schema.Attribute.Text;
+    Textabschnitt_22: Schema.Attribute.Text;
+    Textabschnitt_3: Schema.Attribute.Text;
+    Textabschnitt_4: Schema.Attribute.Text;
+    Textabschnitt_5: Schema.Attribute.Text;
+    Textabschnitt_6: Schema.Attribute.Text;
+    Textabschnitt_7: Schema.Attribute.Text;
+    Textabschnitt_8: Schema.Attribute.Text;
+    Textabschnitt_9: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
   collectionName: 'impressums';
   info: {
@@ -563,6 +615,96 @@ export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
       'komponenten.textabschnitt',
       true
     >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung
+  extends Struct.SingleTypeSchema {
+  collectionName: 'ueber_uns_einsatzabteilungs';
+  info: {
+    displayName: 'UeberUns_Einsatzabteilung';
+    pluralName: 'ueber-uns-einsatzabteilungs';
+    singularName: 'ueber-uns-einsatzabteilung';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Textabschnitt: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiUeberUnsFoerdervereinUeberUnsFoerderverein
+  extends Struct.SingleTypeSchema {
+  collectionName: 'ueber_uns_foerdervereins';
+  info: {
+    displayName: 'UeberUns_Foerderverein';
+    pluralName: 'ueber-uns-foerdervereins';
+    singularName: 'ueber-uns-foerderverein';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ueber-uns-foerderverein.ueber-uns-foerderverein'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Textabschnitt: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr
+  extends Struct.SingleTypeSchema {
+  collectionName: 'ueber_uns_jugendfeuerwehrs';
+  info: {
+    displayName: 'UeberUns_Jugendfeuerwehr';
+    pluralName: 'ueber-uns-jugendfeuerwehrs';
+    singularName: 'ueber-uns-jugendfeuerwehr';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Textabschnitt: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1081,8 +1223,12 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
+      'api::historie.historie': ApiHistorieHistorie;
       'api::impressum.impressum': ApiImpressumImpressum;
       'api::satzung.satzung': ApiSatzungSatzung;
+      'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung': ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung;
+      'api::ueber-uns-foerderverein.ueber-uns-foerderverein': ApiUeberUnsFoerdervereinUeberUnsFoerderverein;
+      'api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr': ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

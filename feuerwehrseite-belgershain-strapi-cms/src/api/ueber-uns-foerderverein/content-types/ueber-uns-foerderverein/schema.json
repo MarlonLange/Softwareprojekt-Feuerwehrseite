@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "ueber_uns_foerdervereins",
+  "info": {
+    "singularName": "ueber-uns-foerderverein",
+    "pluralName": "ueber-uns-foerdervereins",
+    "displayName": "UeberUns_Foerderverein"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Textabschnitt": {
+      "type": "text"
+    }
+  }
+}

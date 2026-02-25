@@ -5,7 +5,11 @@ import kontakt from './components/einsatzabteilung/kontakt.vue'
 import impressum from './components/impressum.vue'
 import datenschutzerklaerung from './components/datenschutzerklaerung.vue'
 import kalender from './components/kalenderbereich/kalender.vue'
-import satzung_foerderverein from './components/foerderverein/satzung.vue';
+import satzung_foerderverein from './components/foerderverein/satzung.vue'
+import ueberUnsein from './components/ueberUns/einsatzabteilung.vue'
+import ueberUnsjug from './components/ueberUns/jugendfeuerwehr.vue'
+import ueberUnsfoe from './components/ueberUns/foerderverein.vue'
+import historie from './components/historie.vue';
 
 export default [
   { path: '/', component: start},
@@ -15,5 +19,9 @@ export default [
   { path: '/impressum', component: impressum },
   { path: '/datenschutzerklaerung', component: datenschutzerklaerung },
   { path: '/kalenderbereich/kalender', component: kalender },
-  { path: '/foerderverein/satzung', component: satzung_foerderverein}
+  { path: '/foerderverein/satzung', component: satzung_foerderverein},
+  { path: '/ueberUns/einsatzabteilung', component: ueberUnsein },
+  { path: '/ueberUns/jugendfeuerwehr', component: ueberUnsjug },
+  { path: '/ueberUns/foerderverein', component: ueberUnsfoe },
+  { path: '/historie', component: historie }
 ]
