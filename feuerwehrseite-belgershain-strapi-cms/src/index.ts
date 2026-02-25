@@ -25,6 +25,7 @@ async function single_type_fixture_laden<T extends UID.ContentType>(
     }
   }
 }
+}
 
 // Die Funktionen von Strapi selbst werden beim Testen ignoriert
 
@@ -215,5 +216,4 @@ export default {
     });
   },
 };
-/* v8 ignore stop */
-};  
+/* v8 ignore stop */  
