@@ -1,0 +1,104 @@
+{
+  "kind": "singleType",
+  "collectionName": "histories",
+  "info": {
+    "singularName": "historie",
+    "pluralName": "histories",
+    "displayName": "Historie"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Textabschnitt_1": {
+      "type": "text"
+    },
+    "Textabschnitt_2": {
+      "type": "text"
+    },
+    "Textabschnitt_3": {
+      "type": "text"
+    },
+    "Textabschnitt_4": {
+      "type": "text"
+    },
+    "Textabschnitt_5": {
+      "type": "text"
+    },
+    "Textabschnitt_6": {
+      "type": "text"
+    },
+    "Textabschnitt_7": {
+      "type": "text"
+    },
+    "Textabschnitt_8": {
+      "type": "text"
+    },
+    "Textabschnitt_9": {
+      "type": "text"
+    },
+    "Textabschnitt_10": {
+      "type": "text"
+    },
+    "Textabschnitt_11": {
+      "type": "text"
+    },
+    "Textabschnitt_12": {
+      "type": "text"
+    },
+    "Textabschnitt_13": {
+      "type": "text"
+    },
+    "Textabschnitt_14": {
+      "type": "text"
+    },
+    "Textabschnitt_15": {
+      "type": "text"
+    },
+    "Textabschnitt_16": {
+      "type": "text"
+    },
+    "Textabschnitt_17": {
+      "type": "text"
+    },
+    "Textabschnitt_18": {
+      "type": "text"
+    },
+    "Textabschnitt_19": {
+      "type": "text"
+    },
+    "Textabschnitt_20": {
+      "type": "text"
+    },
+    "Textabschnitt_21": {
+      "type": "text"
+    },
+    "Textabschnitt_22": {
+      "type": "text"
+    },
+    "Bild1": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Bild2": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    }
+  }
+}

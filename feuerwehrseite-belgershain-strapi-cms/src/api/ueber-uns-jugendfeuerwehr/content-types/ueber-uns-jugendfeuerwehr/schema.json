@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "ueber_uns_jugendfeuerwehrs",
+  "info": {
+    "singularName": "ueber-uns-jugendfeuerwehr",
+    "pluralName": "ueber-uns-jugendfeuerwehrs",
+    "displayName": "UeberUns_Jugendfeuerwehr"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Textabschnitt": {
+      "type": "text"
+    }
+  }
+}
