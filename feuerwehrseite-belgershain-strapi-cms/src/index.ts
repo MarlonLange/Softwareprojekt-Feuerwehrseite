@@ -2,7 +2,32 @@ import type { Core } from '@strapi/strapi';
 import type { UID } from '@strapi/types';
 import { Input } from '@strapi/types/dist/modules/documents/params/data';
 
+/* ------- Die Funktion funktioniert so nicht, die muss sich Roland nochmal anschauen
+
 export async function single_type_fixture_laden<T extends UID.ContentType>(api_endpunkt: T, objekt: Input<T>) {
+async function single_type_fixture_laden<T extends UID.ContentType>(
+  api_endpunkt: T,
+  objekt: Input<T>
+) {
+  const existing = (await strapi.db.query(api_endpunkt).count()) > 0;
+  if (!existing) {
+    console.log('INFO: ' + api_endpunkt + ' geladen.');
+    const doc_service = strapi.documents(api_endpunkt);
+    const doc = await doc_service.create({
+      data: objekt,
+    });
+    if ('publish' in doc_service) {
+      await (
+        doc_service as typeof doc_service & {
+          publish: (params: { documentId: string }) => Promise<any>;
+        }
+      ).publish({
+        documentId: doc.documentId,
+      });
+    }
+  }
+}
+*/
 async function single_type_fixture_laden<T extends UID.ContentType>(
   api_endpunkt: T,
   objekt: Input<T>
@@ -214,6 +239,4 @@ export default {
       Textabschnitt_22: "Das 85-jährige Jubiläum wurde mit der ganzen Gemeinde gefeiert."
     });
   },
-};
-/* v8 ignore stop */
-};  
+}; 
