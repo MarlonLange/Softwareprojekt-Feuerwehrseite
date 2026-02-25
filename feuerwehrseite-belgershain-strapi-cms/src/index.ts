@@ -2,8 +2,7 @@ import type { Core } from '@strapi/strapi';
 import type { UID } from '@strapi/types';
 import { Input } from '@strapi/types/dist/modules/documents/params/data';
 
-export async function single_type_fixture_laden<T extends UID.ContentType>(api_endpunkt: T, objekt: Input<T>) {
-async function single_type_fixture_laden<T extends UID.ContentType>(
+export async function single_type_fixture_laden<T extends UID.ContentType>(
   api_endpunkt: T,
   objekt: Input<T>
 ) {
@@ -25,10 +24,9 @@ async function single_type_fixture_laden<T extends UID.ContentType>(
     }
   }
 }
-}
 
 // Die Funktionen von Strapi selbst werden beim Testen ignoriert
-
+/* v8 ignore start */  
 export default {
     /**
    * An asynchronous register function that runs before
