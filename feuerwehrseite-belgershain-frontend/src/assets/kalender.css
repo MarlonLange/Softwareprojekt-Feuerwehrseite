@@ -1,11 +1,4 @@
-/* kalender.css
-   Modernized responsive + accessibility improvements
-   - CSS variables for consistent theming
-   - Desktop month grid + (desktop-only) week timeline
-   - Mobile agenda month view
-   - Hover previews gated behind (hover:hover) and (pointer:fine)
-   - prefers-reduced-motion support
-*/
+/* kalender.css */
 
 :root {
   --kal-max-width: 1250px;
@@ -33,10 +26,8 @@
 
   --kal-focus: rgba(64,158,255,0.45);
 
-  /* touch target baseline */
   --kal-hit: 44px;
 
-  /* week timeline sizing */
   --week-col: 160px;
   --week-sbw: 0px;
 }
@@ -82,19 +73,16 @@
   gap: 8px;
 }
 
-/* Pfeile größer (wenn du die Klasse nav-arrow setzt) */
 .kalender-toolbar .nav-arrow {
   font-size: 22px;
   font-weight: 900;
   line-height: 1;
 }
 
-/* Selects größer (Text) */
 .kalender-toolbar .el-select {
   font-size: 16px;
 }
 
-/* Select “Input”-Höhe/Padding (Element Plus v2: häufig el-select__wrapper) */
 .kalender-toolbar .el-select .el-select__wrapper,
 .kalender-toolbar .el-select .el-input__wrapper {
   min-height: 44px;
@@ -115,13 +103,11 @@
   border-color: var(--kal-primary);
 }
 
-/* help Element Plus buttons meet touch target baselines */
 .kalender-toolbar .el-button,
 .kalender-toolbar .el-select {
   min-height: var(--kal-hit);
 }
 
-/* Mobile toolbar layout hooks (used by KalenderToolbar.vue) */
 .kalender-toolbar.is-mobile {
   flex-direction: column;
   align-items: stretch;
@@ -213,7 +199,6 @@
   user-select: none;
   box-shadow: var(--kal-shadow-sm);
 
-  /* button reset */
   border: 0;
   text-align: left;
   background: #666;
@@ -228,7 +213,6 @@
   outline-offset: 2px;
 }
 
-/* Hover preview: default hidden, enabled only on hover-capable devices */
 .event-preview { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
@@ -613,7 +597,6 @@
 
 .week-timeline-daycol .hour-line { display: none; }
 
-/* Timeline events are buttons now */
 .timeline-event {
   box-sizing: border-box;
   position: absolute;
@@ -644,14 +627,12 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-  :root { --week-col: 240px; } /* retained for completeness */
+  :root { --week-col: 240px; } 
 
   .kalender-container { padding: 14px; }
 
-  /* Quick-fix guard: if month-grid ever becomes 1-column, hide alignment empties */
   .day-cell.empty { display: none; }
 
-  /* Disable hover previews on touch-first widths (capability guard also exists) */
   .event-preview { display: none !important; }
 
   .week-swipe-hint { display: block; }

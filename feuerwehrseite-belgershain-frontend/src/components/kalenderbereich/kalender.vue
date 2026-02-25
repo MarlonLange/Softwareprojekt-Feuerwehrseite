@@ -19,7 +19,7 @@
       @changeDate="setDate"
     />
 
-    <!-- MONTH (DESKTOP/TABLET): classic 7-column grid -->
+    <!-- MONTH (DESKTOP/TABLET) -->
     <div v-if="view === 'month' && !isMobile" class="month-grid" role="grid" aria-label="Monatsansicht">
       <div
         class="weekday"
@@ -305,7 +305,7 @@ export default {
 
       for (let d = 1; d <= lastOfMonth.getDate(); d++) {
         const dt = new Date(y, m, d);
-        const dow = dt.getDay(); // So=0 ... Sa=6
+        const dow = dt.getDay();
         const isWeekend = dow === 0 || dow === 6;
 
         const dateStr = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -365,7 +365,7 @@ export default {
     },
 
     weekDaysComputed() {
-      const base = this.getWeekStart(this.currentDate); // Monday
+      const base = this.getWeekStart(this.currentDate);
 
       return Array.from({ length: 7 }, (_, i) => {
         const d = new Date(base);
@@ -421,20 +421,16 @@ export default {
   },
 
   mounted() {
-    // Create Strapi client and fetch events using Options API lifecycle (no Composition API hooks here)
     this.setupStrapiClient();
     this.fetchEventsFromStrapi();
 
-    // Reactive mobile detection via matchMedia + change event
     this.setupMobileMediaQuery();
 
-    // Keep timeline scrollbar width accurate (desktop week view only).
     this._onResize = () => {
       if (this.view === "week" && !this.isMobile) this.updateWeekScrollbarWidth();
     };
     window.addEventListener("resize", this._onResize);
 
-    // If week view is active on mount, align scroll to focus hours.
     if (this.view === "week" && !this.isMobile) {
       this.scrollWeekToFocus();
       this.$nextTick(() => this.updateWeekScrollbarWidth());
@@ -473,7 +469,6 @@ export default {
       });
     },
     isMobile(newVal) {
-      // Force month view when entering mobile layouts
       if (newVal && this.view === "week") this.view = "month";
     },
   },
@@ -492,7 +487,6 @@ export default {
       // initial
       apply(this._mql.matches);
 
-      // reactive changes (rotate/resize)
       this._onMqChange = (e) => apply(e.matches);
 
       if (this._mql.addEventListener) this._mql.addEventListener("change", this._onMqChange);
@@ -522,7 +516,6 @@ export default {
     },
 
     extractArray(candidate) {
-      // Tolerate a few common shapes (array, {data:[]}, etc.)
       if (Array.isArray(candidate)) return candidate;
       if (Array.isArray(candidate?.data)) return candidate.data;
       if (Array.isArray(candidate?.results)) return candidate.results;
@@ -564,7 +557,6 @@ export default {
       };
 
       try {
-        // Strapi Client: collection().find(queryParams) (Strapi docs)
         const res = await this._strapiClient.collection("dienstplans").find({
           populate: "*",
         });
@@ -621,12 +613,10 @@ export default {
       }
     },
 
-    // Accessibility helpers
     eventAriaLabel(event) {
       const parts = [];
       if (event?.title) parts.push(event.title);
 
-      // Date: create local-safe date from ISO components (avoid UTC-only parsing pitfall)
       const d = this.safeLocalDateFromISO(event?.date);
       if (d) {
         parts.push(
@@ -659,9 +649,7 @@ export default {
       return new Date(y, mo - 1, d);
     },
 
-    // Navigation / view
     changeView(v) {
-      // Week view is intentionally not available on mobile
       if (this.isMobile && v === "week") return;
 
       this.view = v;
@@ -680,7 +668,7 @@ export default {
     getWeekStart(date) {
       const base = new Date(date);
       base.setHours(0, 0, 0, 0);
-      const day = base.getDay() || 7; // So=0 -> 7
+      const day = base.getDay() || 7;
       base.setDate(base.getDate() - day + 1);
       return base;
     },
@@ -716,7 +704,6 @@ export default {
       const d = new Date(this.currentDate);
       d.setFullYear(year);
       d.setMonth(month);
-      // If week view, align to Monday
       this.currentDate = this.view === "week" ? this.getWeekStart(d) : d;
     },
 

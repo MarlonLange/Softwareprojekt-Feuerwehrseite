@@ -77,19 +77,16 @@ export default {
   },
 
   mounted() {
-    // Store and later restore focus to the triggering control (WAI dialog expectations).
     this._previouslyFocused = document.activeElement;
 
-    // Prevent background scroll while modal is open (optional but improves UX).
     this._previousBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Focus the close button first (predictable, always available).
+    // Focus the close button
     this.$nextTick(() => {
       this.$refs.dialog?.focus?.();
     });
 
-    // Basic focus trap + ESC close.
     this._onKeydown = (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -132,19 +129,15 @@ export default {
   beforeUnmount() {
     window.removeEventListener("keydown", this._onKeydown);
 
-    // Restore scroll
     document.body.style.overflow = this._previousBodyOverflow ?? "";
 
-    // Restore focus (if still possible)
     const el = this._previouslyFocused;
     if (el && typeof el.focus === "function") {
-      // Delay helps if parent just re-rendered after closing.
       setTimeout(() => el.focus(), 0);
     }
   },
 
   methods: {
-    // Return focusable elements for focus trapping
     getFocusable(root) {
       const selectors = [
         "a[href]",
@@ -158,7 +151,6 @@ export default {
         .filter((el) => !el.hasAttribute("disabled") && !el.getAttribute("aria-hidden"));
     },
 
-    // Avoid parsing YYYY-MM-DD as UTC by constructing Date from components.
     prettyDate(iso) {
       if (!iso) return "—";
       const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);

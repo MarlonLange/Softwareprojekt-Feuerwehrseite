@@ -196,38 +196,33 @@ body {
 
 /* Vue Root */
 #app {
-  min-height: 100dvh;   /* besser als 100vh auf Mobile */
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-/* Falls du einen Layout-Wrapper hast */
 .common-layout {
   flex: 1;
   display: flex;
   flex-direction: column;
 }
 
-/* Element Plus Container als Spalte + volle Höhe */
 .el-container {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
-/* Header & Footer nicht wachsen lassen */
 .el-header,
 .el-footer {
   flex: 0 0 auto;
 }
 
-/* Main soll den freien Platz füllen */
 .el-main,
 main {
   flex: 1 1 auto;
 }
 
-/* Optional: Footer immer nach unten drücken, selbst wenn irgendwo noch was "zwischenhängt" */
 .el-footer {
   margin-top: auto;
   padding: 0 !important;
@@ -260,22 +255,19 @@ main {
   }
 }
 
-/* Fix: lange Seiten-Überschriften auf Mobile sauber umbrechen */
 .el-main h1,
 main h1 {
   max-width: 100%;
-  white-space: normal;        /* wichtig: Umbrechen erlauben */
-  overflow-wrap: anywhere;    /* bricht notfalls auch lange Wörter */
+  white-space: normal;
+  overflow-wrap: anywhere;
   word-break: break-word;
   hyphens: auto;
 
-  /* responsive Größe */
   font-size: clamp(1.6rem, 6vw, 2.4rem);
   line-height: 1.15;
   margin: 0 0 0.75rem;
 }
 
-/* optional: etwas Luft links/rechts auf Mobile */
 @media (max-width: 600px) {
   .el-main,
   main {

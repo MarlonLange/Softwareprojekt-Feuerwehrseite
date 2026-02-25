@@ -1,5 +1,4 @@
 <script setup>
-// TODO: TypeScript-Datentypen benutzen
 import { strapi } from '@strapi/client';
 import { ref, onMounted } from "vue";
 
