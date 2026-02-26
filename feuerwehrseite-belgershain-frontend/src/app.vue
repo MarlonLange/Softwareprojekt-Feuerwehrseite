@@ -103,16 +103,16 @@ function onDrawerClosed() {
           <el-sub-menu index="1">
             <template #title>Einsatzabteilung</template>
             <el-menu-item index="/einsatzabteilung/dienstplan">Dienstplan</el-menu-item>
-            <el-menu-item index="/einsatzabteilung/kontakt">Kontakt</el-menu-item>
             <el-menu-item index="1-4" disabled>Einsatzchronik</el-menu-item>
             <el-menu-item index="1-5" disabled>Aktuelles</el-menu-item>
+            <el-menu-item index="/ueberUns/einsatzabteilung">Über uns</el-menu-item> 
           </el-sub-menu>
 
           <el-sub-menu index="2">
             <template #title>Jugendfeuerwehr</template>
             <el-menu-item index="2-1" disabled>Dienstplan</el-menu-item>
-            <el-menu-item index="2-2" disabled>Kontakt</el-menu-item>
             <el-menu-item index="2-3" disabled>Aktuelles</el-menu-item>
+            <el-menu-item index="/ueberUns/jugendfeuerwehr">Über uns</el-menu-item> 
           </el-sub-menu>
 
           <el-sub-menu index="3">
@@ -120,9 +120,11 @@ function onDrawerClosed() {
             <el-menu-item index="/foerderverein/satzung">Satzung und Mitgliedsantrag</el-menu-item>
             <el-menu-item index="3-2" disabled>Aktuelle Projekte</el-menu-item>
             <el-menu-item index="3-3" disabled>Veranstaltungen</el-menu-item>
+            <el-menu-item index="/ueberUns/foerderverein">Über uns</el-menu-item> 
           </el-sub-menu>
 
-          <el-menu-item index="4" disabled>Technik</el-menu-item>
+          <el-menu-item index="/historie">Historie</el-menu-item>
+          <el-menu-item index="/einsatzabteilung/kontakt">Kontakt</el-menu-item>
 
           <el-menu-item index="/kalenderbereich/kalender" class="calendar-item" aria-label="Kalender">
             <svg
@@ -179,17 +181,19 @@ function onDrawerClosed() {
                 <router-link to="/einsatzabteilung/dienstplan" class="drawer-link" @click="closeMobileNav">
                   Dienstplan
                 </router-link>
-                <router-link to="/einsatzabteilung/kontakt" class="drawer-link" @click="closeMobileNav">
-                  Kontakt
-                </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Einsatzchronik <em class="soon">bald</em></span>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelles <em class="soon">bald</em></span>
+                <router-link to="/ueberUns/einsatzabteilung" class="drawer-link" @click="closeMobileNav">
+                  Über uns
+                </router-link>
               </el-collapse-item>
 
               <el-collapse-item title="Jugendfeuerwehr" name="jugend">
                 <span class="drawer-link is-disabled" aria-disabled="true">Dienstplan <em class="soon">bald</em></span>
-                <span class="drawer-link is-disabled" aria-disabled="true">Kontakt <em class="soon">bald</em></span>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelles <em class="soon">bald</em></span>
+                <router-link to="/ueberUns/jugendfeuerwehr" class="drawer-link" @click="closeMobileNav">
+                  Über uns
+                </router-link>
               </el-collapse-item>
 
               <el-collapse-item title="Förderverein" name="foerder">
@@ -198,10 +202,19 @@ function onDrawerClosed() {
                 </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelle Projekte <em class="soon">bald</em></span>
                 <span class="drawer-link is-disabled" aria-disabled="true">Veranstaltungen <em class="soon">bald</em></span>
+                <router-link to="/ueberUns/foerderverein" class="drawer-link" @click="closeMobileNav">
+                  Über uns
+                </router-link>
               </el-collapse-item>
             </el-collapse>
 
-            <span class="drawer-link is-disabled" aria-disabled="true">Technik <em class="soon">bald</em></span>
+            <router-link to="/historie" class="drawer-link" @click="closeMobileNav">
+                  Historie
+            </router-link>
+
+            <router-link to="/einsatzabteilung/kontakt" class="drawer-link" @click="closeMobileNav">
+                  Kontakt
+            </router-link>
           </nav>
         </el-drawer>
       </el-header>

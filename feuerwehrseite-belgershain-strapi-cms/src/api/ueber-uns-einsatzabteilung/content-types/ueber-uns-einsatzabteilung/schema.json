@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "ueber_uns_einsatzabteilungs",
+  "info": {
+    "singularName": "ueber-uns-einsatzabteilung",
+    "pluralName": "ueber-uns-einsatzabteilungs",
+    "displayName": "UeberUns_Einsatzabteilung"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Textabschnitt": {
+      "type": "text"
+    }
+  }
+}
