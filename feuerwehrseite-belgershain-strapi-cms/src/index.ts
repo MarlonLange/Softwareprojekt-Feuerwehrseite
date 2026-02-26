@@ -213,5 +213,5 @@ export default {
       Textabschnitt_22: "Das 85-jährige Jubiläum wurde mit der ganzen Gemeinde gefeiert."
     });
   },
-};
-/* v8 ignore stop */  
+}; 
+/* v8 ignore stop */
