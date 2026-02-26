@@ -587,6 +587,37 @@ export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
+  collectionName: 'kontakts';
+  info: {
+    displayName: 'Kontakt';
+    pluralName: 'kontakts';
+    singularName: 'kontakt';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Kontaktbereich: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      false
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::kontakt.kontakt'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
   collectionName: 'satzungs';
   info: {
@@ -1226,6 +1257,7 @@ declare module '@strapi/strapi' {
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
       'api::historie.historie': ApiHistorieHistorie;
       'api::impressum.impressum': ApiImpressumImpressum;
+      'api::kontakt.kontakt': ApiKontaktKontakt;
       'api::satzung.satzung': ApiSatzungSatzung;
       'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung': ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung;
       'api::ueber-uns-foerderverein.ueber-uns-foerderverein': ApiUeberUnsFoerdervereinUeberUnsFoerderverein;

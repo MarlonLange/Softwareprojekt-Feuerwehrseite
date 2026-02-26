@@ -10,6 +10,32 @@
     },
     "Text": {
       "type": "text"
+    },
+    "Telefon": {
+      "type": "string"
+    },
+    "E_Mail": {
+      "type": "string"
+    },
+    "Adresse": {
+      "type": "text"
+    },
+    "Oeffnungszeiten": {
+      "type": "text"
+    },
+    "Kontaktpersonen": {
+      "type": "string"
+    },
+    "Social_Links": {
+      "type": "component",
+      "component": "komponenten.textabschnitt",
+      "repeatable": true
+    },
+    "Karte": {
+      "type": "text"
+    },
+    "Freier_Hinweis": {
+      "type": "text"
     }
   },
   "config": {}

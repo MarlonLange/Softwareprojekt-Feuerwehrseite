@@ -5,10 +5,10 @@
   },
   "options": {},
   "attributes": {
-    "Titel": {
+    "Plattform": {
       "type": "string"
     },
-    "Text": {
+    "URL": {
       "type": "text"
     }
   },
