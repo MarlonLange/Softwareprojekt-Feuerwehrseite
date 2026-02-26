@@ -272,7 +272,7 @@ onUnmounted(() => {
             </p>
 
             <div class="hero-actions">
-              <RouterLink class="hero-link" to="/einsatzabteilung/kontakt">
+              <RouterLink class="hero-link" to="/kontakt">
                 <el-button type="danger" size="large" class="hero-btn">
                   Kontakt
                 </el-button>

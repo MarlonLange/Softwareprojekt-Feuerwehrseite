@@ -1,120 +1,122 @@
 <script setup>
-import { strapi } from "@strapi/client";
-import { ref, onMounted, computed } from "vue";
+import { strapi } from "@strapi/client"
+import { ref, onMounted, computed } from "vue"
 
 const client = strapi({
   baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
   auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
-});
+})
 
-const page = ref(null);
-const loading = ref(true);
-const errorMsg = ref("");
+const page = ref(null)
+const loading = ref(true)
+const errorMsg = ref("")
 
-const hasOpenedSatzung = ref(false);
-const confirmedRead = ref(false);
+const hasOpenedSatzung = ref(false)
+const confirmedRead = ref(false)
+const showPreview = ref(false)
 
-const showPreview = ref(false);
+const data = computed(() => page.value?.attributes ?? page.value ?? null)
 
 function normalizeFile(field) {
-  if (!field) return null;
+  if (!field) return null
 
-  // Variante: { data: { attributes: { url, name } } }
+  // { data: { attributes: { url, name, mime } } }
   if (field?.data?.attributes) {
-    const a = field.data.attributes;
-    return {
-      url: a.url,
-      name: a.name || "Download",
-      mime: a.mime,
-    };
+    const a = field.data.attributes
+    return { url: a.url, name: a.name || "Download", mime: a.mime }
   }
 
-  // Variante: { url, name }
+  // { url, name, mime }
   if (field?.url) {
-    return {
-      url: field.url,
-      name: field.name || "Download",
-      mime: field.mime,
-    };
+    return { url: field.url, name: field.name || "Download", mime: field.mime }
   }
 
-  if (Array.isArray(field) && field.length) {
-    return normalizeFile(field[0]);
-  }
+  // Arrays
+  if (Array.isArray(field) && field.length) return normalizeFile(field[0])
+
+  // { data: [ { attributes: {...} } ] }
   if (Array.isArray(field?.data) && field.data.length) {
-    const first = field.data[0];
-    const a = first?.attributes || {};
-    return { url: a.url, name: a.name || "Download", mime: a.mime };
+    const first = field.data[0]
+    const a = first?.attributes || {}
+    return { url: a.url, name: a.name || "Download", mime: a.mime }
   }
 
-  return null;
+  return null
 }
 
-const baseURL = computed(() => `${import.meta.env.VITE_STRAPI_URL}`.replace(/\/$/, ""));
+const baseURL = computed(() =>
+  `${import.meta.env.VITE_STRAPI_URL}`.replace(/\/$/, "")
+)
 
 function toAbsoluteUrl(maybeRelativeUrl) {
-  if (!maybeRelativeUrl) return "";
-  if (/^https?:\/\//i.test(maybeRelativeUrl)) return maybeRelativeUrl;
-  return `${baseURL.value}${maybeRelativeUrl.startsWith("/") ? "" : "/"}${maybeRelativeUrl}`;
+  if (!maybeRelativeUrl) return ""
+  if (/^https?:\/\//i.test(maybeRelativeUrl)) return maybeRelativeUrl
+  return `${baseURL.value}${maybeRelativeUrl.startsWith("/") ? "" : "/"}${maybeRelativeUrl}`
 }
 
-const satzungFile = computed(() => normalizeFile(page.value?.SatzungPDF));
-const antragFile = computed(() => normalizeFile(page.value?.MitgliedsantragPDF));
+const satzungFile = computed(() => normalizeFile(data.value?.SatzungPDF))
+const antragFile = computed(() => normalizeFile(data.value?.MitgliedsantragPDF))
 
-const satzungUrl = computed(() => toAbsoluteUrl(satzungFile.value?.url));
-const antragUrl = computed(() => toAbsoluteUrl(antragFile.value?.url));
+const satzungUrl = computed(() => toAbsoluteUrl(satzungFile.value?.url))
+const antragUrl = computed(() => toAbsoluteUrl(antragFile.value?.url))
 
-const canCheck = computed(() => hasOpenedSatzung.value);
-const canProceed = computed(() => confirmedRead.value && hasOpenedSatzung.value);
+const canCheck = computed(() => hasOpenedSatzung.value)
+const canProceed = computed(() => confirmedRead.value && hasOpenedSatzung.value)
 
 function openSatzung() {
-  if (!satzungUrl.value) return;
-  hasOpenedSatzung.value = true;
-
-  window.open(satzungUrl.value, "_blank", "noopener,noreferrer");
+  if (!satzungUrl.value) return
+  hasOpenedSatzung.value = true
+  window.open(satzungUrl.value, "_blank", "noopener,noreferrer")
 }
 
 function downloadAntrag() {
-  if (!canProceed.value || !antragUrl.value) return;
-  window.open(antragUrl.value, "_blank", "noopener,noreferrer");
+  if (!canProceed.value || !antragUrl.value) return
+  window.open(antragUrl.value, "_blank", "noopener,noreferrer")
 }
 
 async function load() {
-  loading.value = true;
-  errorMsg.value = "";
+  loading.value = true
+  errorMsg.value = ""
+
   try {
     const res = await client.single("satzung").find({
-      populate: ["Seitentitel", "Textabschnitt", "SatzungPDF", "MitgliedsantragPDF"],
-    });
-    page.value = res?.data ?? null;
+      populate: {
+        Seitentitel: true,
+        Textabschnitt: true,
+        SatzungPDF: true,
+        MitgliedsantragPDF: true,
+      },
+    })
+
+    console.log("Satzung response:", res)
+    page.value = res?.data ?? null
   } catch (e) {
     errorMsg.value =
-      "Konnte die Inhalte nicht laden. Prüfe bitte Strapi-URL/Token und den Single-Type-Namen (satzung).";
-    console.error(e);
+      "Konnte die Inhalte nicht laden. Prüfe bitte Strapi-URL/Token und den Single-Type-Namen (satzung)."
+    console.error(e)
   } finally {
-    loading.value = false;
+    loading.value = false
   }
 }
 
 const hasTextabschnitte = computed(() => {
-  if (!Array.isArray(page.value?.Textabschnitt)) return false;
+  if (!Array.isArray(data.value?.Textabschnitt)) return false
+  return data.value.Textabschnitt.some(
+    (t) => t?.Titel?.trim() || t?.Text?.trim()
+  )
+})
 
-  return page.value.Textabschnitt.some(
-    t => t?.Titel?.trim() || t?.Text?.trim()
-  );
-});
-
-onMounted(load);
+onMounted(load)
 </script>
 
 <template>
   <div class="page-wrap">
     <!-- Header -->
     <div class="header">
-      <div class="title">
-        <h1>{{ page?.Seitentitel?.[0]?.Titel || "Satzung & Mitgliedschaft" }}</h1>
-        <p class="subtitle">
-          {{ page?.Seitentitel?.[0]?.Text || "Bitte lese die Satzung, bevor du den Mitgliedsantrag herunterlädst." }}
+      <div v-if="data" class="title">
+        <h1>{{ data?.Seitentitel?.Titel }}</h1>
+        <p v-if="data?.Seitentitel?.Text" class="subtitle" style="white-space: pre-line;">
+          {{ data.Seitentitel.Text }}
         </p>
       </div>
     </div>
@@ -136,7 +138,9 @@ onMounted(load);
         <section class="card">
           <div class="card-head">
             <h2>Satzung</h2>
-            <p class="hint">Die Satzung muss geöffnet und bestätigt werden, bevor der Antrag heruntergeladen werden kann.</p>
+            <p class="hint">
+              Die Satzung muss geöffnet und bestätigt werden, bevor der Antrag heruntergeladen werden kann.
+            </p>
           </div>
 
           <div class="actions">
@@ -151,14 +155,8 @@ onMounted(load);
 
           <div class="confirm">
             <label class="checkbox">
-              <input
-                type="checkbox"
-                :disabled="!canCheck"
-                v-model="confirmedRead"
-              />
-              <span>
-                Ich habe die Satzung gelesen und zur Kenntnis genommen.
-              </span>
+              <input type="checkbox" :disabled="!canCheck" v-model="confirmedRead" />
+              <span>Ich habe die Satzung gelesen und zur Kenntnis genommen.</span>
             </label>
 
             <p v-if="!hasOpenedSatzung" class="micro">
@@ -206,24 +204,22 @@ onMounted(load);
       </div>
 
       <!-- Fullwidth Vorschau unten -->
-        <section v-if="showPreview && satzungUrl" class="preview-wide card">
-                <div class="preview-wide-head">
-                        <h2>Satzung Vorschau</h2>
-                        <button class="btn ghost" @click="showPreview = false">Vorschau schließen</button>
-                </div>
+      <section v-if="showPreview && satzungUrl" class="preview-wide card">
+        <div class="preview-wide-head">
+          <h2>Satzung Vorschau</h2>
+          <button class="btn ghost" @click="showPreview = false">Vorschau schließen</button>
+        </div>
 
-                <div class="preview-wide-frame">
-                        <iframe :src="satzungUrl" title="Satzung Vorschau" loading="lazy"></iframe>
-                </div>
-        </section>
+        <div class="preview-wide-frame">
+          <iframe :src="satzungUrl" title="Satzung Vorschau" loading="lazy"></iframe>
+        </div>
+      </section>
 
       <!-- Optional Textabschnitte -->
       <div v-if="hasTextabschnitte" class="sections">
-        <div v-for="t in page.Textabschnitt" :key="t.id" class="legal-card">
-                <h3 v-if="t.Titel">{{ t.Titel }}</h3>
-                <p v-if="t.Text" style="white-space: pre-line;">
-                        {{ t.Text }}
-                </p>
+        <div v-for="t in data.Textabschnitt" :key="t.id" class="legal-card">
+          <h3 v-if="t.Titel">{{ t.Titel }}</h3>
+          <p v-if="t.Text" style="white-space: pre-line;">{{ t.Text }}</p>
         </div>
       </div>
     </template>
@@ -265,24 +261,28 @@ onMounted(load);
   gap: 10px;
   padding: 26px 12px;
   border-radius: 16px;
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .state.error {
-  border-color: rgba(200,0,0,0.15);
-  background: rgba(255,0,0,0.04);
+  border-color: rgba(200, 0, 0, 0.15);
+  background: rgba(255, 0, 0, 0.04);
 }
 
 .spinner {
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  border: 3px solid rgba(0,0,0,0.12);
-  border-top-color: rgba(0,0,0,0.55);
+  border: 3px solid rgba(0, 0, 0, 0.12);
+  border-top-color: rgba(0, 0, 0, 0.55);
   animation: spin 0.9s linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 
 /* Grid */
 .grid {
@@ -292,15 +292,17 @@ onMounted(load);
 }
 
 @media (max-width: 880px) {
-  .grid { grid-template-columns: 1fr; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Cards */
 .card {
   border-radius: 18px;
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.75);
-  box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
   padding: 14px;
   overflow: hidden;
 }
@@ -325,7 +327,7 @@ onMounted(load);
 
 .btn {
   appearance: none;
-  border: 1px solid rgba(0,0,0,0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   background: #fff;
   border-radius: 12px;
   padding: 10px 12px;
@@ -334,12 +336,17 @@ onMounted(load);
   transition: transform 0.06s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
-.btn:active { transform: translateY(1px); }
-.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 
 .btn.primary {
   background: rgba(64, 158, 255, 0.12);
-  border-color: rgba(64, 158, 255, 0.30);
+  border-color: rgba(64, 158, 255, 0.3);
 }
 
 .btn.primary:not(:disabled):hover {
@@ -354,7 +361,7 @@ onMounted(load);
 .confirm {
   margin-top: 14px;
   padding-top: 12px;
-  border-top: 1px solid rgba(0,0,0,0.07);
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
 }
 
 .checkbox {
@@ -373,7 +380,7 @@ onMounted(load);
 .micro {
   margin: 8px 0 0;
   font-size: 0.92rem;
-  color: rgba(0,0,0,0.62);
+  color: rgba(0, 0, 0, 0.62);
 }
 
 .micro.warn {
@@ -381,21 +388,6 @@ onMounted(load);
 }
 
 /* Preview */
-.preview {
-  margin-top: 12px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid rgba(0,0,0,0.08);
-  background: #fff;
-}
-
-.preview iframe {
-  width: 100%;
-  height: 520px;
-  border: 0;
-}
-
-/* Fullwidth Vorschau unten */
 .preview-wide {
   margin-top: 12px;
   padding: 14px;
@@ -417,7 +409,7 @@ onMounted(load);
 .preview-wide-frame {
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(0,0,0,0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   background: #fff;
 }
 
@@ -435,10 +427,6 @@ onMounted(load);
   }
 }
 
-@media (max-width: 520px) {
-  .preview iframe { height: 420px; }
-}
-
 /* Status pills */
 .status {
   display: flex;
@@ -453,9 +441,9 @@ onMounted(load);
   gap: 8px;
   padding: 7px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.10);
-  background: rgba(255,255,255,0.7);
-  color: rgba(0,0,0,0.65);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  color: rgba(0, 0, 0, 0.65);
   font-size: 0.92rem;
 }
 
@@ -463,7 +451,7 @@ onMounted(load);
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .pill.ok {
@@ -485,9 +473,9 @@ onMounted(load);
 
 .legal-card {
   border-radius: 18px;
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.75);
-  box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.06);
   padding: 14px;
 }
 
@@ -497,7 +485,8 @@ onMounted(load);
 }
 
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
   font-size: 0.92em;
 }
 </style>

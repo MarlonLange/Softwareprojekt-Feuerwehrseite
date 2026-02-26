@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_kontaktpeople",
+  "info": {
+    "displayName": "Kontaktperson"
+  },
+  "options": {},
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

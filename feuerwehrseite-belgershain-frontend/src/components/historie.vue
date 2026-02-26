@@ -27,24 +27,27 @@ function mediaUrl(media) {
 const bild1Url = computed(() => mediaUrl(history.value?.Bild1))
 const bild2Url = computed(() => mediaUrl(history.value?.Bild2))
 
+// ✅ NEU: Wiederholbare Komponente "Textabschnitte" -> Feld "nur_Textabschnitte"
 const abschnitte = computed(() => {
-  if (!history.value) return []
+  const items = history.value?.Textabschnitte
 
-  return Object.keys(history.value)
-    .filter((key) => key.startsWith("Textabschnitt_"))
-    .sort((a, b) => parseInt(a.split("_")[1]) - parseInt(b.split("_")[1]))
-    .map((key) => history.value[key])
+  if (!Array.isArray(items)) return []
+
+  return items
+    .map((item) => item?.nur_Textabschnitte)
     .filter(Boolean)
 })
 
 onMounted(async () => {
   const res = await client.single("historie").find({
-    populate: ["Bild1", "Bild2"],
+    // ✅ NEU: Komponente + Bilder populaten
+    populate: ["Bild1", "Bild2", "Textabschnitte"],
   })
 
   console.log("Historie:", res.data)
   console.log("Bild1:", res.data?.Bild1)
   console.log("Bild2:", res.data?.Bild2)
+  console.log("Textabschnitte:", res.data?.Textabschnitte)
 
   history.value = res.data
 })
