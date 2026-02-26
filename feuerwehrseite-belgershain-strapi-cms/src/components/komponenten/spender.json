@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_spenders",
+  "info": {
+    "displayName": "Spender"
+  },
+  "options": {},
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "Hinweis": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

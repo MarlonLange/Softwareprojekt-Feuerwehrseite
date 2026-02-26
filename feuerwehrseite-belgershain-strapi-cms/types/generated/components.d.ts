@@ -47,14 +47,38 @@ export interface KomponentenDienstplaneintrag extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenSharedSponsor extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_sponsors';
+  info: {
+    displayName: 'shared.sponsor';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    Logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Name: Schema.Attribute.String;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenSpender extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_spenders';
+  info: {
+    displayName: 'Spender';
+  };
+  attributes: {
+    Hinweis: Schema.Attribute.String;
+    Name: Schema.Attribute.String;
+  };
+}
+
 export interface KomponentenTextabschnitt extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_textabschnitts';
   info: {
     displayName: 'Textabschnitt';
   };
   attributes: {
-    Text: Schema.Attribute.Text;
-    Titel: Schema.Attribute.String;
+    Plattform: Schema.Attribute.String;
+    URL: Schema.Attribute.Text;
   };
 }
 
@@ -64,6 +88,14 @@ export interface KomponentenTitelMitText extends Struct.ComponentSchema {
     displayName: 'Titel-mit-Text';
   };
   attributes: {
+    Adresse: Schema.Attribute.Text;
+    E_Mail: Schema.Attribute.String;
+    Freier_Hinweis: Schema.Attribute.Text;
+    Karte: Schema.Attribute.Text;
+    Kontaktpersonen: Schema.Attribute.String;
+    Oeffnungszeiten: Schema.Attribute.Text;
+    Social_Links: Schema.Attribute.Component<'komponenten.textabschnitt', true>;
+    Telefon: Schema.Attribute.String;
     Text: Schema.Attribute.Text;
     Titel: Schema.Attribute.String;
   };
@@ -73,6 +105,8 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
+      'komponenten.shared-sponsor': KomponentenSharedSponsor;
+      'komponenten.spender': KomponentenSpender;
       'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;
     }

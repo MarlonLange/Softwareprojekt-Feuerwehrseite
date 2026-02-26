@@ -494,6 +494,56 @@ export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
+  collectionName: 'homepages';
+  info: {
+    displayName: 'Homepage';
+    pluralName: 'homepages';
+    singularName: 'homepage';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aboutText: Schema.Attribute.Text;
+    aboutText_2: Schema.Attribute.Text;
+    aboutTitle: Schema.Attribute.String;
+    countdownText: Schema.Attribute.Text;
+    countdownTitel: Schema.Attribute.String;
+    countdownTodayText: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    donationQr: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    donationText: Schema.Attribute.Text;
+    donationTitle: Schema.Attribute.String;
+    donationUrl: Schema.Attribute.String;
+    headline: Schema.Attribute.String;
+    historyText: Schema.Attribute.Text;
+    historyTitle: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    jubilaeumTermin: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::homepage.homepage'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Spender: Schema.Attribute.Component<'komponenten.spender', true>;
+    sponsorCarouselAutoplay: Schema.Attribute.Boolean;
+    sponsorCarouselInterval: Schema.Attribute.Integer;
+    Sponsoren: Schema.Attribute.Component<'komponenten.shared-sponsor', true>;
+    supportText: Schema.Attribute.Text;
+    supportTitle: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
   collectionName: 'impressums';
   info: {
@@ -529,6 +579,37 @@ export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
       'komponenten.titel-mit-text',
       true
     >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
+  collectionName: 'kontakts';
+  info: {
+    displayName: 'Kontakt';
+    pluralName: 'kontakts';
+    singularName: 'kontakt';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Kontaktbereich: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      false
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::kontakt.kontakt'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -832,6 +913,7 @@ export interface PluginUploadFile extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     ext: Schema.Attribute.String;
+    focalPoint: Schema.Attribute.JSON;
     folder: Schema.Attribute.Relation<'manyToOne', 'plugin::upload.folder'> &
       Schema.Attribute.Private;
     folderPath: Schema.Attribute.String &
@@ -1081,7 +1163,9 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
+      'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;
+      'api::kontakt.kontakt': ApiKontaktKontakt;
       'api::satzung.satzung': ApiSatzungSatzung;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
