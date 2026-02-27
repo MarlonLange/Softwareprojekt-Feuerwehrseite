@@ -26,6 +26,7 @@ function mediaUrl(media) {
 
 const bild1Url = computed(() => mediaUrl(history.value?.Bild1))
 const bild2Url = computed(() => mediaUrl(history.value?.Bild2))
+const bild3Url = computed(() => mediaUrl(history.value?.Bild3))
 
 // ✅ NEU: Wiederholbare Komponente "Textabschnitte" -> Feld "nur_Textabschnitte"
 const abschnitte = computed(() => {
@@ -38,16 +39,19 @@ const abschnitte = computed(() => {
     .filter(Boolean)
 })
 
+const bild3Index = computed(() => {
+  if (!abschnitte.value.length) return -1
+
+  return abschnitte.value.findIndex(text =>
+    text.includes("15.01.1928")
+  )
+})
+
 onMounted(async () => {
   const res = await client.single("historie").find({
     // ✅ NEU: Komponente + Bilder populaten
-    populate: ["Bild1", "Bild2", "Textabschnitte"],
+    populate: ["Bild1", "Bild2", "Bild3", "Textabschnitte"],
   })
-
-  console.log("Historie:", res.data)
-  console.log("Bild1:", res.data?.Bild1)
-  console.log("Bild2:", res.data?.Bild2)
-  console.log("Textabschnitte:", res.data?.Textabschnitte)
 
   history.value = res.data
 })
@@ -75,6 +79,10 @@ onMounted(async () => {
         <p style="white-space: pre-line;">
           {{ text }}
         </p>
+
+        <div v-if="index === bild3Index && bild3Url" class="history-image-inline">
+          <img :src="bild3Url" alt="Historisches Bild 3" />
+        </div>
       </div>
     </div>
   </div>

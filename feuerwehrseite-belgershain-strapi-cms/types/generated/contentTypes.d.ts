@@ -510,6 +510,7 @@ export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
   attributes: {
     Bild1: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     Bild2: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Bild3: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
