@@ -5,7 +5,7 @@
 
 #set text(
   font: "Liberation Sans",
-  size: 12pt
+  size: 19pt
 )
 
 #set par(
@@ -15,9 +15,9 @@
 
 #show heading: set text(font: "Liberation Sans", weight: "bold")
 
-#show heading.where(level: 1): set block(above: 3em, below: 2em)
-#show heading.where(level: 2): set block(above: 2.5em, below: 1.75em)
-#show heading.where(level: 3): set block(above: 2em, below: 1.5em)
+#show heading.where(level: 1): set block(above: 3em, below: 1.5em)
+#show heading.where(level: 2): set block(above: 1.5em, below: 1.5em)
+#show heading.where(level: 3): set block(above: 2em, below: 1em)
 
 #show figure: set block(above: 2em, below: 2.5em)
 #show figure: set align(left)
@@ -48,8 +48,12 @@
 
 #include "Kapitel/02_Funktionen.typ"
 
-#include "Kapitel/03_PM_Methode.typ"
+#include "Kapitel/03_Aufwandsschätzung.typ"
 
-#include "Kapitel/04_QA.typ"
+#include "Kapitel/04_PM_Methode.typ"
 
-#include "Kapitel/05_Wahl_Tech_Stack.typ"
+#include "Kapitel/05_QA.typ"
+
+#include "Kapitel/06_Wahl_Tech_Stack.typ"
+
+#include "Kapitel/07_Quellenverzeichnis.typ"
