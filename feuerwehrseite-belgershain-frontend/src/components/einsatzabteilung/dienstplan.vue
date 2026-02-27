@@ -1,18 +1,18 @@
 <script>
 import axios from "axios";
 import { strapi } from "@strapi/client"
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onUnmounted, computed } from "vue";
 
 export default {
     setup() {
-        const eintraege = ref([]);
+        const dienstplaene = ref([]);
 
         const attribute = [
-            { field: "day",         label: "Tag"              },
-            { field: "date",        label: "Datum"            },
-            { field: "title",       label: "Thema"            },
-            { field: "group",       label: "Datum"            },
-            { field: "responsible", label: "Verantwortlicher" },
+            { field: "Tag",              label: "Tag"              },
+            { field: "Datum",            label: "Datum"            },
+            { field: "Thema",            label: "Thema"            },
+            { field: "Gruppe",           label: "Datum"            },
+            { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
         const client = setupStrapiClient();/* strapi({
@@ -20,10 +20,10 @@ export default {
             auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
         }); */
 
-        const isMobile = ref(false);
+        const istMobil = ref(false);
 
         const checkScreen = () => {
-            isMobile.value = window.innerWidth <= 768; // Breakpoint
+            istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
 
         onMounted(async () => {
@@ -34,56 +34,36 @@ export default {
                 populate: "*",
             });
 
-            const dienstplaene = Array.isArray(res?.data) ? res.data : [];
+            const dienstplaeneCms = Array.isArray(res?.data) ? res.data : [];
             
-            eintraege.value = [];
+            dienstplaene.value = [];
 
-            for (const dp of dienstplaene) {
+            for (const dp of dienstplaeneCms) {
                 const dpRaw = dp?.attributes ?? dp;
 
                 // Attempt to locate entries across common Strapi shapes
                 const entriesCandidate =
-                dpRaw?.Dienstplaneintrag ??
-                dpRaw?.dienstplaneintrag ??
-                dpRaw?.Dienstplaneintrags ??
-                dpRaw?.dienstplaneintrags ??
-                dpRaw?.entries ??
-                [];
+                    dpRaw?.Dienstplaneintrag ??
+                    dpRaw?.dienstplaneintrag ??
+                    dpRaw?.Dienstplaneintrags ??
+                    dpRaw?.dienstplaneintrags ??
+                    dpRaw?.entries ??
+                    [];
 
-                const entries = extractArray(entriesCandidate);
+                // console.log(dpRaw);
+                const titel = dpRaw?.Titel;
 
-                for (const entry of entries) {
-                    const raw = entry?.attributes ?? entry;
+                const eintraege = extractArray(entriesCandidate);
 
-                    const dateISO = normalizeISODate(raw?.Datum ?? raw?.date ?? raw?.datum);
-                    if (!dateISO) continue;
+                console.log(eintraege)
 
-                    const category = String(raw?.Termintyp ?? raw?.category ?? raw?.termintyp ?? "").trim();
-                    const title = String(raw?.Thema ?? raw?.title ?? "Termin").trim();
-
-                    const start = normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
-                    const end = normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
-
-                    // Tag aus Datum berechnen
-                    const day = raw?.Tag;
-                    const group = raw?.Gruppe;
-                    const responsible = raw?.Verantwortlicher;
-
-                    eintraege.value.push({
-                        id: raw?.id ?? entry?.id ?? `${dateISO}-${title}-${start || "x"}`,
-                        title,
-                        date: dateISO,
-                        time: start,
-                        endTime: end,
-                        location: String(raw?.Ort ?? raw?.location ?? raw?.Location ?? "").trim(),
-                        description: String(raw?.Beschreibung ?? raw?.description ?? "").trim(),
-                        category,
-                        color: colorScheme[category] || "#1e88e5",
-                        day,
-                        group,
-                        responsible,
-                    });
-                }
+                dienstplaene.value.push({
+                    titel,
+                    eintraege: eintraege.map(eintrag => ({
+                        ...eintrag,
+                        Datum: new Date(eintrag.Datum).toLocaleDateString("de-DE", { dateStyle: "medium" })
+                    }))
+                });
             }
         });
 
@@ -91,13 +71,19 @@ export default {
             window.removeEventListener("resize", checkScreen);
         })
 
-        console.log(eintraege);
+        const ausgewaehlterTitel = ref('')
 
+        const ausgewaehlterDienstplan = computed(() =>
+            dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
+        )
+        
         return {
-            eintraege,
+            dienstplaene,
             attribute,
             client,
-            isMobile,
+            istMobil,
+            ausgewaehlterTitel,
+            ausgewaehlterDienstplan
         }
     },
     methods: {
@@ -178,56 +164,58 @@ const colorScheme = {
 
 <template>
     <h1>Dienstplan</h1>
-    <div> 
+    <div>
         <el-select
-        v-model="value"
-        placeholder="Select"
-        style="width: 150px;margin-right:30px;">
-        <el-option
-            v-for="item in options"
-        :key="item.value"
-        :label="item.label"
-        :value="item.value"
-        />
+            v-model="ausgewaehlterTitel"
+            placeholder="auswählen"
+            style="width: 150px;margin-right:30px;">
+            <el-option
+                v-for="dienstplan in dienstplaene"
+                :key="dienstplan.titel"
+                :label="dienstplan.titel"
+                :value="dienstplan.titel"
+            />
         </el-select>
-            <el-button @click="downloadFile">
+        <el-button @click="downloadFile">
             <el-icon :size="15">
-            <Download/>
+                <Download/>
             </el-icon>
             herunterladen
         </el-button>
-    </div>    
-    <img src="../Docs/Dienstplan.png" alt="Dienstplan"
-    style="width: 300px;margin-top:20px">
+    </div>
+    <!-- <img src="../Docs/Dienstplan.png" alt="Dienstplan"
+    style="width: 300px;margin-top:20px"> -->
     
-    <table v-if="!isMobile" class="desktop-table">
-      <thead>
-        <tr>
-          <th>
-            Nr.
-          </th>
-          <th v-for="attribut in attribute" :key="attribut.field">
-            {{ attribut.label }}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="(eintrag, index) in eintraege" :key="eintrag.id">
-          <td>
-            {{ index + 1 }}
-          </td>
-          <td v-for="attribut in attribute" :key="attribut.field">
-            {{ eintrag[attribut.field] }}
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    
-    <div v-else class="card-list">
-      <div v-for="eintrag in eintraege" :key="eintrag.id" class="card">
-        <div v-for="attribut in attribute" :key="attribut.field" class="row">
-          <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+    <div v-if="ausgewaehlterDienstplan">
+        <table v-if="!istMobil" class="desktop-table">
+        <thead>
+            <tr>
+            <th>
+                Nr.
+            </th>
+            <th v-for="attribut in attribute" :key="attribut.field">
+                {{ attribut.label }}
+            </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr v-for="(eintrag, index) in ausgewaehlterDienstplan.eintraege" :key="eintrag.id">
+            <td>
+                {{ index + 1 }}
+            </td>
+            <td v-for="attribut in attribute" :key="attribut.field">
+                {{ eintrag[attribut.field] }}
+            </td>
+            </tr>
+        </tbody>
+        </table>
+        
+        <div v-else class="card-list">
+        <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card">
+            <div v-for="attribut in attribute" :key="attribut.field" class="row">
+            <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+            </div>
         </div>
-      </div>
+        </div>
     </div>
 </template>
