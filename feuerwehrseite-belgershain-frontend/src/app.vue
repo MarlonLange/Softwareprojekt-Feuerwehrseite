@@ -124,7 +124,7 @@ function onDrawerClosed() {
           </el-sub-menu>
 
           <el-menu-item index="/historie">Historie</el-menu-item>
-          <el-menu-item index="/einsatzabteilung/kontakt">Kontakt</el-menu-item>
+          <el-menu-item index="/kontakt">Kontakt</el-menu-item>
 
           <el-menu-item index="/kalenderbereich/kalender" class="calendar-item" aria-label="Kalender">
             <svg
@@ -212,7 +212,7 @@ function onDrawerClosed() {
                   Historie
             </router-link>
 
-            <router-link to="/einsatzabteilung/kontakt" class="drawer-link" @click="closeMobileNav">
+            <router-link to="/kontakt" class="drawer-link" @click="closeMobileNav">
                   Kontakt
             </router-link>
           </nav>

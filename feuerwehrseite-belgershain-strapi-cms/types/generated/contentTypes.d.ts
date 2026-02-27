@@ -452,9 +452,12 @@ export interface ApiDatenschutzerklaerungDatenschutzerklaerung
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Seitentitel: Schema.Attribute.Component<'komponenten.titel-mit-text', true>;
-    Textabschnitt: Schema.Attribute.Component<
+    Seitentitel: Schema.Attribute.Component<
       'komponenten.titel-mit-text',
+      false
+    >;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.textabschnitt',
       true
     >;
     updatedAt: Schema.Attribute.DateTime;
@@ -507,6 +510,7 @@ export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
   attributes: {
     Bild1: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     Bild2: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Bild3: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -517,29 +521,61 @@ export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Textabschnitt_1: Schema.Attribute.Text;
-    Textabschnitt_10: Schema.Attribute.Text;
-    Textabschnitt_11: Schema.Attribute.Text;
-    Textabschnitt_12: Schema.Attribute.Text;
-    Textabschnitt_13: Schema.Attribute.Text;
-    Textabschnitt_14: Schema.Attribute.Text;
-    Textabschnitt_15: Schema.Attribute.Text;
-    Textabschnitt_16: Schema.Attribute.Text;
-    Textabschnitt_17: Schema.Attribute.Text;
-    Textabschnitt_18: Schema.Attribute.Text;
-    Textabschnitt_19: Schema.Attribute.Text;
-    Textabschnitt_2: Schema.Attribute.Text;
-    Textabschnitt_20: Schema.Attribute.Text;
-    Textabschnitt_21: Schema.Attribute.Text;
-    Textabschnitt_22: Schema.Attribute.Text;
-    Textabschnitt_3: Schema.Attribute.Text;
-    Textabschnitt_4: Schema.Attribute.Text;
-    Textabschnitt_5: Schema.Attribute.Text;
-    Textabschnitt_6: Schema.Attribute.Text;
-    Textabschnitt_7: Schema.Attribute.Text;
-    Textabschnitt_8: Schema.Attribute.Text;
-    Textabschnitt_9: Schema.Attribute.Text;
+    Textabschnitte: Schema.Attribute.Component<
+      'komponenten.nur-textabschnitte',
+      true
+    >;
     Titel: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
+  collectionName: 'homepages';
+  info: {
+    displayName: 'Homepage';
+    pluralName: 'homepages';
+    singularName: 'homepage';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aboutText: Schema.Attribute.Text;
+    aboutText_2: Schema.Attribute.Text;
+    aboutTitle: Schema.Attribute.String;
+    countdownText: Schema.Attribute.Text;
+    countdownTitel: Schema.Attribute.String;
+    countdownTodayText: Schema.Attribute.Text;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    donationQr: Schema.Attribute.Media<
+      'images' | 'files' | 'videos' | 'audios'
+    >;
+    donationText: Schema.Attribute.Text;
+    donationTitle: Schema.Attribute.String;
+    donationUrl: Schema.Attribute.String;
+    headline: Schema.Attribute.String;
+    historyText: Schema.Attribute.Text;
+    historyTitle: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    jubilaeumTermin: Schema.Attribute.DateTime;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::homepage.homepage'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Spender: Schema.Attribute.Component<'komponenten.spender', true>;
+    sponsorCarouselAutoplay: Schema.Attribute.Boolean;
+    sponsorCarouselInterval: Schema.Attribute.Integer;
+    Sponsoren: Schema.Attribute.Component<'komponenten.shared-sponsor', true>;
+    supportText: Schema.Attribute.Text;
+    supportTitle: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -566,19 +602,13 @@ export interface ApiImpressumImpressum extends Struct.SingleTypeSchema {
       'api::impressum.impressum'
     > &
       Schema.Attribute.Private;
-    MitgliedsantragPDF: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
     publishedAt: Schema.Attribute.DateTime;
-    SatzungPDF: Schema.Attribute.Media<
-      'images' | 'files' | 'videos' | 'audios'
-    >;
     Seitentitel: Schema.Attribute.Component<
       'komponenten.titel-mit-text',
       false
     >;
     Textabschnitt: Schema.Attribute.Component<
-      'komponenten.titel-mit-text',
+      'komponenten.textabschnitt',
       true
     >;
     updatedAt: Schema.Attribute.DateTime;
@@ -598,12 +628,14 @@ export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    Adresse: Schema.Attribute.Text;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Kontaktbereich: Schema.Attribute.Component<
-      'komponenten.titel-mit-text',
-      false
+    E_Mail: Schema.Attribute.String;
+    Kontaktpersonen: Schema.Attribute.Component<
+      'komponenten.kontaktperson',
+      true
     >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -611,7 +643,13 @@ export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
       'api::kontakt.kontakt'
     > &
       Schema.Attribute.Private;
+    mapEmbed: Schema.Attribute.Text;
+    Name: Schema.Attribute.String;
+    note: Schema.Attribute.Text;
+    Oeffnungszeiten: Schema.Attribute.Text;
     publishedAt: Schema.Attribute.DateTime;
+    socialLinks: Schema.Attribute.Component<'komponenten.social-links', true>;
+    Telefon: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -641,10 +679,13 @@ export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
     MitgliedsantragPDF: Schema.Attribute.Media<'files'>;
     publishedAt: Schema.Attribute.DateTime;
     SatzungPDF: Schema.Attribute.Media<'files'>;
-    Seitentitel: Schema.Attribute.Component<'komponenten.titel-mit-text', true>;
+    Seitentitel: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      false
+    >;
     Textabschnitt: Schema.Attribute.Component<
       'komponenten.textabschnitt',
-      true
+      false
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -674,8 +715,11 @@ export interface ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Textabschnitt: Schema.Attribute.Text;
-    Titel: Schema.Attribute.String;
+    Seitentitel: Schema.Attribute.Component<'komponenten.textabschnitt', false>;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.textabschnitt',
+      true
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -704,8 +748,11 @@ export interface ApiUeberUnsFoerdervereinUeberUnsFoerderverein
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Textabschnitt: Schema.Attribute.Text;
-    Titel: Schema.Attribute.String;
+    Seitentitel: Schema.Attribute.Component<'komponenten.textabschnitt', false>;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.textabschnitt',
+      true
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -734,8 +781,11 @@ export interface ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Textabschnitt: Schema.Attribute.Text;
-    Titel: Schema.Attribute.String;
+    Seitentitel: Schema.Attribute.Component<'komponenten.textabschnitt', false>;
+    Textabschnitt: Schema.Attribute.Component<
+      'komponenten.textabschnitt',
+      true
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1256,6 +1306,7 @@ declare module '@strapi/strapi' {
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
       'api::historie.historie': ApiHistorieHistorie;
+      'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;
       'api::kontakt.kontakt': ApiKontaktKontakt;
       'api::satzung.satzung': ApiSatzungSatzung;

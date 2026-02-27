@@ -14,12 +14,12 @@
     "Seitentitel": {
       "type": "component",
       "component": "komponenten.titel-mit-text",
-      "repeatable": true
+      "repeatable": false
     },
     "Textabschnitt": {
       "type": "component",
       "component": "komponenten.textabschnitt",
-      "repeatable": true
+      "repeatable": false
     },
     "SatzungPDF": {
       "type": "media",

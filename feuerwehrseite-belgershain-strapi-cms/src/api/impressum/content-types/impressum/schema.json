@@ -18,28 +18,8 @@
     },
     "Textabschnitt": {
       "type": "component",
-      "component": "komponenten.titel-mit-text",
+      "component": "komponenten.textabschnitt",
       "repeatable": true
-    },
-    "SatzungPDF": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
-    },
-    "MitgliedsantragPDF": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
-      ]
     }
   }
 }

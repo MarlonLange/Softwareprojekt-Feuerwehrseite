@@ -11,10 +11,36 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "Kontaktbereich": {
+    "Name": {
+      "type": "string"
+    },
+    "Telefon": {
+      "type": "string"
+    },
+    "E_Mail": {
+      "type": "string"
+    },
+    "Adresse": {
+      "type": "text"
+    },
+    "Oeffnungszeiten": {
+      "type": "text"
+    },
+    "Kontaktpersonen": {
       "type": "component",
-      "component": "komponenten.titel-mit-text",
-      "repeatable": false
+      "component": "komponenten.kontaktperson",
+      "repeatable": true
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "komponenten.social-links",
+      "repeatable": true
+    },
+    "mapEmbed": {
+      "type": "text"
+    },
+    "note": {
+      "type": "text"
     }
   }
 }

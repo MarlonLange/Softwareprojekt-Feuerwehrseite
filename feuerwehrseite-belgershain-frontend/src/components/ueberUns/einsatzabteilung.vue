@@ -1,26 +1,43 @@
 <script setup>
 import { strapi } from "@strapi/client"
-import { ref, onMounted } from "vue"
+import { ref, onMounted, computed } from "vue"
 
 const client = strapi({
   baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
   auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
 })
 
-const ueberUnsEinsatzabteilung = ref(null)
+const entry = ref(null)
+
+const data = computed(() => entry.value?.attributes ?? entry.value ?? null)
 
 onMounted(async () => {
-  const res = await client.single("ueber-uns-einsatzabteilung").find()
+  const res = await client.single("ueber-uns-einsatzabteilung").find({
+    populate: {
+      Seitentitel: true,
+      Textabschnitt: true,
+    },
+  })
+
   console.log("Strapi response:", res)
-  ueberUnsEinsatzabteilung.value = res.data
+  entry.value = res.data
 })
 </script>
 
 <template>
-  <div class="legal-wrapper">
-    <div v-if="ueberUnsEinsatzabteilung" class="legal-title">
-      <h1>{{ ueberUnsEinsatzabteilung.Titel }}</h1>
-      <p style="white-space: pre-line;">{{ ueberUnsEinsatzabteilung.Textabschnitt }}</p>
+  <div class="legal-wrapper" v-if="data">
+    <div class="legal-title">
+      <h1>{{ data?.Seitentitel?.Titel }}</h1>
+      <p v-if="data?.Seitentitel?.Text" style="white-space: pre-line;">
+        {{ data.Seitentitel.Text }}
+      </p>
+
+      <div v-if="Array.isArray(data?.Textabschnitt) && data.Textabschnitt.length" class="sections">
+        <div v-for="t in data.Textabschnitt" :key="t.id" class="legal-card">
+          <h2 v-if="t?.Titel">{{ t.Titel }}</h2>
+          <p v-if="t?.Text" style="white-space: pre-line;">{{ t.Text }}</p>
+        </div>
+      </div>
     </div>
   </div>
 </template>

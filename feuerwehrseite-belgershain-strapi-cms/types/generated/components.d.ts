@@ -47,6 +47,27 @@ export interface KomponentenDienstplaneintrag extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenKontaktperson extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_kontaktpeople';
+  info: {
+    displayName: 'Kontaktperson';
+  };
+  attributes: {
+    Name: Schema.Attribute.String;
+    role: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenNurTextabschnitte extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_nur_textabschnittes';
+  info: {
+    displayName: 'nur_Textabschnitte';
+  };
+  attributes: {
+    nur_Textabschnitte: Schema.Attribute.Text;
+  };
+}
+
 export interface KomponentenSharedSponsor extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_shared_sponsors';
   info: {
@@ -56,6 +77,17 @@ export interface KomponentenSharedSponsor extends Struct.ComponentSchema {
     description: Schema.Attribute.Text;
     Logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     Name: Schema.Attribute.String;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenSocialLinks extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_social_links';
+  info: {
+    displayName: 'socialLinks';
+  };
+  attributes: {
+    platform: Schema.Attribute.String;
     url: Schema.Attribute.String;
   };
 }
@@ -77,8 +109,8 @@ export interface KomponentenTextabschnitt extends Struct.ComponentSchema {
     displayName: 'Textabschnitt';
   };
   attributes: {
-    Plattform: Schema.Attribute.String;
-    URL: Schema.Attribute.Text;
+    Text: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String;
   };
 }
 
@@ -88,14 +120,6 @@ export interface KomponentenTitelMitText extends Struct.ComponentSchema {
     displayName: 'Titel-mit-Text';
   };
   attributes: {
-    Adresse: Schema.Attribute.Text;
-    E_Mail: Schema.Attribute.String;
-    Freier_Hinweis: Schema.Attribute.Text;
-    Karte: Schema.Attribute.Text;
-    Kontaktpersonen: Schema.Attribute.String;
-    Oeffnungszeiten: Schema.Attribute.Text;
-    Social_Links: Schema.Attribute.Component<'komponenten.textabschnitt', true>;
-    Telefon: Schema.Attribute.String;
     Text: Schema.Attribute.Text;
     Titel: Schema.Attribute.String;
   };
@@ -105,7 +129,10 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
+      'komponenten.kontaktperson': KomponentenKontaktperson;
+      'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
       'komponenten.shared-sponsor': KomponentenSharedSponsor;
+      'komponenten.social-links': KomponentenSocialLinks;
       'komponenten.spender': KomponentenSpender;
       'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;

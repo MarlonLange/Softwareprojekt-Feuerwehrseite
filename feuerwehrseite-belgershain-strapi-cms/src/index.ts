@@ -78,12 +78,11 @@ export default {
     await single_type_fixture_laden(
       'api::datenschutzerklaerung.datenschutzerklaerung',
       {
-        Seitentitel: [
+        Seitentitel: 
           {
             Text: 'Informationen gemäß Art. 13 DSGVO',
             Titel: 'Datenschutzerklärung',
           },
-        ],
         Textabschnitt: [
           {
             Titel: 'Verantwortliche Stelle',
@@ -130,88 +129,128 @@ export default {
     );
 
     await single_type_fixture_laden('api::satzung.satzung', {
-      Seitentitel: [
+      Seitentitel: 
         {
           Titel: 'Satzung und Mitgliedsantrag',
         },
-      ],
-      Textabschnitt: [{}],
+      Textabschnitt: {},
     });
 
-    await single_type_fixture_laden(
-      'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung',
-      {
-        Titel: 'Über uns – Einsatzabteilung',
-        Textabschnitt:
-          'Hier kannst du den Text zur Einsatzabteilung eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)',
-      }
-    );
+    await single_type_fixture_laden('api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung', {
+        Seitentitel:
+        {
+          Titel: 'Über uns – Einsatzabteilung',
+        },
+      Textabschnitt: 
+      [{
+        Text: 'Hier kannst du den Text zur Einsatzabteilung eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)'
+      }],
+    });
 
-    await single_type_fixture_laden(
-      'api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr',
-      {
-        Titel: 'Über uns – Jugendfeuerwehr',
-        Textabschnitt:
-          'Hier kannst du den Text zur Jugendfeuerwehr eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)',
-      }
-    );
+    await single_type_fixture_laden('api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr', {
+        Seitentitel:
+        {    
+          Titel: 'Über uns – Jugendfeuerwehr',
+        },
+        Textabschnitt: 
+        [{
+          Text: 'Hier kannst du den Text zur Jugendfeuerwehr eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)'
+        }],
+    });
 
-    await single_type_fixture_laden(
-      'api::ueber-uns-foerderverein.ueber-uns-foerderverein',
-      {
-        Titel: 'Über uns – Förderverein',
-        Textabschnitt:
-          'Hier kannst du den Text zum Förderverein eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)',
-      }
-    );
+    await single_type_fixture_laden('api::ueber-uns-foerderverein.ueber-uns-foerderverein', {
+        Seitentitel:
+        {
+          Titel: 'Über uns – Förderverein',
+        },
+        Textabschnitt: 
+        [{
+          Text: 'Hier kannst du den Text zum Förderverein eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)'
+        }],
+    });
 
     await single_type_fixture_laden("api::historie.historie", {
-      Titel: "Aus der Geschichte der Freiwilligen Feuerwehr Belgershain",
+      Titel: "Die Geschichte der Freiwilligen Feuerwehr Belgershain",
 
-      Textabschnitt_1: "Die Freiwillige Feuerwehr Belgershain wurde am 27. August 1927 in der Bahnhofs-Gaststätte gegründet. Bereits am Gründungstag traten 18 Mitglieder ein. Auf Vorschlag des Bürgermeisters wurde der Bäckermeister Richard Thiergen zum Hauptmann gewählt.",
+      Textabschnitte: [
+        { nur_Textabschnitte: "Die Freiwillige Feuerwehr Belgershain wurde am 27. August 1927 in der Bahnhofs-Gaststätte gegründet. Bereits am Gründungstag traten 18 Mitglieder ein. Auf Vorschlag des Bürgermeisters wurde der Bäckermeister Richard Thiergen zum Hauptmann gewählt." },
 
-      Textabschnitt_2: "In den Anfangsjahren war die Wehr auf Spenden und Beiträge angewiesen. Aktive Mitglieder zahlten 20 Pfennige pro Monat, passive Mitglieder 5 Mark pro Jahr. Zusätzlich flossen Strafgelder in die Kasse.",
+        { nur_Textabschnitte: "In den Anfangsjahren war die Wehr auf Spenden und Beiträge angewiesen. Aktive Mitglieder zahlten 20 Pfennige pro Monat, passive Mitglieder 5 Mark pro Jahr. Zusätzlich flossen Strafgelder in die Kasse." },
 
-      Textabschnitt_3: "Am 15.01.1928 wurde das Spritzenhaus in der Hauptstraße 34 eingeweiht. Der Standort blieb bis 1951 bestehen.",
+        { nur_Textabschnitte: "Am 15.01.1928 wurde das Spritzenhaus in der Hauptstraße 34 eingeweiht. Der Standort blieb bis 1951 bestehen." },
 
-      Textabschnitt_4: "Der Spielmannszug erhielt in den 1930er-Jahren neue Querflöten und Marschliederbücher.",
+        { nur_Textabschnitte: "Der Spielmannszug erhielt in den 1930er-Jahren neue Querflöten und Marschliederbücher." },
 
-      Textabschnitt_5: "1939 wurde die Wehr als 'Freiwilliger Löschzug' neu organisiert. Viele Kameraden wurden eingezogen.",
+        { nur_Textabschnitte: "1939 wurde die Wehr als 'Freiwilliger Löschzug' neu organisiert. Viele Kameraden wurden eingezogen." },
 
-      Textabschnitt_6: "Nach dem Bombenangriff auf Leipzig am 04.12.1943 war auch die Belgershainer Feuerwehr im Einsatz.",
+        { nur_Textabschnitte: "Nach dem Bombenangriff auf Leipzig am 04.12.1943 war auch die Belgershainer Feuerwehr im Einsatz." },
 
-      Textabschnitt_7: "1951 entstand im Rittergutsgebäude durch viele freiwillige Arbeitsstunden ein neuer Standort.",
+        { nur_Textabschnitte: "1951 entstand im Rittergutsgebäude durch viele freiwillige Arbeitsstunden ein neuer Standort." },
 
-      Textabschnitt_8: "Anfang der 1960er-Jahre bildete sich eine Frauengruppe innerhalb der Feuerwehr.",
+        { nur_Textabschnitte: "Anfang der 1960er-Jahre bildete sich eine Frauengruppe innerhalb der Feuerwehr." },
 
-      Textabschnitt_9: "1962 wurde ein Phäno aus NVA-Beständen beschafft.",
+        { nur_Textabschnitte: "1962 wurde ein Phäno aus NVA-Beständen beschafft." },
 
-      Textabschnitt_10: "1967 wurde der 40. Jahrestag mit Umzug und Vorführungen gefeiert.",
+        { nur_Textabschnitte: "1967 wurde der 40. Jahrestag mit Umzug und Vorführungen gefeiert." },
 
-      Textabschnitt_11: "1972 erhielt die Feuerwehr das Löschfahrzeug Robur LO-LF8.",
+        { nur_Textabschnitte: "1972 erhielt die Feuerwehr das Löschfahrzeug Robur LO-LF8." },
 
-      Textabschnitt_12: "1990 wurde die Feuerwehr in den Deutschen Feuerwehrverband aufgenommen.",
+        { nur_Textabschnitte: "1990 wurde die Feuerwehr in den Deutschen Feuerwehrverband aufgenommen." },
 
-      Textabschnitt_13: "1995 gründete sich eine Jugendgruppe.",
+        { nur_Textabschnitte: "1995 gründete sich eine Jugendgruppe." },
 
-      Textabschnitt_14: "1999 erfolgte die Grundsteinlegung für ein neues Gerätehaus.",
+        { nur_Textabschnitte: "1999 erfolgte die Grundsteinlegung für ein neues Gerätehaus." },
 
-      Textabschnitt_15: "2001 wurde das neue Gerätehaus übergeben.",
+        { nur_Textabschnitte: "2001 wurde das neue Gerätehaus übergeben." },
 
-      Textabschnitt_16: "2005 wurde das 10-jährige Bestehen der Jugendgruppe gefeiert.",
+        { nur_Textabschnitte: "2005 wurde das 10-jährige Bestehen der Jugendgruppe gefeiert." },
 
-      Textabschnitt_17: "2008 wurde das neue LF 10/6 in Dienst gestellt.",
+        { nur_Textabschnitte: "2008 wurde das neue LF 10/6 in Dienst gestellt." },
 
-      Textabschnitt_18: "Eine Delegation reiste nach Giengen an der Brenz zur Fahrzeugübernahme.",
+        { nur_Textabschnitte: "Eine Delegation reiste nach Giengen an der Brenz zur Fahrzeugübernahme." },
 
-      Textabschnitt_19: "2009 fand erstmals ein Tag der offenen Tür statt.",
+        { nur_Textabschnitte: "2009 fand erstmals ein Tag der offenen Tür statt." },
 
-      Textabschnitt_20: "2010 wurde das 15-jährige Jubiläum der Jugendfeuerwehr gefeiert.",
+        { nur_Textabschnitte: "2010 wurde das 15-jährige Jubiläum der Jugendfeuerwehr gefeiert." },
 
-      Textabschnitt_21: "2012 wurde der Hof hinter dem Gerätehaus neu gestaltet.",
+        { nur_Textabschnitte: "2012 wurde der Hof hinter dem Gerätehaus neu gestaltet." },
 
-      Textabschnitt_22: "Das 85-jährige Jubiläum wurde mit der ganzen Gemeinde gefeiert."
+        { nur_Textabschnitte: "Das 85-jährige Jubiläum wurde mit der ganzen Gemeinde gefeiert." }
+      ]
     });
+
+    await single_type_fixture_laden('api::kontakt.kontakt', {
+      Name: 'Freiwillige Feuerwehr Belgershain',
+      Telefon: '034347 / 81637',
+      E_Mail: 'ffwbelgershain@web.de',
+
+      Adresse: `Freiwillige Feuerwehr Belgershain
+                Oberdorf 18A
+                04683 Belgershain
+                Deutschland`,
+
+      Oeffnungszeiten: 'Mo–Fr: 18:00–20:00 Uhr',
+
+      Kontaktpersonen: [
+        { Name: 'Sven Weisbrich', role: 'Stadtwehrleiter' },
+        { Name: 'Michael Freitag', role: 'Ortswehrleiter' },
+        { Name: 'Philipp Geyer', role: 'Stellv. Ortswehrleiter' },
+        { Name: 'Marco Hanickel', role: 'Stellv. Ortswehrleiter' },
+
+        { Name: 'Torsten Lehmann', role: 'Jugendwart' },
+        { Name: 'Adrian Wiesner', role: 'Stellv. Jugendwart' },
+      ],
+
+      socialLinks: [
+        { platform: 'Facebook', url: 'https://www.facebook.com/pages/Feuerwehr%20Belgershain/136902116967799/' },
+        { platform: 'Instagram', url: 'https://www.instagram.com/feuerwehr_belgershain/' },
+      ],
+
+      mapEmbed:
+        '<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d2497.996306907943!2d12.5537623!3d51.2375629!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a6fd8a50bd3e37%3A0x80da18d5701be59e!2sFeuerwehr%20Belgershain!5e0!3m2!1sde!2sde!4v1772144719422!5m2!1sde!2sde" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>',
+
+      note: '<p>Termine nach Vereinbarung.</p>',
+    })
   },
 }; 
 /* v8 ignore stop */

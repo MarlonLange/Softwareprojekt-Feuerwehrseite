@@ -1,0 +1,210 @@
+/* src/assets/kontakt.css */
+
+:root {
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: rgba(0, 0, 0, 0.55);
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Layout */
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 14px 28px;
+  color: var(--text);
+}
+
+.hero {
+  text-align: center;
+  margin: 10px 0 18px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+  letter-spacing: 0.2px;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+}
+
+/* Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 16px 16px 14px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.card h3 {
+  margin: 16px 0 10px;
+  font-size: 0.95rem;
+  color: rgba(0, 0, 0, 0.75);
+}
+
+/* Erreichbarkeit rows */
+.info {
+  display: grid;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 14px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+
+.label {
+  text-align: right;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.value {
+  color: var(--text);
+  font-weight: 600;
+}
+
+a.value {
+  text-decoration: none;
+}
+
+a.value:hover {
+  text-decoration: underline;
+}
+
+/* Address */
+.address address {
+  font-style: normal;
+  line-height: 1.5;
+}
+
+/* Personen */
+.person-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.person-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.person-name {
+  font-weight: 700;
+}
+
+.person-role {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Social */
+.social-links {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.02);
+  text-decoration: none;
+  color: inherit;
+  font-weight: 700;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.social-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.social-icon {
+  display: block;
+}
+
+/* Map + Note */
+.map {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* Responsive:
+   - Grid wird früher einspaltig, damit Standort unter Kontakt kommt
+   - Row-Layout mobil: Label über Wert, linksbündig
+*/
+@media (max-width: 1050px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .row:first-child {
+    border-top: 0;
+  }
+
+  .label {
+    text-align: left;
+    font-size: 0.95rem;
+  }
+
+  .value {
+    font-size: 1.05rem;
+  }
+}
