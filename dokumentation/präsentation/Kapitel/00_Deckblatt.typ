@@ -2,7 +2,7 @@
 
 #v(6cm)
 
-#text(size: 16pt, weight: "bold")[Website Feuerwehr Belgershain]
+#text(size: 28pt, weight: "bold")[Website Feuerwehr Belgershain]
 
 Präsentation
 

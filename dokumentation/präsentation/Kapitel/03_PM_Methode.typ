@@ -1,3 +1,0 @@
-= PM-Methode
-
-#pagebreak()
