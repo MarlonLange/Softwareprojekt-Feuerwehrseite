@@ -251,6 +251,61 @@ export default {
 
       note: '<p>Termine nach Vereinbarung.</p>',
     })
+
+    await single_type_fixture_laden("api::homepage.homepage", {
+      headline: "Willkommen zur Seite der Freiwilligen Feuerwehr Belgershain",
+      intro:
+        "Wir sind rund um die Uhr einsatzbereit – für Sicherheit, Hilfe und Zusammenhalt in unserer Gemeinde. Ob Brand, Unfall oder Unwetter: Unsere Einsatzkräfte sind schnell vor Ort. Informiere dich über unsere Einsätze, Veranstaltungen und wie du uns unterstützen kannst.",
+
+      aboutTitle: "Über die Feuerwehr Belgershain",
+      aboutText:
+        "Die Freiwillige Feuerwehr Belgershain ist ein wichtiger Teil des Gemeindelebens. Unsere aktiven Kameradinnen und Kameraden leisten ehrenamtlich Hilfe in Notlagen – professionell ausgebildet und mit moderner Technik. Neben dem Einsatzdienst engagieren wir uns in der Ausbildung, Jugendarbeit und im Katastrophenschutz.",
+      aboutText_2:
+        "Gemeinschaft wird bei uns großgeschrieben: Wir trainieren regelmäßig, pflegen die Kameradschaft und sind bei Veranstaltungen im Ort präsent. Du möchtest mitmachen? Ob aktiv, Jugendfeuerwehr oder als Unterstützerverein – wir freuen uns über jede helfende Hand.",
+
+      jubilaeumTermin: "2027-08-27T10:00:00.000Z",
+
+      countdownTitel: "Countdown zum 100 Jährigen Jubiläum",
+      countdownText:
+        "Wir feiern bald ein ganz besonderes Jubiläum: 100 Jahre Freiwillige Feuerwehr Belgershain! Der Countdown läuft – wir freuen uns darauf, diesen Meilenstein gemeinsam zu feiern. Alle Infos zu Programm, Zeiten und Highlights veröffentlichen wir rechtzeitig hier auf der Website und über unsere Kanäle.",
+      countdownTodayText:
+        "Heute feiern wir 100 Jahre Freiwillige Feuerwehr Belgershain! Danke an alle Kameradinnen und Kameraden – früher und heute – sowie an unsere Familien, Unterstützer, Sponsoren und die Gemeinde. Kommt vorbei, feiert mit uns und erlebt einen Tag voller Gemeinschaft, Dankbarkeit und Feuerwehr zum Anfassen.",
+
+      historyTitle: "Ein kurzer Blick in unsere Geschichte",
+      historyText:
+        "Seit vielen Jahrzehnten ist die Freiwillige Feuerwehr Belgershain für die Sicherheit der Bevölkerung im Einsatz. Aus kleinen Anfängen hat sich eine moderne Wehr entwickelt – getragen vom Ehrenamt, der Ausbildung und dem starken Zusammenhalt im Ort. Tradition und Fortschritt gehören bei uns zusammen: Wir bewahren Bewährtes und entwickeln uns stetig weiter.",
+
+      supportTitle: "Cool Support",
+      supportText: "Test Support",
+
+      donationTitle: "Spenden",
+      donationText:
+        "Du möchtest unsere Arbeit unterstützen? Jeder Beitrag hilft – z. B. für Ausbildungsmaterial, Jugendarbeit oder zusätzliche Ausrüstung. Spenden geht ganz einfach per QR Code oder über den Förderverein. Vielen Dank für deine Unterstützung!",
+      donationUrl: "https://www.paypal.com/paypalme/LeonMauersberger",
+
+      sponsorCarouselAutoplay: true,
+      sponsorCarouselInterval: 5000,
+
+      // Wiederholbare Komponente "Sponsoren"
+      Sponsoren: [
+        {
+          Name: "ich",
+          url: "meine webseite.de",
+          description: "Ich bin so cool",
+        },
+        {
+          Name: "du",
+          url: "deine webseite.de",
+          description: "du bist cool",
+        },
+      ],
+
+      // Wiederholbare Komponente "Spender"
+      Spender: [
+        { Name: "ich", Hinweis: "anonym" },
+        { Name: "du", Hinweis: "riesige Spende" },
+      ],
+    })
   },
 }; 
 /* v8 ignore stop */
