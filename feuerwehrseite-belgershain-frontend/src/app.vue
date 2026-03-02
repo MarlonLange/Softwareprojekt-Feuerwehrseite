@@ -34,8 +34,8 @@ function onDrawerClosed() {
           <router-link to="/" class="brand" aria-label="Zur Startseite" @click="closeMobileNav">
             <img
               class="brand-logo"
-              style="width: 130px;"
-              src="../src/components/icons/FFW_Wappen.png"
+              style="width: 34px;"
+              src="../src/components/icons/logo_FW-belgershain-vektor.svg"
               alt="FFW Wappen"
             />
           </router-link>
@@ -94,8 +94,8 @@ function onDrawerClosed() {
         >
           <el-menu-item index="/">
             <img
-              style="width: 130px;"
-              src="../src/components/icons/FFW_Wappen.png"
+              style="width: 40px;"
+              src="../src/components/icons/logo_FW-belgershain-vektor.svg"
               alt="FFW Wappen"
             />
           </el-menu-item>
