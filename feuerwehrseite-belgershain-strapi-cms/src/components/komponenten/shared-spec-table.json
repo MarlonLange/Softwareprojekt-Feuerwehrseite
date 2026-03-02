@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_komponenten_shared_spec_tables",
+  "info": {
+    "displayName": "shared.spec_table"
+  },
+  "options": {},
+  "attributes": {
+    "Titel": {
+      "type": "string"
+    },
+    "Zeilen": {
+      "type": "component",
+      "component": "komponenten.shared-spec-row",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}
