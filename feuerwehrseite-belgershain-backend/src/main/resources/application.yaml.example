@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: feuerwehrseite-belgershain
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: password
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+
+  h2:
+    console:
+      enabled: true
+
+app:
+  strapi:
+    base-url: ${STRAPI_URL:}
+    token: ${STRAPI_API_TOKEN:}
+  calendar:
+    ics-token: ${ICS_TOKEN:}
+    timezone: Europe/Berlin

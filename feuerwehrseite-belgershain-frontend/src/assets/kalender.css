@@ -674,3 +674,119 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Calendar Export / Subscribe ---------- */
+.kal-export {
+  margin-top: 14px;
+}
+
+.kal-export-card {
+  background: var(--kal-surface);
+  border: 1px solid var(--kal-border);
+  border-radius: var(--kal-radius);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+  padding: 14px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.kal-export-title {
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.2px;
+}
+
+.kal-export-sub {
+  margin-top: 6px;
+  color: var(--kal-text-muted);
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.kal-export-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.kal-btn {
+  min-height: var(--kal-hit);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid var(--kal-border-strong);
+  background: var(--kal-surface);
+  color: var(--kal-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.12s ease, box-shadow 0.12s ease;
+}
+
+.kal-btn:active { transform: translateY(1px); }
+
+.kal-btn:focus-visible {
+  outline: 3px solid var(--kal-focus);
+  outline-offset: 2px;
+}
+
+.kal-btn-primary {
+  border-color: rgba(64,158,255,0.35);
+  background: var(--kal-primary);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(64,158,255,0.22);
+}
+
+.kal-btn-primary:hover { filter: brightness(0.98); }
+
+.kal-btn-ghost {
+  background: rgba(0,0,0,0.02);
+}
+
+.kal-btn-ghost:hover { filter: brightness(0.98); }
+
+.kal-export-hint {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  margin-top: 2px;
+  border-top: 1px solid var(--kal-border);
+  color: rgba(0,0,0,0.62);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.kal-export-hint .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(64,158,255,0.55);
+  box-shadow: 0 0 0 6px rgba(64,158,255,0.12);
+}
+
+@media (max-width: 768px) {
+  .kal-export-card {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .kal-export-actions {
+    justify-content: stretch;
+  }
+
+  .kal-btn {
+    width: 100%;
+  }
+}
