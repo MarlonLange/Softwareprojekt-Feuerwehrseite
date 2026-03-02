@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_shared_spec_rows",
+  "info": {
+    "displayName": "shared.spec_row"
+  },
+  "options": {},
+  "attributes": {
+    "Label": {
+      "type": "string"
+    },
+    "Wert": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

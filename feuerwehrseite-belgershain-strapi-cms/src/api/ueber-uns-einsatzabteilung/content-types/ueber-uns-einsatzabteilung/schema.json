@@ -16,6 +16,11 @@
       "component": "komponenten.textabschnitt",
       "repeatable": false
     },
+    "FahrzeugTabelle": {
+      "type": "component",
+      "component": "komponenten.shared-spec-table",
+      "repeatable": false
+    },
     "Textabschnitt": {
       "type": "component",
       "component": "komponenten.textabschnitt",

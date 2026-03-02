@@ -68,6 +68,28 @@ export interface KomponentenNurTextabschnitte extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenSharedSpecRow extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_spec_rows';
+  info: {
+    displayName: 'shared.spec_row';
+  };
+  attributes: {
+    Label: Schema.Attribute.String;
+    Wert: Schema.Attribute.Text;
+  };
+}
+
+export interface KomponentenSharedSpecTable extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_spec_tables';
+  info: {
+    displayName: 'shared.spec_table';
+  };
+  attributes: {
+    Titel: Schema.Attribute.String;
+    Zeilen: Schema.Attribute.Component<'komponenten.shared-spec-row', true>;
+  };
+}
+
 export interface KomponentenSharedSponsor extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_shared_sponsors';
   info: {
@@ -131,6 +153,8 @@ declare module '@strapi/strapi' {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
+      'komponenten.shared-spec-row': KomponentenSharedSpecRow;
+      'komponenten.shared-spec-table': KomponentenSharedSpecTable;
       'komponenten.shared-sponsor': KomponentenSharedSponsor;
       'komponenten.social-links': KomponentenSocialLinks;
       'komponenten.spender': KomponentenSpender;

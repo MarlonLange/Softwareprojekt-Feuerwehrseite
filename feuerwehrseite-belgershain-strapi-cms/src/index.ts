@@ -136,16 +136,48 @@ export default {
       Textabschnitt: {},
     });
 
-    await single_type_fixture_laden('api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung', {
-        Seitentitel:
-        {
-          Titel: 'Über uns – Einsatzabteilung',
+    await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {
+        Seitentitel: {
+          Titel: "Über uns – Einsatzabteilung",
         },
-      Textabschnitt: 
-      [{
-        Text: 'Hier kannst du den Text zur Einsatzabteilung eintragen.\n\n(Beispieltext – bitte im CMS ersetzen.)'
-      }],
-    });
+
+        FahrzeugTabelle: {
+          Titel: "Fahrzeugbeschreibung LF10",
+          Zeilen: [
+            { Label: "Fahrzeugtyp", Wert: "Mercedes Benz Atego schwer" },
+            { Label: "zul. Gesamtgewicht", Wert: "11 t" },
+            { Label: "Motorleistung", Wert: "220 PS" },
+            { Label: "Drehmoment", Wert: "1000 Nm" },
+            { Label: "Hubraum", Wert: "4200 ccm" },
+            { Label: "Getriebe", Wert: "6-Gang Schaltgetriebe" },
+            {
+              Label: "Antriebsart",
+              Wert:
+                "permanenter Allradantrieb\n" +
+                "Geländeuntersetzung\n" +
+                "Differenzialsperren vorn/hinten/längs",
+            },
+            {
+              Label: "Sonderausstattung",
+              Wert:
+                "Standheizung\n" +
+                "verstärkte Lichtmaschine und Fahrzeugbatterie\n" +
+                "Anhängerkupplung\n" +
+                "Singlebereifung\n" +
+                "Rückfahrkamera",
+            },
+          ],
+        },
+
+        Textabschnitt: [
+          {
+            Text:
+              "Hier kannst du den Text zur Einsatzabteilung eintragen.\n\n" +
+              "(Beispieltext – bitte im CMS ersetzen.)",
+          },
+        ],
+      }
+    )
 
     await single_type_fixture_laden('api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr', {
         Seitentitel:
