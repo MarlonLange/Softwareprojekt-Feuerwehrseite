@@ -2,6 +2,8 @@
 import axios from "axios";
 import { strapi } from "@strapi/client"
 import { ref, onMounted, onUnmounted, computed } from "vue";
+import { jsPDF } from "jspdf";
+import { applyPlugin } from 'jspdf-autotable'
 
 export default {
     setup() {
@@ -15,11 +17,7 @@ export default {
             { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
-        const client = setupStrapiClient();/* strapi({
-            baseURL: `${import.meta.env.VITE_STRAPI_URL}/api`,
-            auth: `${import.meta.env.VITE_STRAPI_API_TOKEN}`,
-        }); */
-
+        const client = setupStrapiClient();
         const istMobil = ref(false);
 
         const checkScreen = () => {
@@ -50,19 +48,16 @@ export default {
                     dpRaw?.entries ??
                     [];
 
-                // console.log(dpRaw);
                 const titel = dpRaw?.Titel;
 
                 const eintraege = extractArray(entriesCandidate);
-
-                console.log(eintraege)
 
                 dienstplaene.value.push({
                     titel,
                     eintraege: eintraege.map(eintrag => ({
                         ...eintrag,
                         Datum: new Date(eintrag.Datum).toLocaleDateString("de-DE", { dateStyle: "medium" })
-                    }))
+                    })).sort((a, b) => b.Datum.localeCompare(a.Datum))
                 });
             }
         });
@@ -71,11 +66,11 @@ export default {
             window.removeEventListener("resize", checkScreen);
         })
 
-        const ausgewaehlterTitel = ref('')
+        const ausgewaehlterTitel = ref('');
 
         const ausgewaehlterDienstplan = computed(() =>
             dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
-        )
+        );
         
         return {
             dienstplaene,
@@ -107,6 +102,37 @@ export default {
                 console.error("Error downloading the file:", error);
             }
         },
+
+        pdfExport() {
+            applyPlugin(jsPDF);
+
+            const doc = new jsPDF();
+
+            if (!this.ausgewaehlterDienstplan) return;
+
+            const head = [
+                ['Nr.', ...this.attribute.map(a => a.label)]
+            ];
+
+            const body = this.ausgewaehlterDienstplan.eintraege.map((eintrag, index) => {
+                return [
+                    index + 1,
+                    ...this.attribute.map(a => eintrag[a.field] ?? '')
+                ];
+            });
+
+            doc.setFontSize(16);
+
+            doc.text(`${this.ausgewaehlterTitel}`, 14, 15);
+
+            doc.autoTable({
+                head,
+                body,
+                startY: 20,
+            });
+            
+            doc.save("Dienstplan.pdf");
+        }
     },
 };
 
@@ -125,26 +151,6 @@ function setupStrapiClient() {
     }
 }
 
-function normalizeISODate(value) {
-    if (!value) return null;
-    const s = String(value).trim();
-    const m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
-}
-
-function normalizeHHMM(value) {
-    if (!value) return "";
-    const s = String(value).trim().replace(".", ":");
-    const parts = s.split(":");
-    if (parts.length < 2) return "";
-    const h = Number(parts[0]);
-    const m = Number(parts[1]);
-    if (!Number.isFinite(h) || !Number.isFinite(m)) return "";
-    const hh = String(Math.max(0, Math.min(23, h))).padStart(2, "0");
-    const mm = String(Math.max(0, Math.min(59, m))).padStart(2, "0");
-    return `${hh}:${mm}`;
-}
-
 function extractArray(candidate) {
     if (Array.isArray(candidate)) return candidate;
     if (Array.isArray(candidate?.data)) return candidate.data;
@@ -152,6 +158,7 @@ function extractArray(candidate) {
     return [];
 }
 
+// TODO: In CMS auslagern
 const colorScheme = {
     Dienst: "#e53935",
     Arbeitseinsatz: "#1e88e5",
@@ -176,18 +183,18 @@ const colorScheme = {
                 :value="dienstplan.titel"
             />
         </el-select>
-        <el-button @click="downloadFile">
+        <el-button @click="pdfExport">
             <el-icon :size="15">
                 <Download/>
             </el-icon>
             herunterladen
         </el-button>
     </div>
-    <!-- <img src="../Docs/Dienstplan.png" alt="Dienstplan"
-    style="width: 300px;margin-top:20px"> -->
+    <img src="../Docs/Dienstplan.png" alt="Dienstplan"
+    style="width: 300px;margin-top:20px">
     
     <div v-if="ausgewaehlterDienstplan">
-        <table v-if="!istMobil" class="desktop-table">
+        <table v-if="!istMobil" class="desktop-table" id="dienstplan-tabelle">
         <thead>
             <tr>
             <th>
