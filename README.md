@@ -28,7 +28,22 @@ Sonst gleich wie beim Front-end.
 
 ### Back-end
 
-TODO
+`application.yaml.example`-Datei im Backend-Ordner duplizieren als `application.yaml` im selben Verzeichnis.
+
+`application.yaml` (**wichtig**: nicht `application.yaml.example`!) ausfüllen, damit sensible Informationen nicht mit versioniert werden:
+- `${STRAPI_URL:http://localhost:1337}`
+- `${STRAPI_API_TOKEN:}`
+- `STRAPI_API_TOKEN` findet sich im CMS unter `Einstellungen > API-Tokens > Read-Only > View Token`, ggf. vorher neu generieren.
+- `${ICS_TOKEN:}` kann leer gelassen werden, ist nur für private Kalender
+
+Immer hinter dem ":" die entsprechenden Informationen eingeben.
+
+Entwicklungs-Server starten:
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+TODO, dass application.yaml nicht mit gepushed wird
 
 ## Konventionen
 
