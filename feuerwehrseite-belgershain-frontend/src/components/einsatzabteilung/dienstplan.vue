@@ -19,6 +19,7 @@ export default {
 
         const client = setupStrapiClient();
         const istMobil = ref(false);
+        const farbschema = ref(null);
 
         const checkScreen = () => {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
@@ -60,6 +61,13 @@ export default {
                     })).sort((a, b) => b.Datum.localeCompare(a.Datum))
                 });
             }
+        
+            farbschema.value = (await client.collection("dienstplanfarbschema").find({
+                populate: "*",
+            })).data.Farbschema.reduce((acc, { Termintyp, Farbe }) => {
+                acc[Termintyp] = Farbe;
+                return acc;
+            }, {});
         });
 
         onUnmounted(() => {
@@ -71,14 +79,15 @@ export default {
         const ausgewaehlterDienstplan = computed(() =>
             dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
         );
-        
+
         return {
             dienstplaene,
             attribute,
             client,
             istMobil,
             ausgewaehlterTitel,
-            ausgewaehlterDienstplan
+            ausgewaehlterDienstplan,
+            farbschema
         }
     },
     methods: {
@@ -132,6 +141,10 @@ export default {
             });
             
             doc.save("Dienstplan.pdf");
+        },
+
+        rowStyle(zeile) {
+            return { backgroundColor: this.farbschema[zeile.Termintyp] }
         }
     },
 };
@@ -157,15 +170,6 @@ function extractArray(candidate) {
     if (Array.isArray(candidate?.results)) return candidate.results;
     return [];
 }
-
-// TODO: In CMS auslagern
-const colorScheme = {
-    Dienst: "#e53935",
-    Arbeitseinsatz: "#1e88e5",
-    Weiterbildung: "#1e88e5",
-    Veranstaltung: "#1e88e5",
-    "wichtiger Dienst/Sicherheitsbelehrung": "#1e88e5",
-};
 
 </script>
 
@@ -196,7 +200,7 @@ const colorScheme = {
     <div v-if="ausgewaehlterDienstplan">
         <table v-if="!istMobil" class="desktop-table" id="dienstplan-tabelle">
         <thead>
-            <tr>
+            <tr style="background-color: red">
             <th>
                 Nr.
             </th>
@@ -206,7 +210,7 @@ const colorScheme = {
             </tr>
         </thead>
         <tbody>
-            <tr v-for="(eintrag, index) in ausgewaehlterDienstplan.eintraege" :key="eintrag.id">
+            <tr v-for="(eintrag, index) in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" :style="rowStyle(eintrag)">
             <td>
                 {{ index + 1 }}
             </td>
@@ -218,7 +222,7 @@ const colorScheme = {
         </table>
         
         <div v-else class="card-list">
-        <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card">
+        <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card" :style="rowStyle(eintrag)">
             <div v-for="attribut in attribute" :key="attribut.field" class="row">
             <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
             </div>
