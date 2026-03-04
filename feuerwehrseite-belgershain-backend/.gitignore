@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Strapi .env ###
+/src/main/resources/application.yaml

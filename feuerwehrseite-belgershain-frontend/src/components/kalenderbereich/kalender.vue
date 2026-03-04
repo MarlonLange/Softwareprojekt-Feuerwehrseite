@@ -180,6 +180,38 @@
       @close="selectedEvent = null"
     />
   </div>
+
+<section class="kal-export" aria-label="Kalender exportieren oder abonnieren">
+  <div class="kal-export-card">
+    <div class="kal-export-text">
+      <div class="kal-export-title">Kalender exportieren</div>
+      <div class="kal-export-sub">
+        Lade die Termine als <strong>.ics</strong> herunter oder abonniere den Kalender in deiner Kalender-App
+        (Apple, Google, Outlook).
+      </div>
+    </div>
+
+    <div class="kal-export-actions">
+      <a
+        class="kal-btn kal-btn-primary"
+        :href="icsUrlDownload"
+        target="_blank"
+        rel="noopener"
+      >
+        .ics herunterladen
+      </a>
+
+      <button class="kal-btn kal-btn-ghost" type="button" @click="copyIcsUrl">
+        Kalender abonnieren
+      </button>
+    </div>
+
+    <div class="kal-export-hint">
+      <span class="dot"></span>
+      Tipp: In Apple Kalender über “Ablage → Neues Kalenderabonnement…”. In Google Kalender über “Weitere Kalender → Per URL”.
+    </div>
+  </div>
+</section>
 </template>
 
 <script>
@@ -231,6 +263,22 @@ export default {
   },
 
   computed: {
+    icsBase() {
+      // Backend-Origin: entweder env oder same-origin
+      return `${window.location.origin}/calendar.ics`;
+    },
+    icsToken() {
+      // wenn du Token nutzt: aus env oder user/login ableiten
+      return import.meta.env.VITE_ICS_TOKEN || "";
+    },
+    icsUrlDownload() {
+      const t = this.icsToken ? `&token=${encodeURIComponent(this.icsToken)}` : "";
+      return `${this.icsBase}?download=1${t}`;
+    },
+    icsUrlSubscribe() {
+      const t = this.icsToken ? `?token=${encodeURIComponent(this.icsToken)}` : "";
+      return `${this.icsBase}${t}`;
+    },
     month() {
       return this.currentDate.getMonth();
     },
@@ -474,6 +522,11 @@ export default {
   },
 
   methods: {
+    async copyIcsUrl() {
+        await navigator.clipboard.writeText(this.icsUrlSubscribe);
+        alert("Abo-URL kopiert. In Kalender-App als Internetkalender hinzufügen.");
+    },
+
     setupMobileMediaQuery() {
       if (typeof window === "undefined" || !window.matchMedia) return;
 

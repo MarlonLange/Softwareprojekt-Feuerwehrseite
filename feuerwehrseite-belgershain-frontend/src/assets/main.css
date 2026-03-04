@@ -7,7 +7,7 @@
 }
 
 html { font: 1em sans-serif; height: 100%; }
-body { height: 100%; margin: 0; background-color: var(--brand); color: var(--text); }
+body { height: 100%; margin: 0; color: var(--text); }
 
 #header.app-header{
   padding: 0 !important;
@@ -42,11 +42,15 @@ a:visited{ color: inherit; }
 }
 
 main, .el-main{ 
-  background-color: var(--surface); 
+  background-color: var(--surface);
+  display: flex !important; 
+  justify-content: center !important; 
 }
 
 #card{ 
   min-height: 520px !important; 
+  max-width: 1300px;
+  width: 100%;
 }
 
 /* ===== Mobile Topbar ===== */

@@ -17,3 +17,10 @@ spring:
     console:
       enabled: true
 
+app:
+  strapi:
+    base-url: ${STRAPI_URL:}
+    token: ${STRAPI_API_TOKEN:}
+  calendar:
+    ics-token: ${ICS_TOKEN:}
+    timezone: Europe/Berlin

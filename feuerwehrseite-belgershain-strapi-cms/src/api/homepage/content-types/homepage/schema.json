@@ -1,0 +1,89 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "headline": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "aboutTitle": {
+      "type": "string"
+    },
+    "aboutText": {
+      "type": "text"
+    },
+    "aboutText_2": {
+      "type": "text"
+    },
+    "jubilaeumTermin": {
+      "type": "datetime"
+    },
+    "countdownTitel": {
+      "type": "string"
+    },
+    "countdownText": {
+      "type": "text"
+    },
+    "countdownTodayText": {
+      "type": "text"
+    },
+    "historyTitle": {
+      "type": "string"
+    },
+    "historyText": {
+      "type": "text"
+    },
+    "supportTitle": {
+      "type": "string"
+    },
+    "supportText": {
+      "type": "text"
+    },
+    "donationTitle": {
+      "type": "string"
+    },
+    "donationText": {
+      "type": "text"
+    },
+    "donationUrl": {
+      "type": "string"
+    },
+    "donationQr": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "sponsorCarouselAutoplay": {
+      "type": "boolean"
+    },
+    "sponsorCarouselInterval": {
+      "type": "integer"
+    },
+    "Sponsoren": {
+      "type": "component",
+      "component": "komponenten.shared-sponsor",
+      "repeatable": true
+    },
+    "Spender": {
+      "type": "component",
+      "component": "komponenten.spender",
+      "repeatable": true
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "singleType",
+  "collectionName": "kontakts",
+  "info": {
+    "singularName": "kontakt",
+    "pluralName": "kontakts",
+    "displayName": "Kontakt"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "Telefon": {
+      "type": "string"
+    },
+    "E_Mail": {
+      "type": "string"
+    },
+    "Adresse": {
+      "type": "text"
+    },
+    "Oeffnungszeiten": {
+      "type": "text"
+    },
+    "Kontaktpersonen": {
+      "type": "component",
+      "component": "komponenten.kontaktperson",
+      "repeatable": true
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "komponenten.social-links",
+      "repeatable": true
+    },
+    "mapEmbed": {
+      "type": "text"
+    },
+    "note": {
+      "type": "text"
+    }
+  }
+}

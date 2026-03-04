@@ -18,7 +18,7 @@
           aria-label="Instagram"
         >
           <img
-            src="@/components/icons/instagram-brands.svg"
+            src="@/components/icons/instagram.svg"
             alt="Instagram"
             width="28"
           />
@@ -30,7 +30,7 @@
             aria-label="Facebook"
         >
             <img
-                src="@/components/icons/facebook-brands.svg"
+                src="@/components/icons/facebook.svg"
                 alt="Facebook"
                 width="28"
             />

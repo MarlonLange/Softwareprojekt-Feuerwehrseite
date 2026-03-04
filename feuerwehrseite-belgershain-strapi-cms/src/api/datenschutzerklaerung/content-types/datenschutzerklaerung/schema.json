@@ -14,11 +14,11 @@
     "Seitentitel": {
       "type": "component",
       "component": "komponenten.titel-mit-text",
-      "repeatable": true
+      "repeatable": false
     },
     "Textabschnitt": {
       "type": "component",
-      "component": "komponenten.titel-mit-text",
+      "component": "komponenten.textabschnitt",
       "repeatable": true
     }
   }

@@ -19,8 +19,8 @@ onMounted(async () => {
 <template>
   <div class="legal-wrapper">
     <div v-if="datenschutzerklaerung" class="legal-title">
-      <h1>{{ datenschutzerklaerung.Seitentitel?.[0]?.Titel }}</h1>
-      <p>{{ datenschutzerklaerung.Seitentitel?.[0]?.Text }}</p>
+      <h1>{{ datenschutzerklaerung.Seitentitel.Titel }}</h1>
+      <p>{{ datenschutzerklaerung.Seitentitel.Text }}</p>
     </div>
     <div v-if="datenschutzerklaerung" v-for="textabschnitt in datenschutzerklaerung.Textabschnitt" :key="textabschnitt.id">
       <div class="legal-card">

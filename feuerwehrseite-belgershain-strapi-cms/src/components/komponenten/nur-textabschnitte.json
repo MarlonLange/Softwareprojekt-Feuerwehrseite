@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_komponenten_nur_textabschnittes",
+  "info": {
+    "displayName": "nur_Textabschnitte"
+  },
+  "options": {},
+  "attributes": {
+    "nur_Textabschnitte": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

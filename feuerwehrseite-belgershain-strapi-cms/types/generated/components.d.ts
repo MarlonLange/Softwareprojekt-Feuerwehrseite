@@ -66,6 +66,81 @@ export interface KomponentenFarbschema extends Struct.ComponentSchema {
       ]
     > &
       Schema.Attribute.Required;
+export interface KomponentenKontaktperson extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_kontaktpeople';
+  info: {
+    displayName: 'Kontaktperson';
+  };
+  attributes: {
+    Name: Schema.Attribute.String;
+    role: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenNurTextabschnitte extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_nur_textabschnittes';
+  info: {
+    displayName: 'nur_Textabschnitte';
+  };
+  attributes: {
+    nur_Textabschnitte: Schema.Attribute.Text;
+  };
+}
+
+export interface KomponentenSharedSpecRow extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_spec_rows';
+  info: {
+    displayName: 'shared.spec_row';
+  };
+  attributes: {
+    Label: Schema.Attribute.String;
+    Wert: Schema.Attribute.Text;
+  };
+}
+
+export interface KomponentenSharedSpecTable extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_spec_tables';
+  info: {
+    displayName: 'shared.spec_table';
+  };
+  attributes: {
+    Titel: Schema.Attribute.String;
+    Zeilen: Schema.Attribute.Component<'komponenten.shared-spec-row', true>;
+  };
+}
+
+export interface KomponentenSharedSponsor extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_shared_sponsors';
+  info: {
+    displayName: 'shared.sponsor';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    Logo: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Name: Schema.Attribute.String;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenSocialLinks extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_social_links';
+  info: {
+    displayName: 'socialLinks';
+  };
+  attributes: {
+    platform: Schema.Attribute.String;
+    url: Schema.Attribute.String;
+  };
+}
+
+export interface KomponentenSpender extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_spenders';
+  info: {
+    displayName: 'Spender';
+  };
+  attributes: {
+    Hinweis: Schema.Attribute.String;
+    Name: Schema.Attribute.String;
   };
 }
 
@@ -96,6 +171,13 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
       'komponenten.farbschema': KomponentenFarbschema;
+      'komponenten.kontaktperson': KomponentenKontaktperson;
+      'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
+      'komponenten.shared-spec-row': KomponentenSharedSpecRow;
+      'komponenten.shared-spec-table': KomponentenSharedSpecTable;
+      'komponenten.shared-sponsor': KomponentenSharedSponsor;
+      'komponenten.social-links': KomponentenSocialLinks;
+      'komponenten.spender': KomponentenSpender;
       'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;
     }

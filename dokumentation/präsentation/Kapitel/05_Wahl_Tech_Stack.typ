@@ -1,1 +1,0 @@
-= Wahl Tech Stack

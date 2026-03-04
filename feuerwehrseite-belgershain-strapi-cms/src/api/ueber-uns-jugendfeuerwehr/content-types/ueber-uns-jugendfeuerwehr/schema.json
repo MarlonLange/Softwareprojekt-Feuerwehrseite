@@ -11,11 +11,15 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "Titel": {
-      "type": "string"
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.textabschnitt",
+      "repeatable": false
     },
     "Textabschnitt": {
-      "type": "text"
+      "type": "component",
+      "component": "komponenten.textabschnitt",
+      "repeatable": true
     }
   }
 }
