@@ -1,0 +1,20 @@
+{
+  "kind": "singleType",
+  "collectionName": "dienstplanfarbschemas",
+  "info": {
+    "singularName": "dienstplanfarbschema",
+    "pluralName": "dienstplanfarbschemas",
+    "displayName": "Dienstplanfarbschema"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Farbschema": {
+      "type": "component",
+      "component": "komponenten.farbschema",
+      "repeatable": true
+    }
+  }
+}
