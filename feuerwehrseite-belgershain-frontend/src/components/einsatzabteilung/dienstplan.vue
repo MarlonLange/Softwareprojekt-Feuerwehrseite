@@ -138,6 +138,32 @@ export default {
                 head,
                 body,
                 startY: 20,
+                headStyles: {
+                    fillColor: [176, 0, 0],
+                    textColor: [255, 255, 255],
+                    lineWidth: 0.2,
+                    lineColor: [0, 0, 0],
+                },
+                bodyStyles: {
+                    textColor: [0, 0, 0],
+                    lineWidth: 0.2,
+                    lineColor: [0, 0, 0],
+                },
+
+                didParseCell: (data) => {
+                    if (data.section === "body" && data.column.index === 0) {
+                        const rowIndex = data.row.index;
+                        const eintrag = this.ausgewaehlterDienstplan.eintraege[rowIndex];
+                        const hexColor = this.farbschema[eintrag.Termintyp];
+
+                        if (hexColor) {
+                            const rgb = hexToRgb(hexColor);
+                            Object.values(data.row.cells).forEach(cell => {
+                                cell.styles.fillColor = rgb;
+                            });
+                        }
+                    }
+                }
             });
             
             doc.save("Dienstplan.pdf");
@@ -148,6 +174,15 @@ export default {
         }
     },
 };
+
+function hexToRgb(hex) {
+    const bigint = parseInt(hex.replace("#", ""), 16);
+    return [
+        (bigint >> 16) & 255,
+        (bigint >> 8) & 255,
+        bigint & 255
+    ];
+}
 
 function setupStrapiClient() {
     const base = import.meta.env.VITE_STRAPI_URL.trim();
@@ -200,7 +235,7 @@ function extractArray(candidate) {
     <div v-if="ausgewaehlterDienstplan">
         <table v-if="!istMobil" class="desktop-table" id="dienstplan-tabelle">
         <thead>
-            <tr style="background-color: red">
+            <tr>
             <th>
                 Nr.
             </th>
@@ -230,3 +265,22 @@ function extractArray(candidate) {
         </div>
     </div>
 </template>
+
+<style>
+.desktop-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.desktop-table thead {
+    color: white;
+    background-color: rgb(176, 0, 0);
+}
+
+.desktop-table th,
+.desktop-table td {
+    border: 1px solid black;
+    padding: 8px 12px;
+    text-align: left;
+}
+</style>
