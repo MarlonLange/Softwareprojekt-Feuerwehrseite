@@ -491,6 +491,38 @@ export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
+    Titel: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiDienstplanfarbschemaDienstplanfarbschema
+  extends Struct.SingleTypeSchema {
+  collectionName: 'dienstplanfarbschemas';
+  info: {
+    displayName: 'Dienstplanfarbschema';
+    pluralName: 'dienstplanfarbschemas';
+    singularName: 'dienstplanfarbschema';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Farbschema: Schema.Attribute.Component<'komponenten.farbschema', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::dienstplanfarbschema.dienstplanfarbschema'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1308,6 +1340,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
       'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
+      'api::dienstplanfarbschema.dienstplanfarbschema': ApiDienstplanfarbschemaDienstplanfarbschema;
       'api::historie.historie': ApiHistorieHistorie;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;

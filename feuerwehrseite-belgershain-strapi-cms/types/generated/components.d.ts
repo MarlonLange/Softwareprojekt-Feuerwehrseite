@@ -47,6 +47,28 @@ export interface KomponentenDienstplaneintrag extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenFarbschema extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_farbschemas';
+  info: {
+    displayName: 'Farbschema';
+  };
+  attributes: {
+    Farbe: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<'plugin::color-picker.color'>;
+    Termintyp: Schema.Attribute.Enumeration<
+      [
+        'Dienst',
+        'Arbeitseinsatz',
+        'Weiterbildung',
+        'Veranstaltung',
+        'wichtiger Dienst/Sicherheitsbelehrung',
+      ]
+    > &
+      Schema.Attribute.Required;
+    };
+}
+
 export interface KomponentenKontaktperson extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_kontaktpeople';
   info: {
@@ -151,6 +173,7 @@ declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
       'komponenten.dienstplaneintrag': KomponentenDienstplaneintrag;
+      'komponenten.farbschema': KomponentenFarbschema;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
       'komponenten.shared-spec-row': KomponentenSharedSpecRow;

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_komponenten_farbschemas",
+  "info": {
+    "displayName": "Farbschema"
+  },
+  "options": {},
+  "attributes": {
+    "Termintyp": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Dienst",
+        "Arbeitseinsatz",
+        "Weiterbildung",
+        "Veranstaltung",
+        "wichtiger Dienst/Sicherheitsbelehrung"
+      ]
+    },
+    "Farbe": {
+      "type": "customField",
+      "customField": "plugin::color-picker.color",
+      "regex": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "required": true
+    }
+  },
+  "config": {}
+}
