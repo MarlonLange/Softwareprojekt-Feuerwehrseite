@@ -264,9 +264,9 @@ export default {
       Oeffnungszeiten: 'Mo–Fr: 18:00–20:00 Uhr',
 
       Kontaktpersonen: [
-        { Name: 'Sven Weisbrich', role: 'Stadtwehrleiter' },
+        { Name: 'Sven Weisbrich', role: 'Gemeindewehrleiter' },
         { Name: 'Michael Freitag', role: 'Ortswehrleiter' },
-        { Name: 'Philipp Geyer', role: 'Stellv. Ortswehrleiter' },
+        { Name: 'John-Philipp Geyer', role: 'Stellv. Ortswehrleiter' },
         { Name: 'Marco Hanickel', role: 'Stellv. Ortswehrleiter' },
 
         { Name: 'Torsten Lehmann', role: 'Jugendwart' },
