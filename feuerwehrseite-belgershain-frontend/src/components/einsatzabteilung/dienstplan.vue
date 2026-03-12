@@ -3,7 +3,10 @@ import axios from "axios";
 import { strapi } from "@strapi/client"
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { jsPDF } from "jspdf";
-import { applyPlugin } from 'jspdf-autotable'
+import { applyPlugin } from 'jspdf-autotable';
+import { svg2pdf } from "svg2pdf.js";
+import logoUrl from "@/components/icons/logo_FW-belgershain-vektor.svg";
+import logo2Url from "@/components/icons/feuerwehr-loschen-bergen-retten.svg";
 
 export default {
     setup() {
@@ -117,12 +120,13 @@ export default {
             }
         },
 
-        pdfExport() {
+        async pdfExport() {
+            if (!this.ausgewaehlterDienstplan) return;
+            
             applyPlugin(jsPDF);
 
             const doc = new jsPDF();
-
-            if (!this.ausgewaehlterDienstplan) return;
+            const pageWidth = doc.internal.pageSize.width || doc.internal.pageSize.getWidth();
 
             const head = [
                 ['Nr.', ...this.attribute.map(a => a.label)]
@@ -135,14 +139,40 @@ export default {
                 ];
             });
 
+            const parser = new DOMParser();
+
+            const svgText = await fetch(logoUrl).then(r => r.text());
+            const svgElement = parser.parseFromString(svgText, "image/svg+xml").documentElement;
+
+            await svg2pdf(svgElement, doc, {
+                x: 10,
+                y: 10,
+                width: 30,
+                height: 30
+            });
+
+            const svgText2 = await fetch(logo2Url).then(r => r.text());
+            const svgElement2 = parser.parseFromString(svgText2, "image/svg+xml").documentElement;
+
+            console.log(svgElement2);
+            console.log(pageWidth);
+
+            await svg2pdf(svgElement2, doc, {
+                x: pageWidth - 10 - 30,
+                y: 10,
+                width: 30,
+                height: 30
+            });
+
             doc.setFontSize(16);
 
-            doc.text(`${this.ausgewaehlterTitel}`, 14, 15);
+            doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
+            doc.text(`${this.ausgewaehlterTitel}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
                 body,
-                startY: 20,
+                startY: 45,
                 headStyles: {
                     fillColor: [176, 0, 0],
                     textColor: [255, 255, 255],
@@ -170,6 +200,9 @@ export default {
                     }
                 }
             });
+
+            doc.setFontSize(10);
+            doc.text(this.ausgewaehlterDienstplan.hinweistext ?? '', 20, doc.lastAutoTable.finalY + 10, { maxWidth: pageWidth - 40 });
             
             doc.save("Dienstplan.pdf");
         },
@@ -266,10 +299,6 @@ function extractArray(candidate) {
             </div>
         </div>
         </div>
-
-        <p>
-            {{ ausgewaehlterDienstplan.hinweistext }}
-        </p>
     </div>
 </template>
 
