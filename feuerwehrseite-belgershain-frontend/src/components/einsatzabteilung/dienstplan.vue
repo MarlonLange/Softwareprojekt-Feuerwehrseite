@@ -13,7 +13,7 @@ export default {
             { field: "Tag",              label: "Tag"              },
             { field: "Datum",            label: "Datum"            },
             { field: "Thema",            label: "Thema"            },
-            { field: "Gruppe",           label: "Datum"            },
+            { field: "Gruppe",           label: "Gruppe"           },
             { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
@@ -24,6 +24,8 @@ export default {
         const checkScreen = () => {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
+        
+        const ausgewaehlterTitel = ref(null);
 
         onMounted(async () => {
             checkScreen();
@@ -50,11 +52,13 @@ export default {
                     [];
 
                 const titel = dpRaw?.Titel;
+                const hinweistext = dpRaw?.Hinweistext;
 
                 const eintraege = extractArray(entriesCandidate);
 
                 dienstplaene.value.push({
                     titel,
+                    hinweistext,
                     eintraege: eintraege.map(eintrag => ({
                         ...eintrag,
                         Datum: new Date(eintrag.Datum).toLocaleDateString("de-DE", { dateStyle: "medium" })
@@ -68,13 +72,14 @@ export default {
                 acc[Termintyp] = Farbe;
                 return acc;
             }, {});
+
+            // Ersten Dienstplan als Standard auswählen
+            ausgewaehlterTitel.value = dienstplaene.value[0]?.titel ?? null;
         });
 
         onUnmounted(() => {
             window.removeEventListener("resize", checkScreen);
         })
-
-        const ausgewaehlterTitel = ref('');
 
         const ausgewaehlterDienstplan = computed(() =>
             dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
@@ -229,8 +234,6 @@ function extractArray(candidate) {
             herunterladen
         </el-button>
     </div>
-    <img src="../Docs/Dienstplan.png" alt="Dienstplan"
-    style="width: 300px;margin-top:20px">
     
     <div v-if="ausgewaehlterDienstplan">
         <table v-if="!istMobil" class="desktop-table" id="dienstplan-tabelle">
@@ -263,6 +266,10 @@ function extractArray(candidate) {
             </div>
         </div>
         </div>
+
+        <p>
+            {{ ausgewaehlterDienstplan.hinweistext }}
+        </p>
     </div>
 </template>
 
