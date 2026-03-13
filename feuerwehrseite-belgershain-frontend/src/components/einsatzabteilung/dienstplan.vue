@@ -45,12 +45,10 @@ export default {
             for (const dp of dienstplaeneCms) {
                 const dpRaw = dp?.attributes ?? dp;
 
-                // Attempt to locate entries across common Strapi shapes
                 const entriesCandidate =
                     dpRaw?.Dienstplaneintrag ??
                     dpRaw?.dienstplaneintrag ??
                     dpRaw?.Dienstplaneintrags ??
-                    dpRaw?.dienstplaneintrags ??
                     dpRaw?.entries ??
                     [];
 
@@ -62,16 +60,25 @@ export default {
                 dienstplaene.value.push({
                     titel,
                     hinweistext,
-                    eintraege: eintraege.map(eintrag => ({
-                        ...eintrag,
-                        Datum: new Date(eintrag.Datum).toLocaleDateString("de-DE", { dateStyle: "medium" })
-                    })).sort((a, b) => b.Datum.localeCompare(a.Datum))
+                    eintraege: eintraege
+                        .map(eintrag => ({
+                            ...eintrag,
+                            rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null
+                        }))
+                        .sort((a, b) => (a.rawDatum && b.rawDatum ? a.rawDatum - b.rawDatum : 0))
+                        .map(eintrag => ({
+                            ...eintrag,
+                            Datum: eintrag.rawDatum ? eintrag.rawDatum.toLocaleDateString("de-DE", { dateStyle: "medium" }) : ""
+                        }))
                 });
             }
-        
-            farbschema.value = (await client.collection("dienstplanfarbschema").find({
+
+            // Farbschema einmalig nach der Schleife laden
+            const schemaRes = await client.collection("dienstplanfarbschema").find({
                 populate: "*",
-            })).data.Farbschema.reduce((acc, { Termintyp, Farbe }) => {
+            });
+
+            farbschema.value = schemaRes.data.Farbschema.reduce((acc, { Termintyp, Farbe }) => {
                 acc[Termintyp] = Farbe;
                 return acc;
             }, {});

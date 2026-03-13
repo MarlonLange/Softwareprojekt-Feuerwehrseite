@@ -60,6 +60,10 @@
       "type": "boolean",
       "required": true,
       "default": false
+    },
+    "Ort": {
+      "type": "string",
+      "default": "Freiwillige Feuerwehr Belgershain"
     }
   },
   "config": {}

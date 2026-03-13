@@ -43,8 +43,6 @@ Entwicklungs-Server starten:
 .\mvnw.cmd spring-boot:run
 ```
 
-TODO, dass application.yaml nicht mit gepushed wird
-
 ## Konventionen
 
 - Variablennamen, Kommentare usw. werden soweit möglich in Deutsch geschrieben.

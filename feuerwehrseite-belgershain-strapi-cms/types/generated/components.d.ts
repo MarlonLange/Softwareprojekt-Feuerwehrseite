@@ -16,6 +16,8 @@ export interface KomponentenDienstplaneintrag extends Struct.ComponentSchema {
     Intern: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;
+    Ort: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Freiwillige Feuerwehr Belgershain'>;
     Tag: Schema.Attribute.Enumeration<
       [
         'Montag',
