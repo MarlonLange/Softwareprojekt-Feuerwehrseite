@@ -154,9 +154,6 @@ export default {
             const svgText2 = await fetch(logo2Url).then(r => r.text());
             const svgElement2 = parser.parseFromString(svgText2, "image/svg+xml").documentElement;
 
-            console.log(svgElement2);
-            console.log(pageWidth);
-
             await svg2pdf(svgElement2, doc, {
                 x: pageWidth - 10 - 30,
                 y: 10,
@@ -293,11 +290,16 @@ function extractArray(candidate) {
         </table>
         
         <div v-else class="card-list">
-        <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card" :style="rowStyle(eintrag)">
-            <div v-for="attribut in attribute" :key="attribut.field" class="row">
-            <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+            <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card" :style="rowStyle(eintrag)">
+                <div class="card-content">
+                    <div v-for="attribut in attribute" :key="attribut.field" class="row">
+                        <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+                    </div>
+                    <div class="row">
+                        <strong>Termintyp</strong> {{ eintrag["Termintyp"] }}
+                    </div>
+                </div>
             </div>
-        </div>
         </div>
     </div>
 </template>
@@ -318,5 +320,10 @@ function extractArray(candidate) {
     border: 1px solid black;
     padding: 8px 12px;
     text-align: left;
+}
+.card {
+    margin: 5px;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
 }
 </style>

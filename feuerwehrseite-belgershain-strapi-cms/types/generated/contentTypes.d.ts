@@ -485,7 +485,7 @@ export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
       true
     >;
     Hinweistext: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'- Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr! \\n - Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben! \\n - Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen! \\n - Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
+      Schema.Attribute.DefaultTo<'\u2022 Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr! \u2022 Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben! \u2022 Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen!  \u2022 Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
