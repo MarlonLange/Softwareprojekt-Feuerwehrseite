@@ -49,7 +49,6 @@ export default {
                     dpRaw?.Dienstplaneintrag ??
                     dpRaw?.dienstplaneintrag ??
                     dpRaw?.Dienstplaneintrags ??
-                    dpRaw?.dienstplaneintrigs ??
                     dpRaw?.entries ??
                     [];
 
