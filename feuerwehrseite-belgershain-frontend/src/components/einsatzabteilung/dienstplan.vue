@@ -326,4 +326,7 @@ function extractArray(candidate) {
     padding-top: 6px !important;
     padding-bottom: 6px !important;
 }
+table {
+    margin-top: 10px;
+}
 </style>
