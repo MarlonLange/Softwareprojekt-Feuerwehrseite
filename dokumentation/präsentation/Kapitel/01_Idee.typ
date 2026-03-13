@@ -32,6 +32,23 @@ https://www.instagram.com/feuerwehr_belgershain/
 analog: 
 - Dienstpläne im Aushang
 - Veranstaltungen über Werbung und Amtsblatt.
+- Interne Termine per Post
+
+#pagebreak()
+
+== Problem
+
+*Für Kameraden/Beteiligte in der Feuerwehr*
+
+- Ungewissheit zu Terminen
+- erhöhter Aufwand für Planung
+- Durchsuchen mehrerer Quellen für Termine
+
+#linebreak()
+
+*Für Interessenten*
+- Kaum Informationen verfügbar
+- erhöhte Schwelle zum Eintritt
 
 #pagebreak()
 
@@ -43,7 +60,7 @@ analog:
 
 - aktuelle Daten
 
-- direkter Einfluss auf die Daten
+- direkter Einfluss auf die Daten durch die FFW
 
 #sym.arrow.r.curve Daher eigene Website
 
