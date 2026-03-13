@@ -3,7 +3,10 @@ import axios from "axios";
 import { strapi } from "@strapi/client"
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { jsPDF } from "jspdf";
-import { applyPlugin } from 'jspdf-autotable'
+import { applyPlugin } from 'jspdf-autotable';
+import { svg2pdf } from "svg2pdf.js";
+import logoUrl from "@/components/icons/logo_FW-belgershain-vektor.svg";
+import logo2Url from "@/components/icons/feuerwehr-loschen-bergen-retten.svg";
 
 export default {
     setup() {
@@ -13,7 +16,7 @@ export default {
             { field: "Tag",              label: "Tag"              },
             { field: "Datum",            label: "Datum"            },
             { field: "Thema",            label: "Thema"            },
-            { field: "Gruppe",           label: "Datum"            },
+            { field: "Gruppe",           label: "Gruppe"           },
             { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
@@ -24,6 +27,8 @@ export default {
         const checkScreen = () => {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
+        
+        const ausgewaehlterTitel = ref(null);
 
         onMounted(async () => {
             checkScreen();
@@ -50,11 +55,13 @@ export default {
                     [];
 
                 const titel = dpRaw?.Titel;
+                const hinweistext = dpRaw?.Hinweistext;
 
                 const eintraege = extractArray(entriesCandidate);
 
                 dienstplaene.value.push({
                     titel,
+                    hinweistext,
                     eintraege: eintraege.map(eintrag => ({
                         ...eintrag,
                         Datum: new Date(eintrag.Datum).toLocaleDateString("de-DE", { dateStyle: "medium" })
@@ -68,13 +75,14 @@ export default {
                 acc[Termintyp] = Farbe;
                 return acc;
             }, {});
+
+            // Ersten Dienstplan als Standard auswählen
+            ausgewaehlterTitel.value = dienstplaene.value[0]?.titel ?? null;
         });
 
         onUnmounted(() => {
             window.removeEventListener("resize", checkScreen);
         })
-
-        const ausgewaehlterTitel = ref('');
 
         const ausgewaehlterDienstplan = computed(() =>
             dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
@@ -112,12 +120,13 @@ export default {
             }
         },
 
-        pdfExport() {
+        async pdfExport() {
+            if (!this.ausgewaehlterDienstplan) return;
+            
             applyPlugin(jsPDF);
 
             const doc = new jsPDF();
-
-            if (!this.ausgewaehlterDienstplan) return;
+            const pageWidth = doc.internal.pageSize.width || doc.internal.pageSize.getWidth();
 
             const head = [
                 ['Nr.', ...this.attribute.map(a => a.label)]
@@ -130,14 +139,37 @@ export default {
                 ];
             });
 
+            const parser = new DOMParser();
+
+            const svgText = await fetch(logoUrl).then(r => r.text());
+            const svgElement = parser.parseFromString(svgText, "image/svg+xml").documentElement;
+
+            await svg2pdf(svgElement, doc, {
+                x: 10,
+                y: 10,
+                width: 30,
+                height: 30
+            });
+
+            const svgText2 = await fetch(logo2Url).then(r => r.text());
+            const svgElement2 = parser.parseFromString(svgText2, "image/svg+xml").documentElement;
+
+            await svg2pdf(svgElement2, doc, {
+                x: pageWidth - 10 - 30,
+                y: 10,
+                width: 30,
+                height: 30
+            });
+
             doc.setFontSize(16);
 
-            doc.text(`${this.ausgewaehlterTitel}`, 14, 15);
+            doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
+            doc.text(`${this.ausgewaehlterTitel}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
                 body,
-                startY: 20,
+                startY: 45,
                 headStyles: {
                     fillColor: [176, 0, 0],
                     textColor: [255, 255, 255],
@@ -165,6 +197,9 @@ export default {
                     }
                 }
             });
+
+            doc.setFontSize(10);
+            doc.text(this.ausgewaehlterDienstplan.hinweistext ?? '', 20, doc.lastAutoTable.finalY + 10, { maxWidth: pageWidth - 40 });
             
             doc.save("Dienstplan.pdf");
         },
@@ -229,8 +264,6 @@ function extractArray(candidate) {
             herunterladen
         </el-button>
     </div>
-    <img src="../Docs/Dienstplan.png" alt="Dienstplan"
-    style="width: 300px;margin-top:20px">
     
     <div v-if="ausgewaehlterDienstplan">
         <table v-if="!istMobil" class="desktop-table" id="dienstplan-tabelle">
@@ -257,11 +290,16 @@ function extractArray(candidate) {
         </table>
         
         <div v-else class="card-list">
-        <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card" :style="rowStyle(eintrag)">
-            <div v-for="attribut in attribute" :key="attribut.field" class="row">
-            <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+            <div v-for="eintrag in ausgewaehlterDienstplan.eintraege" :key="eintrag.id" class="card" :style="rowStyle(eintrag)">
+                <div class="card-content">
+                    <div v-for="attribut in attribute" :key="attribut.field" class="row">
+                        <strong>{{ attribut.label }}</strong> {{ eintrag[attribut.field] }}
+                    </div>
+                    <div class="row">
+                        <strong>Termintyp</strong> {{ eintrag["Termintyp"] }}
+                    </div>
+                </div>
             </div>
-        </div>
         </div>
     </div>
 </template>
@@ -282,5 +320,13 @@ function extractArray(candidate) {
     border: 1px solid black;
     padding: 8px 12px;
     text-align: left;
+}
+.card {
+    margin: 5px;
+    padding-top: 6px !important;
+    padding-bottom: 6px !important;
+}
+table {
+    margin-top: 10px;
 }
 </style>

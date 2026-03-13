@@ -20,6 +20,10 @@
       "type": "string",
       "required": true,
       "unique": true
+    },
+    "Hinweistext": {
+      "type": "text",
+      "default": "• Die Dienste und Arbeitseinsätze beginnen generell 18:30 Uhr und enden 20:45 Uhr! • Verhinderungen sind dem Durchführenden bzw. Wehrleiter rechtzeitig bekannt zu geben! • Auf Grundlage der FwDV2 und des SächsBRKG muss jeder jährlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen!  • Der Dienstführende hat das Dienstbuch (FWportal) zu führen und für Sauberkeit und Ordnung im Gerätehaus zu sorgen!"
     }
   }
 }
