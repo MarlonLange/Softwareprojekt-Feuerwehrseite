@@ -2,32 +2,48 @@
 
 == Frontend
 
+- TypeScript als Script-Sprache
+  - Bessere Typsicherheit als JavaScript
+  - Native Unterstützung in genutzten Bibliotheken
+
 - Entscheidung für Vue JS
   - bestehende Erfahrungen
   - simpler Aufbau
   - Element Plus 
 
+
 #pagebreak()
+
 
 == Backend/CMS
 
 Wahl des Content Management Systems (CMS):
-- Ursprünglich Java Spring Boot geplant
-#sym.arrow.r.curve zu komplex, stattdessen geeignete CMS Lösung
-
-#linebreak()
-
-- Datenbank basiert oder Dateien basiertes CMS?
+- Ursprünglich in Verbindung mit Java Spring Boot geplant
 - Datei-basiertes CMS #sym.arrow.r keine fertigen Lösungen für Spring Boot
-- Datenbank-basiertes CMS #sym.arrow.r 
-#sym.arrow.r.curve Strapi oder Grav?
+#sym.arrow.r.curve Spring Content Filesystem 
 
+#sym.arrow.r.curve kein CMS, aber mögliche Basis für eigenes Datei-basiertes CMS
+
+#sym.arrow.r.curve Verhältnismäßig hoher Aufwand
+- Datenbank-basiertes CMS #sym.arrow.r CMS Spring Boot
+#sym.arrow.r.curve nur 2 Maintainer auf GitHub, zuletzt vor 8 Monaten aktualisiert
+
+
+#pagebreak()
+
+
+Weitere Kandidaten:
+- Strapi #sym.arrow.r CMS auf Basis von TypeScript
+- Grav #sym.arrow.r Datei-basiertes PHP-CMS
+#sym.arrow.r.curve Entscheidung für Strapi, da Frontend bereits auf TS basiert
+- Server-seitige Verarbeitung kann auch über CMS stattfinden
+- Java-Backend damit obsolet
 
 #linebreak()
 
-- Entscheidung für Strapi mit Sqlite als Datenbank
-  - Sqlite verbraucht wenig Speicher
-  - Daten für den Kalender können leicht aus der Datenbank ausgelesen werden 
+- Entscheidung für SQLite als Datenbank
+  - simpler als vergleichbare Datenbanksysteme
+  - ausreichend für den Anwendungszweck
 
 
 #pagebreak()
