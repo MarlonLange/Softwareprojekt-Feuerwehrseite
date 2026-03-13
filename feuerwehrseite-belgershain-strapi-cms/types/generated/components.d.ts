@@ -66,7 +66,7 @@ export interface KomponentenFarbschema extends Struct.ComponentSchema {
       ]
     > &
       Schema.Attribute.Required;
-    };
+  };
 }
 
 export interface KomponentenKontaktperson extends Struct.ComponentSchema {
