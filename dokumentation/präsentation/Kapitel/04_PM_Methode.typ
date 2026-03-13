@@ -4,7 +4,7 @@
 
 - Ansätze aus der agilen Softwareentwicklung
 
-- wöchentliche Sprints mit neuer Version als Ziel
+- wöchentliche Sprints mit neuer Version also Inkrement als Ziel
 
 - Kanban Board für Aufgaben in Sprint
 
@@ -16,11 +16,22 @@
 
 === Leon - Frontend
 
+- Entwicklung des Vue-Frontends
+    - Erstellung mehrerer Seiten und Komponenten mit Vue (Composition API)
+    - Anbindung an die Strapi-API zum Laden von Inhalten
+    - Implementierung der Logik zur Darstellung von Texten, Tabellen und Seiteninhalten aus dem CMS
+- Integration eines Strapi-Headless-CMS zur dynamischen Inhaltsverwaltung.
+- Implementierung einer Kalenderfunktion mit ICS-Export.
+- Gestaltung der Benutzeroberfläche und des CSS-Layouts, inklusive mobiler Optimierung.
+- Darstellung dynamischer Inhalte wie Texte, Tabellen und Seitenstrukturen aus dem CMS.
+- Mitarbeit an Projektstruktur, Git-Workflow und technischen Problemen.
+- Analyse und Verbesserung der Software-Requirements-Spezifikation (SRS).
+
 #pagebreak()
 
 === Marlon - Organisation
 
-- Absprache mit der Feuerwehr und Erstellung passender Aufgaben
+- Absprache mit der Feuerwehr und Erstellung passender Aufgaben zu den Anforderungen
 
 - Implementieren der groben Struktur der Website im Frontend
 
