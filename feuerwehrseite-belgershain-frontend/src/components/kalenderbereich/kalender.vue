@@ -595,76 +595,84 @@ export default {
       return `${hh}:${mm}`;
     },
 
-    async fetchEventsFromStrapi() {
-      if (!this._strapiClient) return;
-
-      this.isLoading = true;
-      this.loadError = null;
-
-      const colorScheme = {
-        Dienst: "#e53935",
-        Arbeitseinsatz: "#1e88e5",
-        Weiterbildung: "#1e88e5",
-        Veranstaltung: "#1e88e5",
-        "wichtiger Dienst/Sicherheitsbelehrung": "#1e88e5",
-      };
+    async fetchColorScheme() {
+      if (!this._strapiClient) return {};
 
       try {
-        const res = await this._strapiClient.collection("dienstplans").find({
+        const res = await this._strapiClient.collection("dienstplanfarbschema").find({
           populate: "*",
         });
 
-        const dienstplaene = Array.isArray(res?.data) ? res.data : [];
-        const out = [];
+        // Res.data.Farbschema enthält die Array-Einträge
+        const arr = res?.data?.Farbschema ?? [];
+        const scheme = arr.reduce((acc, item) => {
+          const typ = String(item.Termintyp ?? "").trim();
+          const color = String(item.Farbe ?? "").trim();
+          if (typ && color) acc[typ] = color;
+          return acc;
+        }, {});
 
-        for (const dp of dienstplaene) {
-          const dpRaw = dp?.attributes ?? dp;
-
-          // Attempt to locate entries across common Strapi shapes
-          const entriesCandidate =
-            dpRaw?.Dienstplaneintrag ??
-            dpRaw?.dienstplaneintrag ??
-            dpRaw?.Dienstplaneintrags ??
-            dpRaw?.dienstplaneintrags ??
-            dpRaw?.entries ??
-            [];
-
-          const entries = this.extractArray(entriesCandidate);
-
-          for (const entry of entries) {
-            const raw = entry?.attributes ?? entry;
-
-            const dateISO = this.normalizeISODate(raw?.Datum ?? raw?.date ?? raw?.datum);
-            if (!dateISO) continue;
-
-            const category = String(raw?.Termintyp ?? raw?.category ?? raw?.termintyp ?? "").trim();
-            const title = String(raw?.Thema ?? raw?.title ?? "Termin").trim();
-
-            const start = this.normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
-            const end = this.normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
-
-            out.push({
-              id: raw?.id ?? entry?.id ?? `${dateISO}-${title}-${start || "x"}`,
-              title,
-              date: dateISO,
-              time: start,
-              endTime: end,
-              location: String(raw?.Ort ?? raw?.location ?? raw?.Location ?? "").trim(),
-              description: String(raw?.Beschreibung ?? raw?.description ?? "").trim(),
-              category,
-              color: colorScheme[category] || "#1e88e5",
-            });
-          }
-        }
-
-        this.events = out;
+        return scheme;
       } catch (e) {
-        console.error(e);
-        this.loadError = "Termine konnten nicht geladen werden.";
-      } finally {
-        this.isLoading = false;
+        console.error("Farbschema konnte nicht geladen werden:", e);
+        return {};
       }
     },
+
+      async fetchEventsFromStrapi() {
+        if (!this._strapiClient) return;
+
+        this.isLoading = true;
+        this.loadError = null;
+
+        // --- zuerst das Farbschema laden ---
+        const colorScheme = await this.fetchColorScheme();
+
+        try {
+          const res = await this._strapiClient.collection("dienstplans").find({
+            populate: "*",
+          });
+
+          const dienstplaene = Array.isArray(res?.data) ? res.data : [];
+          const out = [];
+
+          for (const dp of dienstplaene) {
+            const dpRaw = dp?.attributes ?? dp;
+            const entries = this.extractArray(dpRaw?.Dienstplaneintrag ?? []);
+
+            for (const entry of entries) {
+              const raw = entry?.attributes ?? entry;
+
+              const dateISO = this.normalizeISODate(raw?.Datum ?? raw?.date ?? raw?.datum);
+              if (!dateISO) continue;
+
+              const category = String(raw?.Termintyp ?? raw?.category ?? "").trim();
+              const title = String(raw?.Thema ?? raw?.title ?? "Termin").trim();
+              const start = this.normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
+              const end = this.normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
+
+              out.push({
+                id: raw?.id ?? `${dateISO}-${title}-${start || "x"}`,
+                title,
+                date: dateISO,
+                time: start,
+                endTime: end,
+                location: String(raw?.Ort ?? raw?.location ?? "").trim(),
+                description: String(raw?.Beschreibung ?? raw?.description ?? "").trim(),
+                category,
+                color: colorScheme[category] || "#1e88e5", // fallback
+              });
+            }
+          }
+
+          this.events = out;
+        } catch (e) {
+          console.error(e);
+          this.loadError = "Termine konnten nicht geladen werden.";
+        } finally {
+          this.isLoading = false;
+        }
+      },
 
     eventAriaLabel(event) {
       const parts = [];
