@@ -8,4 +8,6 @@
 
 - Kapazität der Besucher
 
+#image("../Bilder/k6-load-test-lightmode.png")
+
 #pagebreak()
