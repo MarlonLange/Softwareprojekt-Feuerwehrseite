@@ -45,4 +45,16 @@
 
 === Roland - Backend/CMS
 
+- Wahl und Aufsetzen des CMS
+
+- Implementieren der Infrastruktur des Projekts
+
+  - Continuous Integration-Pipeline (CI)
+
+  - Komponententests (Unit-Testing)
+
+  - Leistungstests (Benchmarks)
+
+- Implementieren der Dienstpläne
+
 #pagebreak()
