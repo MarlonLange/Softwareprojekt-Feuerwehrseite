@@ -41,7 +41,7 @@ jobs:
         npm run start &
 
     - name: Start Frontend
-      working-directory: feuerwehrseite-belgershain-strapi-frontend
+      working-directory: feuerwehrseite-belgershain-frontend
       run: |
         npm run start &
 
