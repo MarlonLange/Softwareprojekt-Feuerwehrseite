@@ -285,7 +285,7 @@ export default {
     })
 
     await single_type_fixture_laden("api::homepage.homepage", {
-      headline: "Willkommen zur Seite der Freiwilligen Feuerwehr Belgershain",
+      headline: "Herzlich Willkommen",
       intro:
         "Wir sind rund um die Uhr einsatzbereit – für Sicherheit, Hilfe und Zusammenhalt in unserer Gemeinde. Ob Brand, Unfall oder Unwetter: Unsere Einsatzkräfte sind schnell vor Ort. Informiere dich über unsere Einsätze, Veranstaltungen und wie du uns unterstützen kannst.",
 
@@ -307,8 +307,8 @@ export default {
       historyText:
         "Seit vielen Jahrzehnten ist die Freiwillige Feuerwehr Belgershain für die Sicherheit der Bevölkerung im Einsatz. Aus kleinen Anfängen hat sich eine moderne Wehr entwickelt – getragen vom Ehrenamt, der Ausbildung und dem starken Zusammenhalt im Ort. Tradition und Fortschritt gehören bei uns zusammen: Wir bewahren Bewährtes und entwickeln uns stetig weiter.",
 
-      supportTitle: "Cool Support",
-      supportText: "Test Support",
+      supportTitle: "möglicher Support Titel",
+      supportText: "möglicher Support Text",
 
       donationTitle: "Spenden",
       donationText:
@@ -321,21 +321,23 @@ export default {
       // Wiederholbare Komponente "Sponsoren"
       Sponsoren: [
         {
-          Name: "ich",
-          url: "meine webseite.de",
-          description: "Ich bin so cool",
+          Name: "Sponsor A",
+          url: "meine-webseite.de",
+          description: "Wir sind der größte Spender.",
         },
         {
-          Name: "du",
-          url: "deine webseite.de",
-          description: "du bist cool",
+          Name: "Sponsor B",
+          url: "deine-webseite.de",
+          description: "kleine Hilfe für die Feuerwehr",
         },
       ],
 
       // Wiederholbare Komponente "Spender"
       Spender: [
-        { Name: "ich", Hinweis: "anonym" },
-        { Name: "du", Hinweis: "riesige Spende" },
+        { Name: "Spender A", Hinweis: "anonym" },
+        { Name: "Spender B", Hinweis: "Gemeinde Belgershain" },
+        { Name: "Spender C", Hinweis: "Eine Spende für die Entwickler." },
+        { Name: "Spender D", Hinweis: "Eine Spende für die 100 Jahre Feier." },
       ],
     })
 
