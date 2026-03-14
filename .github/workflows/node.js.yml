@@ -43,7 +43,7 @@ jobs:
     - name: Start Frontend
       working-directory: feuerwehrseite-belgershain-frontend
       run: |
-        npm run start &
+        npm run preview &
 
     - name: Wait for API
       run: |
