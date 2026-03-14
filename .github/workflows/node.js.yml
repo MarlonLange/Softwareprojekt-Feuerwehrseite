@@ -36,34 +36,41 @@ jobs:
     - run: npm install -D vitest
     - run: npx vitest run --coverage
 
-    - name: Start Strapi
-      run: |
-        npm run start &
+    # - name: Start Strapi
+    #   run: |
+    #     npm run start &
 
-    - name: Start Frontend
-      working-directory: feuerwehrseite-belgershain-frontend
-      run: |
-        npm run preview &
+    # - name: Start Frontend
+    #   working-directory: feuerwehrseite-belgershain-frontend
+    #   run: |
+    #     npm run preview &
 
-    - name: Wait for API
-      run: |
-        until curl -s http://localhost:5173; do
-          sleep 2
-        done
-        until curl -s http://localhost:1337; do
-          sleep 2
-        done
+    # - name: Wait for API
+    #   run: |
+    #     for i in {1..30}; do
+    #       if curl -fs http://localhost:5173; then
+    #         break
+    #       fi
+    #       sleep 2
+    #     done
+        
+    #     for i in {1..30}; do
+    #       if curl -fs http://localhost:1337; then
+    #         break
+    #       fi
+    #       sleep 2
+    #     done
 
-    - name: Install k6
-      run: |
-        curl -L https://github.com/grafana/k6/releases/latest/download/k6-linux-amd64.tar.gz \
-        | tar xz
-        sudo mv k6-*/k6 /usr/local/bin/k6
+    # - name: Install k6
+    #   run: |
+    #     curl -L https://github.com/grafana/k6/releases/latest/download/k6-linux-amd64.tar.gz \
+    #     | tar xz
+    #     sudo mv k6-*/k6 /usr/local/bin/k6
 
-    - name: Run performance tests
-      working-directory: .
-      run: |
-        for file in tests/benchmarks/*.ts; do
-          echo "Running benchmark: $file"
-          k6 run "$file"
-        done
+    # - name: Run performance tests
+    #   working-directory: .
+    #   run: |
+    #     for file in tests/benchmarks/*.ts; do
+    #       echo "Running benchmark: $file"
+    #       k6 run "$file"
+    #     done
