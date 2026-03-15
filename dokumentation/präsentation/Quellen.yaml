@@ -1,5 +1,6 @@
 spring-boot-cms:
   type: Web
+  title: buttasam / cms-boot
   author:
     - Samuel Butta
     - Jakub Tucek
@@ -7,6 +8,7 @@ spring-boot-cms:
 
 spring-content-filesystem:
   type: Web
+  title: Spring Content Filesystem - Reference Documentation
   author: 
     - Paul Warren
     - Peter Blum
@@ -15,17 +17,20 @@ spring-content-filesystem:
 
 strapi:
   type: Web
+  title: The Open-Source Headless CMS for AI powered Websites and Apps
   author: Strapi
   url: https://strapi.io/
 
 grav:
   type: Web
+  title: Grav
   author: Trilby Media
   url: https://getgrav.org/  
 
 sqlite:
   type: Web
-  url: https://sqlite.org/index.html
+  title: Appropriate Uses For SQLite
+  url: https://sqlite.org/whentouse.html
 
 semantic-versioning:
   type: Web

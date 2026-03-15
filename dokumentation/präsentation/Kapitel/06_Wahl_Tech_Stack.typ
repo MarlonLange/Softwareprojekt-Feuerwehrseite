@@ -26,7 +26,7 @@ Wahl des Content Management Systems (CMS):
 
 #sym.arrow.r.curve kein CMS, aber mögliche Basis für eigenes Datei-basiertes CMS @spring-content-filesystem
 
-#sym.arrow.r.curve Verhältnismäßig hoher Aufwand
+#sym.arrow.r.curve verhältnismäßig hoher Aufwand
 - Datenbank-basiertes CMS #sym.arrow.r CMS Spring Boot
 #sym.arrow.r.curve nur 2 Maintainer auf GitHub, zuletzt vor 8 Monaten aktualisiert @spring-boot-cms
 
@@ -43,9 +43,9 @@ Weitere Kandidaten:
 
 #linebreak()
 
-- Entscheidung für SQLite als Datenbank @sqlite
+- Entscheidung für SQLite als Datenbank
   - simpler als vergleichbare Datenbanksysteme
-  - ausreichend für den Anwendungszweck
+  - ausreichend für den Anwendungszweck @sqlite
 
 #pagebreak()
 
