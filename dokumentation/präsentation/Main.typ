@@ -1,6 +1,14 @@
+#set rect(
+  width: 120%,
+  height: 120%,
+  outset: (x: 90pt, y:15pt),
+)
+
 #set page(
   paper: "a4",
-  flipped: true
+  flipped: true,
+  header: rect(fill: red),
+  footer: rect(fill: red),
 )
 
 #set text(
@@ -33,6 +41,8 @@
 ]
 
 #include "Kapitel/00_Deckblatt.typ"
+
+#set page(header: none)
 
 #set heading(numbering: "1.1")
 

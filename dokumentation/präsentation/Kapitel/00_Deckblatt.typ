@@ -6,7 +6,7 @@
 
 Präsentation
 
-#v(3cm)
+#v(2cm)
 
 #set align(left)
 
