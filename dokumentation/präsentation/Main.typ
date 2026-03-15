@@ -36,7 +36,7 @@
 
 #set heading(numbering: "1.1")
 
-#outline(title: "Inhaltsverzeichnis")
+#outline(title: "Inhaltsverzeichnis", depth: 2)
 
 #pagebreak()
 

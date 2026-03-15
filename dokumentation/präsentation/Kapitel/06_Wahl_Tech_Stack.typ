@@ -47,3 +47,9 @@ Weitere Kandidaten:
 
 
 #pagebreak()
+
+== Semantic Versioning
+
+#image("../Bilder/Versioning.png")
+
+#pagebreak()
