@@ -21,8 +21,8 @@
 
 #image("../Bilder/Gantt.png")
 
-- Gesamte benötigte Zeit 59h
-- Frühester Abschluss 28h
+- gesamte benötigte Zeit 59h
+- frühester Abschluss 28h
 
 #pagebreak()
 
@@ -35,6 +35,6 @@
 #linebreak()
 
 Summe der Arbeitszeit von reellen Aufgaben inklusive SRS und Präsentation: 85h
-Aufgeteilt auf 5 Sprints
+aufgeteilt auf 5 Sprints
 
 #pagebreak()

@@ -2,14 +2,16 @@
 
 == GitHub Flow
 
-- Auf dem Main Branch werden Änderungen nicht direkt hochgeladen
-- kurzlebiger Feature Branch wird erstellt
-- Entwicklung und Testen geschehen auf diesen isoliert
-- Eine Pull Request wird geöffnet
-- Nach Auswertung dieser werden Änderungen in den main Branch eingefügt
+- auf dem main-Branch werden Änderungen nicht direkt hochgeladen
+- kurzlebiger feature-Branch wird erstellt
+- Entwicklung und Testen geschehen auf diesem isoliert
+- eine Pull Request wird geöffnet
+- nach Auswertung dieser werden Änderungen in den main-Branch eingefügt
 
 #sym.arrow.curve Änderungen werden erst geprüft und dann  hochgeladen
-
+ @github-flow
+ 
+#pagebreak()
 
 == Unittest
 

@@ -1,6 +1,14 @@
+#set rect(
+  width: 120%,
+  height: 10%,
+  outset: (x: 90pt, y: 8pt),
+)
+
 #set page(
   paper: "a4",
-  flipped: true
+  flipped: true,
+  header: rect(fill: red),
+  footer: rect(fill: red),
 )
 
 #set text(
@@ -12,6 +20,10 @@
 #set par(
   justify: true,
   leading: 1.5em,
+)
+
+#show link: set text(
+  fill: blue
 )
 
 #show heading: set text(font: "Liberation Sans", weight: "bold")
@@ -35,6 +47,11 @@
 
 #include "Kapitel/00_Deckblatt.typ"
 
+#set page(
+  header: none,
+  footer: none,
+)
+
 #set heading(numbering: "1.1")
 
 #outline(title: "Inhaltsverzeichnis", depth: 2)
@@ -43,7 +60,13 @@
 
 #counter(page).update(1)
 
-#set page(numbering: "1")
+#set page(
+  numbering: "1",
+  footer: [
+    #rect(fill: red)
+    #align(right)[#context(counter(page).display())]
+  ],
+)
 
 #include "Kapitel/01_Idee.typ"
 
@@ -56,5 +79,10 @@
 #include "Kapitel/05_QA.typ"
 
 #include "Kapitel/06_Wahl_Tech_Stack.typ"
+
+#set page(
+  header: none,
+  footer: none,
+)
 
 #include "Kapitel/07_Quellenverzeichnis.typ"

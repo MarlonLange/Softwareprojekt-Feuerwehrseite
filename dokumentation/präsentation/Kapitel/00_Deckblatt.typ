@@ -1,12 +1,12 @@
 #set align(center)
 
-#v(6cm)
+#v(4.5cm)
 
 #text(size: 28pt, weight: "bold")[Website Feuerwehr Belgershain]
 
 Präsentation
 
-#v(3cm)
+#v(2cm)
 
 #set align(left)
 
