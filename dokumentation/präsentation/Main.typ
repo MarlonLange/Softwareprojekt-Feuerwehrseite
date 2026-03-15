@@ -5,7 +5,8 @@
 
 #set text(
   font: "Liberation Sans",
-  size: 19pt
+  size: 19pt,
+  lang: "de"
 )
 
 #set par(

@@ -48,7 +48,7 @@
 
 - Wahl und Aufsetzen des CMS
 
-- Implementieren der Infrastruktur des Projekts
+- Implementierung der Infrastruktur des Projekts
 
   - Continuous Integration-Pipeline (CI)
 
@@ -56,6 +56,6 @@
 
   - Leistungstests (Benchmarks)
 
-- Implementieren der Dienstpläne
+- Implementierung der Dienstpläne
 
 #pagebreak()

@@ -1,0 +1,44 @@
+spring-boot-cms:
+  type: Web
+  title: buttasam / cms-boot
+  author:
+    - Samuel Butta
+    - Jakub Tucek
+  url: https://github.com/buttasam/cms-boot
+
+spring-content-filesystem:
+  type: Web
+  title: Spring Content Filesystem - Reference Documentation
+  author: 
+    - Paul Warren
+    - Peter Blum
+    - Jeff Pak
+  url: https://paulcwarren.github.io/spring-content/refs/snapshot/main/fs-index.html
+
+strapi:
+  type: Web
+  title: The Open-Source Headless CMS for AI powered Websites and Apps
+  author: Strapi
+  url: https://strapi.io/
+
+grav:
+  type: Web
+  title: Grav
+  author: Trilby Media
+  url: https://getgrav.org/  
+
+sqlite:
+  type: Web
+  title: Appropriate Uses For SQLite
+  url: https://sqlite.org/whentouse.html
+
+semantic-versioning:
+  type: Web
+  title: Semantic Versioning 2.0.0
+  author: Tom Preston-Werner
+  url: https://semver.org/
+
+conventional-commits:
+  type: Web
+  title: Conventional Commits
+  url: https://www.conventionalcommits.org/en/v1.0.0/

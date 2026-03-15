@@ -16,3 +16,6 @@ https://semver.org/
 (zuletzt abgerufen am 15.03.2026)
 
 https://peerdh.com/blogs/programming-insights/versioning-strategies-for-microservices-using-semantic-principles
+
+#let bib_state = state("bib_state", bibliography("../Quellen.yaml", title: none))
+#bibliography("../Quellen.yaml", title: none)
