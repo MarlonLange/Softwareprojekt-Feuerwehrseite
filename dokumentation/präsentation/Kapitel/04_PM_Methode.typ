@@ -2,13 +2,17 @@
 
 == PM-Methode
 
-- Ansätze aus der agilen Softwareentwicklung
+- Ansätze aus Scrum bzw. aus den Gedanken der agilen Softwareentwicklung
 
 - wöchentliche Sprints mit neuer Version, also Inkrement als Ziel
 
-- Kanban Board für Aufgaben in Sprint
+- Ein Gespräch pro Woche beinhaltet Auswertung vom bisherigen Sprint und Planung für nächsten Sprint 
+
+- Kanban Board für Aufgaben im aktuellen Sprint
 
 - Aufgaben als Github Issues
+
+- Milestones beinhaltet Ziele für nächste Version
 
 #pagebreak()
 

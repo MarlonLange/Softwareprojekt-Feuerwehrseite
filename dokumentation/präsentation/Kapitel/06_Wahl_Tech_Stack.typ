@@ -55,3 +55,9 @@ Weitere Kandidaten:
 - Versionierung könnte künftig über Conventional Commits @conventional-commits und die CI-Pipeline teilautomatisiert werden
 
 #pagebreak()
+
+== Semantic Versioning
+
+#image("../Bilder/Versioning.png")
+
+#pagebreak()
