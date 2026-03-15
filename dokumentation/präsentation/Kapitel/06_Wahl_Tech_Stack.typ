@@ -3,8 +3,8 @@
 == Frontend
 
 - TypeScript als Script-Sprache
-  - Bessere Typsicherheit als JavaScript
-  - Native Unterstützung in genutzten Bibliotheken
+  - bessere Typsicherheit als JavaScript
+  - native Unterstützung in genutzten Bibliotheken
 
 - Entscheidung für Vue JS
   - bestehende Erfahrungen
@@ -18,7 +18,7 @@
 == Backend/CMS
 
 Wahl des Content Management Systems (CMS):
-- Ursprünglich in Verbindung mit Java Spring Boot geplant
+- ursprünglich in Verbindung mit Java Spring Boot geplant
 - Datei-basiertes CMS #sym.arrow.r keine fertigen Lösungen für Spring Boot
 #sym.arrow.r.curve Spring Content Filesystem 
 

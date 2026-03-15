@@ -6,7 +6,7 @@
 
 - Ansicht auf der Website
 
-- Bisherige Dienstpläne abrufbar
+- bisherige Dienstpläne abrufbar
 
 - Daten auch im Kalender
 
@@ -14,13 +14,15 @@
 
 == Kalender
 
-- Enthält Termine aus den Dienstplänen und Termine aus den Verein
+- enthält Termine aus den Dienstplänen und Termine aus den Verein
 
 - Wochen und Monatsansicht
 
 - Export der Kalenderdaten
 
-- Ein und Ausblenden der Kategorien
+- Abo Modell per URL
+
+- verschiedene Farben für unterschiedliche Termine
 
 #pagebreak()
 
@@ -38,9 +40,10 @@
 
 - Satzung muss vor dem Mitgliedsantrag gelesen werden
 
+- Satzung auch auf Website einblendbar
+
 - PDF mit Eingabefelder
 
-- Senden über Email
-
+- Anträge müssen per E-Mail versendet werden
 
 #pagebreak()
