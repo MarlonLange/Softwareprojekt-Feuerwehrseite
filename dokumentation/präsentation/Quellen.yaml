@@ -42,3 +42,21 @@ conventional-commits:
   type: Web
   title: Conventional Commits
   url: https://www.conventionalcommits.org/en/v1.0.0/
+
+scrum-guide:
+  type: Web
+  title: The Scrum Guide
+  author:
+    - Ken Schwaber
+    - Jeff Sutherland
+  url: https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-US.pdf
+
+github-flow:
+  type: Web
+  title: Git Flow vs Github Flow
+  url: https://www.geeksforgeeks.org/git/git-flow-vs-github-flow/
+
+bild-versionierung:
+  type: Web
+  title: What is Semantic Versioning?
+  url: https://peerdh.com/blogs/programming-insights/versioning-strategies-for-microservices-using-semantic-principles

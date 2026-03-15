@@ -2,11 +2,11 @@
 
 == PM-Methode
 
-- Ansätze aus Scrum bzw. aus den Gedanken der agilen Softwareentwicklung
+- Ansätze aus Scrum @scrum-guide bzw. aus den Gedanken der agilen Softwareentwicklung
 
 - wöchentliche Sprints mit neuer Version, also Inkrement als Ziel
 
-- Ein Gespräch pro Woche beinhaltet Auswertung vom bisherigen Sprint und Planung für nächsten Sprint 
+- ein Gespräch pro Woche beinhaltet Auswertung vom bisherigen Sprint und Planung für nächsten Sprint 
 
 - Kanban Board für Aufgaben im aktuellen Sprint
 

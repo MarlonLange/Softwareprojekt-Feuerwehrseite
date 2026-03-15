@@ -54,10 +54,11 @@ Weitere Kandidaten:
 - Versionierung aktuell manuell nach Semantic Versioning @semantic-versioning
 - Versionierung könnte künftig über Conventional Commits @conventional-commits und die CI-Pipeline teilautomatisiert werden
 
-#pagebreak()
-
-== Semantic Versioning
-
-#image("../Bilder/Versioning.png")
+#figure(
+  image("../Bilder/Versioning.png", width: 60%),
+  caption: [
+    What is Semantic Versioning? @bild-versionierung
+  ],
+)
 
 #pagebreak()

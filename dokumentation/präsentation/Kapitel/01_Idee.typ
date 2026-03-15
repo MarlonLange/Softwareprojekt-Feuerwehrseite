@@ -2,30 +2,20 @@
 
 == Bisherige Webpräsenz und Bekanntgabe von Informationen
 
-Seite der Gemeinde Belgershain (Historie und Förderverein): 
-
-https://www.belgershain.de/verzeichnis/visitenkarte.php?mandat=267197
-
-https://www.belgershain.de/verzeichnis/visitenkarte.php?mandat=276835
+Seite der Gemeinde Belgershain: 
+- #link("https://www.belgershain.de/verzeichnis/visitenkarte.php?mandat=267197")[Historie]
+- #link("https://www.belgershain.de/verzeichnis/visitenkarte.php?mandat=276835")[Förderverein]
 
 #linebreak()
 
-Seite vom Kreisfeuerwehrverband Landkreis Leipzig (Kontaktdaten, Fahrzeuge)
-
-https://www.kfv-lk-l.de/index.php/feuerwehren/11-feuerwehren/40-belgershain.html
-
-#linebreak()
+Seite vom Kreisfeuerwehrverband Landkreis Leipzig:
+- #link("https://www.kfv-lk-l.de/index.php/feuerwehren/11-feuerwehren/40-belgershain.html")[Kontaktdaten & Fahrzeuge]
 
 #pagebreak()
 
-#linebreak()
-
 Facebook und Instagram der Feuerwehr (Veranstaltungen und Aktuelles):
-
-https://www.facebook.com/pages/Feuerwehr%20Belgershain/136902116967799/#
-
-
-https://www.instagram.com/feuerwehr_belgershain/
+- #link("https://www.facebook.com/pages/Feuerwehr%20Belgershain/136902116967799/#")[Facebook]
+- #link("https://www.instagram.com/feuerwehr_belgershain/")[Instagram]
 
 #linebreak()
 
