@@ -208,7 +208,7 @@ export default {
             doc.setFontSize(10);
             doc.text(this.ausgewaehlterDienstplan.hinweistext ?? '', 20, doc.lastAutoTable.finalY + 10, { maxWidth: pageWidth - 40 });
             
-            doc.save("Dienstplan.pdf");
+            doc.save( this.ausgewaehlterTitel + ".pdf");
         },
 
         rowStyle(zeile) {
