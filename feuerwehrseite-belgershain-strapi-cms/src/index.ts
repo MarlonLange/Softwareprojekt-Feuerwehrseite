@@ -351,6 +351,9 @@ export default {
 - Dienstsport: jeden Samstag von 14:30 – 16:30 Uhr in der Turnhalle.
 - Der Termin für die Feuerwehrbusfahrt wird separat bekannt gegeben.`
       ,
+      Wehrleiter: 'Freitag, M.',
+      Gemeindewehrleiter: 'Reuter-Maneck, M.',
+      Bürgermeister: 'Mai, G.',
       Dienstplaneintrag: [
 
         { Tag:'Freitag', Datum:'2026-01-09', Thema:'Eisrettung / Knotenkunde', Gruppe:'Einsatzabteilung', Verantwortlicher:'Ausbilder A', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },

@@ -54,12 +54,18 @@ export default {
 
                 const titel = dpRaw?.Titel;
                 const hinweistext = dpRaw?.Hinweistext;
+                const wehrleiter = dpRaw?.Wehrleiter;
+                const gemeindewehrleiter = dpRaw?.Gemeindewehrleiter;
+                const bürgermeister = dpRaw?.Bürgermeister;
 
                 const eintraege = extractArray(entriesCandidate);
 
                 dienstplaene.value.push({
                     titel,
                     hinweistext,
+                    wehrleiter,
+                    gemeindewehrleiter,
+                    bürgermeister,
                     eintraege: eintraege
                         .map(eintrag => ({
                             ...eintrag,
@@ -207,7 +213,18 @@ export default {
 
             doc.setFontSize(10);
             doc.text(this.ausgewaehlterDienstplan.hinweistext ?? '', 20, doc.lastAutoTable.finalY + 10, { maxWidth: pageWidth - 40 });
-            
+    
+            console.log(this.ausgewaehlterDienstplan);
+
+            doc.autoTable({
+                 theme: 'plain',
+                body: [
+                    [this.ausgewaehlterDienstplan.wehrleiter, this.ausgewaehlterDienstplan.gemeindewehrleiter, this.ausgewaehlterDienstplan.bürgermeister],
+                    ['Wehrleiter FFw Belgershain', 'komm. Gemeindewehrleiter', 'Bürgermeister Gem. Belgershain'],
+                ],
+                startY: doc.lastAutoTable.finalY + 60,
+            });
+
             doc.save( this.ausgewaehlterTitel + ".pdf");
         },
 
