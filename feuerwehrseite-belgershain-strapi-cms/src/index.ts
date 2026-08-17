@@ -25,6 +25,29 @@ export async function single_type_fixture_laden<T extends UID.ContentType>(
   }
 }
 
+export async function collection_fixture_laden<T extends UID.ContentType>(
+  api_endpunkt: T,
+  objekt: Input<T>
+) {
+  const existing = (await strapi.db.query(api_endpunkt).count()) > 0;
+  if (!existing) {
+    console.log('INFO: ' + api_endpunkt + ' geladen.');
+    const doc_service = strapi.documents(api_endpunkt);
+    const doc = await doc_service.create({
+      data: objekt,
+    });
+    if ('publish' in doc_service) {
+      await (
+        doc_service as typeof doc_service & {
+          publish: (params: { documentId: string }) => Promise<any>;
+        }
+      ).publish({
+        documentId: doc.documentId,
+      });
+    }
+  }
+}
+
 // Die Funktionen von Strapi selbst werden beim Testen ignoriert
 /* v8 ignore start */  
 export default {
@@ -134,6 +157,14 @@ export default {
           Titel: 'Satzung und Mitgliedsantrag',
         },
       Textabschnitt: {},
+    });
+
+    await collection_fixture_laden('api::projekt.projekt', {
+      Titel: 'Neues Gerätehaus für den Förderverein',
+      Kurzbeschreibung: 'Ein aktuelles Projekt zur Unterstützung der Feuerwehr Belgershain mit modernem Equipment und einem neuen sozialen Treffpunkt.',
+      Status: 'Aktiv',
+      Slug: 'neues-geraetehaus-fuer-den-foerderverein',
+      Artikel: '<h2>Projektziel</h2><p>Mit diesem Projekt möchten wir die Ausstattung der Feuerwehr und den sozialen Austausch in der Gemeinschaft stärken.</p><p>Die Umsetzung erfolgt in enger Zusammenarbeit mit der Gemeinde und dem Förderverein.</p>',
     });
 
     await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {
