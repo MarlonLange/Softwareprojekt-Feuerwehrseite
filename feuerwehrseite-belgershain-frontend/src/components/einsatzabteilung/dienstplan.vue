@@ -67,6 +67,7 @@ export default {
                     gemeindewehrleiter,
                     bürgermeister,
                     eintraege: eintraege
+                        .filter(eintrag => eintrag.Gruppe === "Aktive" || eintrag.Gruppe === "Alle")
                         .map(eintrag => ({
                             ...eintrag,
                             rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null

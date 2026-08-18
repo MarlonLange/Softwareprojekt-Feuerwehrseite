@@ -31,8 +31,8 @@
       "enum": [
         "Aktive",
         "Jugend",
-        "Veranstaltung",
-        "Förderverein"
+        "Förderverein",
+        "Alle"
       ],
       "multiple": true,
       "required": true

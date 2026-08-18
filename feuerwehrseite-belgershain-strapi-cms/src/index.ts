@@ -138,7 +138,7 @@ export default {
 
     await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {
         Seitentitel: {
-          Titel: "Über uns – Aktive",
+          Titel: "Über uns – Aktive Einsatzabteilung",
         },
 
         FahrzeugTabelle: {
@@ -172,7 +172,7 @@ export default {
         Textabschnitt: [
           {
             Text:
-              "Hier kannst du den Text zur Aktive eintragen.\n\n" +
+              "Hier kannst du den Text zur Aktiven Einsatzabteilung eintragen.\n\n" +
               "(Beispieltext – bitte im CMS ersetzen.)",
           },
         ],
@@ -357,20 +357,20 @@ export default {
       Termineintrag: [
 
         { Tag:'Freitag', Datum:'2026-01-09', Thema:'Eisrettung / Knotenkunde', Gruppe:'Aktive', Verantwortlicher:'Ausbilder A', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
-        { Tag:'Samstag', Datum:'2026-01-17', Thema:'Winterfeuer', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Samstag', Datum:'2026-01-17', Thema:'Winterfeuer', Gruppe:'Alle', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
         { Tag:'Freitag', Datum:'2026-01-23', Thema:'Gefahren an der Einsatzstelle / Lageerkundung', Gruppe:'Aktive', Verantwortlicher:'Ausbilder B', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
         { Tag:'Freitag', Datum:'2026-02-06', Thema:'FwDV3 Theorie – Einheiten im Lösch- und TH-Einsatz', Gruppe:'Aktive', Verantwortlicher:'Ausbilder C', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
         { Tag:'Freitag', Datum:'2026-02-20', Thema:'OTS / Brandmeldeanlage', Gruppe:'Aktive', Verantwortlicher:'Ausbilder D', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
         { Tag:'Samstag', Datum:'2026-02-21', Thema:'Kettensägenausbildung / Greifzug', Gruppe:'Aktive', Verantwortlicher:'Ausbilder E', Von:'09:00:00.000', Bis:'15:00:00.000', Termintyp:'Weiterbildung', Intern:true },
-        { Tag:'Samstag', Datum:'2026-02-28', Thema:'Jahreshauptversammlung', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Samstag', Datum:'2026-02-28', Thema:'Jahreshauptversammlung', Gruppe:'Alle', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
 
         { Tag:'Freitag', Datum:'2026-03-06', Thema:'Funkausbildung / Fahrzeugkunde', Gruppe:'Aktive', Verantwortlicher:'Ausbilder F', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
         { Tag:'Freitag', Datum:'2026-03-20', Thema:'Sicherheitsbelehrung', Gruppe:'Aktive', Verantwortlicher:'Ausbilder G', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'wichtiger Dienst/Sicherheitsbelehrung', Intern:true },
         { Tag:'Freitag', Datum:'2026-03-27', Thema:'Arbeitseinsatz', Gruppe:'Aktive', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Arbeitseinsatz', Intern:true },
 
         { Tag:'Mittwoch', Datum:'2026-04-01', Thema:'Grundtätigkeiten Schlauch- / Knotenkunde', Gruppe:'Aktive', Verantwortlicher:'Ausbilder H', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
-        { Tag:'Samstag', Datum:'2026-04-04', Thema:'Atemschutzunterweisung & Osterspaziergang / Osterfeuer', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Samstag', Datum:'2026-04-04', Thema:'Atemschutzunterweisung & Osterspaziergang / Osterfeuer', Gruppe:'Alle', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
         { Tag:'Freitag', Datum:'2026-04-17', Thema:'Bahneinsätze', Gruppe:'Aktive', Verantwortlicher:'Externer Dozent', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
         { Tag:'Freitag', Datum:'2026-04-30', Thema:'Gefährliche Stoffe / Ölschadensbekämpfung', Gruppe:'Aktive', Verantwortlicher:'Ausbilder I', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
@@ -378,7 +378,7 @@ export default {
         { Tag:'Freitag', Datum:'2026-05-29', Thema:'Feuerwehrrallye Ausbildung', Gruppe:'Aktive', Verantwortlicher:'Ausbilder K', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
         { Tag:'Freitag', Datum:'2026-06-05', Thema:'Arbeitseinsatz', Gruppe:'Aktive', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Arbeitseinsatz', Intern:true },
-        { Tag:'Samstag', Datum:'2026-06-06', Thema:'Tag der offenen Tür', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'10:00:00.000', Bis:'16:00:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Samstag', Datum:'2026-06-06', Thema:'Tag der offenen Tür', Gruppe:'Alle', Verantwortlicher:'Team', Von:'10:00:00.000', Bis:'16:00:00.000', Termintyp:'Veranstaltung', Intern:false },
         { Tag:'Freitag', Datum:'2026-06-12', Thema:'Lange Wegstrecke', Gruppe:'Aktive', Verantwortlicher:'Ausbilder L', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
         { Tag:'Freitag', Datum:'2026-06-26', Thema:'Vegetationsbrandbekämpfung', Gruppe:'Aktive', Verantwortlicher:'Ausbilder M', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
@@ -397,11 +397,11 @@ export default {
         { Tag:'Freitag', Datum:'2026-10-30', Thema:'Notöffnen Türen / Fenster', Gruppe:'Aktive', Verantwortlicher:'Ausbilder V', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
         { Tag:'Freitag', Datum:'2026-11-06', Thema:'Arbeitseinsatz', Gruppe:'Aktive', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Arbeitseinsatz', Intern:true },
-        { Tag:'Freitag', Datum:'2026-11-13', Thema:'Martinsumzug', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Freitag', Datum:'2026-11-13', Thema:'Martinsumzug', Gruppe:'Alle', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Veranstaltung', Intern:false },
         { Tag:'Freitag', Datum:'2026-11-27', Thema:'Ausleuchten der Einsatzstelle', Gruppe:'Aktive', Verantwortlicher:'Ausbilder W', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
 
         { Tag:'Freitag', Datum:'2026-12-11', Thema:'Erste Hilfe', Gruppe:'Aktive', Verantwortlicher:'Ausbilder X', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Weiterbildung', Intern:true },
-        { Tag:'Samstag', Datum:'2026-12-12', Thema:'Weihnachtsfeier', Gruppe:'Veranstaltung', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'22:00:00.000', Termintyp:'Veranstaltung', Intern:false },
+        { Tag:'Samstag', Datum:'2026-12-12', Thema:'Weihnachtsfeier', Gruppe:'Alle', Verantwortlicher:'Team', Von:'18:30:00.000', Bis:'22:00:00.000', Termintyp:'Veranstaltung', Intern:false },
         { Tag:'Montag', Datum:'2026-12-28', Thema:'Pflege PSA / Gerätehaus', Gruppe:'Aktive', Verantwortlicher:'Ausbilder Y', Von:'18:30:00.000', Bis:'20:45:00.000', Termintyp:'Dienst', Intern:true }
 
       ],
