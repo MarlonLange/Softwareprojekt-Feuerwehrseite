@@ -43,6 +43,11 @@ export default {
             dienstplaene.value = [];
 
             for (const dp of dienstplaeneCms) {
+
+                if(dp.Termineintrag?.every(e => e.Gruppe === "Förderverein" || e.Gruppe === "Jugend")){
+                    continue;
+                }
+
                 const dpRaw = dp?.attributes ?? dp;
 
                 const entriesCandidate =
