@@ -599,7 +599,7 @@ export default {
       if (!this._strapiClient) return {};
 
       try {
-        const res = await this._strapiClient.collection("dienstplanfarbschema").find({
+        const res = await this._strapiClient.collection("terminplanfarbschema").find({
           populate: "*",
         });
 
@@ -629,7 +629,7 @@ export default {
         const colorScheme = await this.fetchColorScheme();
 
         try {
-          const res = await this._strapiClient.collection("dienstplans").find({
+          const res = await this._strapiClient.collection("terminplans").find({
             populate: "*",
           });
 
@@ -638,7 +638,7 @@ export default {
 
           for (const dp of dienstplaene) {
             const dpRaw = dp?.attributes ?? dp;
-            const entries = this.extractArray(dpRaw?.Dienstplaneintrag ?? []);
+            const entries = this.extractArray(dpRaw?.Termineintrag ?? []);
 
             for (const entry of entries) {
               const raw = entry?.attributes ?? entry;

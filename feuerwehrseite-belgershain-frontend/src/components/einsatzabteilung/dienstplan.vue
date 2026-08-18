@@ -28,13 +28,13 @@ export default {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
         
-        const ausgewaehlterTitel = ref(null);
+        const ausgewaehlterJahr = ref(null);
 
         onMounted(async () => {
             checkScreen();
             window.addEventListener("resize", checkScreen);
 
-            const res = await client.collection("dienstplans").find({
+            const res = await client.collection("terminplans").find({
                 populate: "*",
             });
 
@@ -46,13 +46,13 @@ export default {
                 const dpRaw = dp?.attributes ?? dp;
 
                 const entriesCandidate =
-                    dpRaw?.Dienstplaneintrag ??
-                    dpRaw?.dienstplaneintrag ??
-                    dpRaw?.Dienstplaneintrags ??
+                    dpRaw?.Termineintrag ??
+                    dpRaw?.termineintrag ??
+                    dpRaw?.Termineintraege ??
                     dpRaw?.entries ??
                     [];
 
-                const titel = dpRaw?.Titel;
+                const jahr = dpRaw?.Jahr;
                 const hinweistext = dpRaw?.Hinweistext;
                 const wehrleiter = dpRaw?.Wehrleiter;
                 const gemeindewehrleiter = dpRaw?.Gemeindewehrleiter;
@@ -61,7 +61,7 @@ export default {
                 const eintraege = extractArray(entriesCandidate);
 
                 dienstplaene.value.push({
-                    titel,
+                    jahr,
                     hinweistext,
                     wehrleiter,
                     gemeindewehrleiter,
@@ -80,7 +80,7 @@ export default {
             }
 
             // Farbschema einmalig nach der Schleife laden
-            const schemaRes = await client.collection("dienstplanfarbschema").find({
+            const schemaRes = await client.collection("terminplanfarbschema").find({
                 populate: "*",
             });
 
@@ -90,7 +90,7 @@ export default {
             }, {});
 
             // Ersten Dienstplan als Standard auswählen
-            ausgewaehlterTitel.value = dienstplaene.value[0]?.titel ?? null;
+            ausgewaehlterJahr.value = dienstplaene.value[0]?.jahr ?? null;
         });
 
         onUnmounted(() => {
@@ -98,7 +98,7 @@ export default {
         })
 
         const ausgewaehlterDienstplan = computed(() =>
-            dienstplaene.value.find(s => s.titel === ausgewaehlterTitel.value)
+            dienstplaene.value.find(s => s.jahr === ausgewaehlterJahr.value)
         );
 
         return {
@@ -106,7 +106,7 @@ export default {
             attribute,
             client,
             istMobil,
-            ausgewaehlterTitel,
+            ausgewaehlterJahr,
             ausgewaehlterDienstplan,
             farbschema
         }
@@ -177,7 +177,7 @@ export default {
             doc.setFontSize(16);
 
             doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
-            doc.text(`${this.ausgewaehlterTitel}`, pageWidth / 2, 40, 'center');
+            doc.text(`${this.ausgewaehlterJahr}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
@@ -225,7 +225,7 @@ export default {
                 startY: doc.lastAutoTable.finalY + 60,
             });
 
-            doc.save( this.ausgewaehlterTitel + ".pdf");
+            doc.save( "Dienstplan_" + this.ausgewaehlterJahr + ".pdf");
         },
 
         rowStyle(zeile) {
@@ -271,14 +271,14 @@ function extractArray(candidate) {
     <h1>Dienstplan</h1>
     <div>
         <el-select
-            v-model="ausgewaehlterTitel"
+            v-model="ausgewaehlterJahr"
             placeholder="auswählen"
             style="width: 150px;margin-right:30px;">
             <el-option
                 v-for="dienstplan in dienstplaene"
-                :key="dienstplan.titel"
-                :label="dienstplan.titel"
-                :value="dienstplan.titel"
+                :key="dienstplan.jahr"
+                :label="dienstplan.jahr"
+                :value="dienstplan.jahr"
             />
         </el-select>
         <el-button @click="pdfExport">

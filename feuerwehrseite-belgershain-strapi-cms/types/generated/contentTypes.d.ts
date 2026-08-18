@@ -479,80 +479,6 @@ export interface ApiDatenschutzerklaerungDatenschutzerklaerung
   };
 }
 
-export interface ApiDienstplanDienstplan extends Struct.CollectionTypeSchema {
-  collectionName: 'dienstplans';
-  info: {
-    displayName: 'Dienstplan';
-    pluralName: 'dienstplans';
-    singularName: 'dienstplan';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Bürgermeister: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Mai, G.'>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Dienstplaneintrag: Schema.Attribute.Component<
-      'komponenten.dienstplaneintrag',
-      true
-    >;
-    Gemeindewehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Reuter-Maneck, M.'>;
-    Hinweistext: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'\u2022 Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr! \u2022 Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben! \u2022 Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen!  \u2022 Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dienstplan.dienstplan'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Titel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Wehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Freitag, M.'>;
-  };
-}
-
-export interface ApiDienstplanfarbschemaDienstplanfarbschema
-  extends Struct.SingleTypeSchema {
-  collectionName: 'dienstplanfarbschemas';
-  info: {
-    displayName: 'Dienstplanfarbschema';
-    pluralName: 'dienstplanfarbschemas';
-    singularName: 'dienstplanfarbschema';
-  };
-  options: {
-    draftAndPublish: false;
-  };
-  attributes: {
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Farbschema: Schema.Attribute.Component<'komponenten.farbschema', true>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dienstplanfarbschema.dienstplanfarbschema'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
   collectionName: 'histories';
   info: {
@@ -743,6 +669,80 @@ export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
       'komponenten.textabschnitt',
       false
     >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiTerminplanTerminplan extends Struct.CollectionTypeSchema {
+  collectionName: 'terminplans';
+  info: {
+    displayName: 'Terminplan';
+    pluralName: 'terminplans';
+    singularName: 'terminplan';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Bürgermeister: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Mai, G.'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Gemeindewehrleiter: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Reuter-Maneck, M.'>;
+    Hinweistext: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'\u2022 Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr! \u2022 Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben! \u2022 Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen!  \u2022 Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
+    Jahr: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::terminplan.terminplan'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Termineintrag: Schema.Attribute.Component<
+      'komponenten.termineintrag',
+      true
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Wehrleiter: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Freitag, M.'>;
+  };
+}
+
+export interface ApiTerminplanfarbschemaTerminplanfarbschema
+  extends Struct.SingleTypeSchema {
+  collectionName: 'terminplanfarbschemas';
+  info: {
+    displayName: 'Terminplanfarbschema';
+    pluralName: 'terminplanfarbschemas';
+    singularName: 'terminplanfarbschema';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Farbschema: Schema.Attribute.Component<'komponenten.farbschema', true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::terminplanfarbschema.terminplanfarbschema'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1364,13 +1364,13 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
-      'api::dienstplan.dienstplan': ApiDienstplanDienstplan;
-      'api::dienstplanfarbschema.dienstplanfarbschema': ApiDienstplanfarbschemaDienstplanfarbschema;
       'api::historie.historie': ApiHistorieHistorie;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;
       'api::kontakt.kontakt': ApiKontaktKontakt;
       'api::satzung.satzung': ApiSatzungSatzung;
+      'api::terminplan.terminplan': ApiTerminplanTerminplan;
+      'api::terminplanfarbschema.terminplanfarbschema': ApiTerminplanfarbschemaTerminplanfarbschema;
       'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung': ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung;
       'api::ueber-uns-foerderverein.ueber-uns-foerderverein': ApiUeberUnsFoerdervereinUeberUnsFoerderverein;
       'api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr': ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr;

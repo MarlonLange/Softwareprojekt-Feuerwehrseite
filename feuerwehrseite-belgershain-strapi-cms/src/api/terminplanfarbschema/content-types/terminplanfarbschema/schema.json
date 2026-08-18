@@ -1,10 +1,10 @@
 {
   "kind": "singleType",
-  "collectionName": "dienstplanfarbschemas",
+  "collectionName": "terminplanfarbschemas",
   "info": {
-    "singularName": "dienstplanfarbschema",
-    "pluralName": "dienstplanfarbschemas",
-    "displayName": "Dienstplanfarbschema"
+    "singularName": "terminplanfarbschema",
+    "pluralName": "terminplanfarbschemas",
+    "displayName": "Terminplanfarbschema"
   },
   "options": {
     "draftAndPublish": false
