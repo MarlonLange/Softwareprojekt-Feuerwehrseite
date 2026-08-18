@@ -1,7 +1,7 @@
 {
-  "collectionName": "components_komponenten_dienstplaneintrags",
+  "collectionName": "components_komponenten_termineintraege",
   "info": {
-    "displayName": "Dienstplaneintrag"
+    "displayName": "Termineintrag"
   },
   "options": {},
   "attributes": {
@@ -27,8 +27,14 @@
       "required": true
     },
     "Gruppe": {
-      "type": "string",
-      "default": "Alle",
+      "type": "enumeration",
+      "enum": [
+        "Aktive",
+        "Jugend",
+        "Förderverein",
+        "Alle"
+      ],
+      "multiple": true,
       "required": true
     },
     "Verantwortlicher": {
