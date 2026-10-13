@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "projekts",
+  "info": {
+    "singularName": "projekt",
+    "pluralName": "projekts",
+    "displayName": "Projekt"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Titel": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "Slug": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "default": "projekt"
+    },
+    "Kurzbeschreibung": {
+      "type": "text",
+      "required": true,
+      "default": "Kurzbeschreibung des Projekts"
+    },
+    "Bild": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Artikel": {
+      "type": "richtext",
+      "default": "<p>Hier den Projektartikel eintragen.</p>"
+    },
+    "Status": {
+      "type": "string",
+      "default": "Aktiv"
+    },
+    "Startdatum": {
+      "type": "date"
+    }
+  }
+}

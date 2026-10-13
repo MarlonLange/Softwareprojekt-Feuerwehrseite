@@ -638,6 +638,48 @@ export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
   };
 }
 
+export interface ApiProjektProjekt extends Struct.CollectionTypeSchema {
+  collectionName: 'projekts';
+  info: {
+    displayName: 'Projekt';
+    pluralName: 'projekts';
+    singularName: 'projekt';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Artikel: Schema.Attribute.RichText &
+      Schema.Attribute.DefaultTo<'<p>Hier den Projektartikel eintragen.</p>'>;
+    Bild: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Kurzbeschreibung: Schema.Attribute.Text &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Kurzbeschreibung des Projekts'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::projekt.projekt'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Slug: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.DefaultTo<'projekt'>;
+    Startdatum: Schema.Attribute.Date;
+    Status: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Aktiv'>;
+    Titel: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
   collectionName: 'satzungs';
   info: {
@@ -1368,6 +1410,7 @@ declare module '@strapi/strapi' {
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;
       'api::kontakt.kontakt': ApiKontaktKontakt;
+      'api::projekt.projekt': ApiProjektProjekt;
       'api::satzung.satzung': ApiSatzungSatzung;
       'api::terminplan.terminplan': ApiTerminplanTerminplan;
       'api::terminplanfarbschema.terminplanfarbschema': ApiTerminplanfarbschemaTerminplanfarbschema;
