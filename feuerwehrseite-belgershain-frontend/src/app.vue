@@ -110,7 +110,7 @@ function onDrawerClosed() {
 
           <el-sub-menu index="2">
             <template #title>Jugendfeuerwehr</template>
-            <el-menu-item index="2-1" disabled>Dienstplan</el-menu-item>
+            <el-menu-item index="/jugendfeuerwehr/dienstplan">Dienstplan</el-menu-item>
             <el-menu-item index="2-3" disabled>Aktuelles</el-menu-item>
             <el-menu-item index="/ueberUns/jugendfeuerwehr">Über uns</el-menu-item> 
           </el-sub-menu>
