@@ -110,10 +110,6 @@ export interface KomponentenTermineintrag extends Struct.ComponentSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'20:45:00.000'>;
     Datum: Schema.Attribute.Date & Schema.Attribute.Required;
-    Gruppe: Schema.Attribute.Enumeration<
-      ['Aktive', 'Jugend', 'F\u00F6rderverein', 'Alle']
-    > &
-      Schema.Attribute.Required;
     Intern: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;

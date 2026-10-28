@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "dienstplaene_aktive",
+  "info": {
+    "singularName": "dienstplan-aktive",
+    "pluralName": "dienstplaene-aktive",
+    "displayName": "Dienstplan Aktive"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Bezeichnung": {
+      "type": "string",
+      "required": true
+    },
+    "Gueltig_von": {
+      "type": "date"
+    },
+    "Gueltig_bis": {
+      "type": "date"
+    },
+    "Wehrleiter": {
+      "type": "string",
+      "required": true,
+      "default": "Freitag, M."
+    },
+    "Gemeindewehrleiter": {
+      "type": "string",
+      "required": true,
+      "default": "Reuter-Maneck, M."
+    },
+    "Bürgermeister": {
+      "type": "string",
+      "required": true,
+      "default": "Mai, G."
+    },
+    "Hinweistext": {
+      "type": "text"
+    },
+    "Eintraege": {
+      "type": "component",
+      "component": "komponenten.termineintrag",
+      "repeatable": true
+    },
+    "Terminplan": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::terminplan.terminplan",
+      "inversedBy": "Dienstplaene_Aktive"
+    }
+  }
+}
