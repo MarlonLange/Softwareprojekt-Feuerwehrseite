@@ -3,7 +3,37 @@ import type { UID } from '@strapi/types';
 import { Input } from '@strapi/types/dist/modules/documents/params/data';
 import { terminplanDefault, terminplanFarbschemaDefault } from './fixtures/terminplan';
 
+export async function dokument_anlegen<T extends UID.ContentType>(
+  api_endpunkt: T,
+  objekt: Input<T>
+): Promise<string> {
+  const doc_service = strapi.documents(api_endpunkt) as ReturnType<typeof strapi.documents<T>> & {
+    publish?: (params: { documentId: string }) => Promise<any>;
+  };
+  const doc = await doc_service.create({
+    data: objekt,
+  });
+  // Ohne Draft & Publish ist publish vorhanden, aber undefined
+  if (typeof doc_service.publish === 'function') {
+    await doc_service.publish({
+      documentId: doc.documentId,
+    });
+  }
+  return doc.documentId;
+}
+
 export async function single_type_fixture_laden<T extends UID.ContentType>(
+  api_endpunkt: T,
+  objekt: Input<T>
+) {
+  const existing = (await strapi.db.query(api_endpunkt).count()) > 0;
+  if (!existing) {
+    console.log('INFO: ' + api_endpunkt + ' geladen.');
+    await dokument_anlegen(api_endpunkt, objekt);
+  }
+}
+
+export async function collection_fixture_laden<T extends UID.ContentType>(
   api_endpunkt: T,
   objekt: Input<T>
 ) {
@@ -135,6 +165,14 @@ export default {
           Titel: 'Satzung und Mitgliedsantrag',
         },
       Textabschnitt: {},
+    });
+
+    await collection_fixture_laden('api::projekt.projekt', {
+      Titel: 'Neues Gerätehaus für den Förderverein',
+      Kurzbeschreibung: 'Ein aktuelles Projekt zur Unterstützung der Feuerwehr Belgershain mit modernem Equipment und einem neuen sozialen Treffpunkt.',
+      Status: 'Aktiv',
+      Slug: 'neues-geraetehaus-fuer-den-foerderverein',
+      Artikel: '<h2>Projektziel</h2><p>Mit diesem Projekt möchten wir die Ausstattung der Feuerwehr und den sozialen Austausch in der Gemeinschaft stärken.</p><p>Die Umsetzung erfolgt in enger Zusammenarbeit mit der Gemeinde und dem Förderverein.</p>',
     });
 
     await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {

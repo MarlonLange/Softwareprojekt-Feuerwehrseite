@@ -42,5 +42,11 @@
   "strapi": {
     "uuid": "c8f423cf-6725-49ef-9d2d-9bf5843c9951",
     "installId": "fac1f5585c753f0e0957263065d9b9cf9e4ef8d0f2d51c0bc2e58c68f9fa6f6e"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.4.1": true,
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true,
+    "@swc/core@1.16.0": true
   }
 }

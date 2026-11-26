@@ -118,7 +118,7 @@ function onDrawerClosed() {
           <el-sub-menu index="3">
             <template #title>Förderverein</template>
             <el-menu-item index="/foerderverein/satzung">Satzung und Mitgliedsantrag</el-menu-item>
-            <el-menu-item index="3-2" disabled>Aktuelle Projekte</el-menu-item>
+            <el-menu-item index="/foerderverein/aktuelle-projekte">Aktuelle Projekte</el-menu-item>
             <el-menu-item index="3-3" disabled>Veranstaltungen</el-menu-item>
             <el-menu-item index="/ueberUns/foerderverein">Über uns</el-menu-item> 
           </el-sub-menu>
@@ -202,7 +202,9 @@ function onDrawerClosed() {
                 <router-link to="/foerderverein/satzung" class="drawer-link" @click="closeMobileNav">
                   Satzung und Mitgliedsantrag
                 </router-link>
-                <span class="drawer-link is-disabled" aria-disabled="true">Aktuelle Projekte <em class="soon">bald</em></span>
+                <router-link to="/foerderverein/aktuelle-projekte" class="drawer-link" @click="closeMobileNav">
+                  Aktuelle Projekte
+                </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Veranstaltungen <em class="soon">bald</em></span>
                 <router-link to="/ueberUns/foerderverein" class="drawer-link" @click="closeMobileNav">
                   Über uns
