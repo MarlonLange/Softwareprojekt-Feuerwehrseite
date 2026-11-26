@@ -16,7 +16,6 @@ export default {
             { field: "Tag",              label: "Tag"              },
             { field: "Datum",            label: "Datum"            },
             { field: "Thema",            label: "Thema"            },
-            { field: "Gruppe",           label: "Gruppe"           },
             { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
@@ -28,61 +27,67 @@ export default {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
         
-        const ausgewaehlterJahr = ref(null);
+        const ausgewaehlteId = ref(null);
 
         onMounted(async () => {
             checkScreen();
             window.addEventListener("resize", checkScreen);
 
             const res = await client.collection("terminplans").find({
-                populate: "*",
+                populate: {
+                    Dienstplaene_Aktive: { populate: "*" },
+                    Veranstaltungen: { populate: "*" },
+                },
+                sort: "Jahr:desc",
             });
 
-            const dienstplaeneCms = Array.isArray(res?.data) ? res.data : [];
-            
+            const terminplaene = Array.isArray(res?.data) ? res.data : [];
+
             dienstplaene.value = [];
 
-            for (const dp of dienstplaeneCms) {
+            for (const tp of terminplaene) {
+                const tpRaw = tp?.attributes ?? tp;
 
-                if(dp.Termineintrag?.every(e => e.Gruppe === "Förderverein" || e.Gruppe === "Jugend")){
-                    continue;
+                // Veranstaltungen gelten für den gesamten Terminplan und werden
+                // jedem Dienstplan der Aktiven im jeweiligen Zeitraum zugeordnet
+                const veranstaltungen = extractArray(tpRaw?.Veranstaltungen)
+                    .flatMap(v => extractArray(v?.Eintraege));
+
+                const aktive = extractArray(tpRaw?.Dienstplaene_Aktive)
+                    .sort((a, b) => String(a.Gueltig_von ?? "").localeCompare(String(b.Gueltig_von ?? "")));
+
+                for (const dp of aktive) {
+                    const imZeitraum = (eintrag) =>
+                        (!dp.Gueltig_von || eintrag.Datum >= dp.Gueltig_von) &&
+                        (!dp.Gueltig_bis || eintrag.Datum <= dp.Gueltig_bis);
+
+                    const eintraege = [
+                        ...extractArray(dp.Eintraege),
+                        ...veranstaltungen.filter(imZeitraum),
+                    ];
+
+                    dienstplaene.value.push({
+                        id: dp.documentId,
+                        jahr: tpRaw?.Jahr,
+                        bezeichnung: dp.Bezeichnung ?? tpRaw?.Jahr,
+                        hinweistext: dp.Hinweistext,
+                        wehrleiter: dp.Wehrleiter,
+                        gemeindewehrleiter: dp.Gemeindewehrleiter,
+                        bürgermeister: dp.Bürgermeister,
+                        eintraege: eintraege
+                            .map(eintrag => ({
+                                ...eintrag,
+                                rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null
+                            }))
+                            .sort((a, b) => (a.rawDatum && b.rawDatum ? a.rawDatum - b.rawDatum : 0))
+                            .map(eintrag => ({
+                                ...eintrag,
+                                Datum: eintrag.rawDatum ? eintrag.rawDatum.toLocaleDateString("de-DE", { dateStyle: "medium" }) : ""
+                            })),
+                        gueltigVon: dp.Gueltig_von,
+                        gueltigBis: dp.Gueltig_bis,
+                    });
                 }
-
-                const dpRaw = dp?.attributes ?? dp;
-
-                const entriesCandidate =
-                    dpRaw?.Termineintrag ??
-                    dpRaw?.termineintrag ??
-                    dpRaw?.Termineintraege ??
-                    dpRaw?.entries ??
-                    [];
-
-                const jahr = dpRaw?.Jahr;
-                const hinweistext = dpRaw?.Hinweistext;
-                const wehrleiter = dpRaw?.Wehrleiter;
-                const gemeindewehrleiter = dpRaw?.Gemeindewehrleiter;
-                const bürgermeister = dpRaw?.Bürgermeister;
-
-                const eintraege = extractArray(entriesCandidate);
-
-                dienstplaene.value.push({
-                    jahr,
-                    hinweistext,
-                    wehrleiter,
-                    gemeindewehrleiter,
-                    bürgermeister,
-                    eintraege: eintraege
-                        .filter(eintrag => eintrag.Gruppe === "Aktive" || eintrag.Gruppe === "Alle")
-                        .map(eintrag => ({
-                            ...eintrag,
-                            rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null
-                        }))
-                        .sort((a, b) => (a.rawDatum && b.rawDatum ? a.rawDatum - b.rawDatum : 0))
-                        .map(eintrag => ({
-                            ...eintrag,
-                            Datum: eintrag.rawDatum ? eintrag.rawDatum.toLocaleDateString("de-DE", { dateStyle: "medium" }) : ""
-                        }))
-                });
             }
 
             // Farbschema einmalig nach der Schleife laden
@@ -95,8 +100,12 @@ export default {
                 return acc;
             }, {});
 
-            // Ersten Dienstplan als Standard auswählen
-            ausgewaehlterJahr.value = dienstplaene.value[0]?.jahr ?? null;
+            // Aktuell gültigen Dienstplan als Standard auswählen, sonst den ersten
+            const heute = new Date().toISOString().slice(0, 10);
+            const aktuell = dienstplaene.value.find(dp =>
+                (dp.gueltigVon ?? dp.jahr + "-01-01") <= heute && heute <= (dp.gueltigBis ?? dp.jahr + "-12-31")
+            );
+            ausgewaehlteId.value = (aktuell ?? dienstplaene.value[0])?.id ?? null;
         });
 
         onUnmounted(() => {
@@ -104,7 +113,7 @@ export default {
         })
 
         const ausgewaehlterDienstplan = computed(() =>
-            dienstplaene.value.find(s => s.jahr === ausgewaehlterJahr.value)
+            dienstplaene.value.find(s => s.id === ausgewaehlteId.value)
         );
 
         return {
@@ -112,7 +121,7 @@ export default {
             attribute,
             client,
             istMobil,
-            ausgewaehlterJahr,
+            ausgewaehlteId,
             ausgewaehlterDienstplan,
             farbschema
         }
@@ -183,7 +192,7 @@ export default {
             doc.setFontSize(16);
 
             doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
-            doc.text(`${this.ausgewaehlterJahr}`, pageWidth / 2, 40, 'center');
+            doc.text(`${this.ausgewaehlterDienstplan.bezeichnung}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
@@ -231,7 +240,7 @@ export default {
                 startY: doc.lastAutoTable.finalY + 60,
             });
 
-            doc.save( "Dienstplan_" + this.ausgewaehlterJahr + ".pdf");
+            doc.save( "Dienstplan_" + this.ausgewaehlterDienstplan.bezeichnung.replace(/\W+/g, "_") + ".pdf");
         },
 
         rowStyle(zeile) {
@@ -277,14 +286,14 @@ function extractArray(candidate) {
     <h1>Dienstplan</h1>
     <div>
         <el-select
-            v-model="ausgewaehlterJahr"
+            v-model="ausgewaehlteId"
             placeholder="auswählen"
-            style="width: 150px;margin-right:30px;">
+            style="width: 200px;margin-right:30px;">
             <el-option
                 v-for="dienstplan in dienstplaene"
-                :key="dienstplan.jahr"
-                :label="dienstplan.jahr"
-                :value="dienstplan.jahr"
+                :key="dienstplan.id"
+                :label="dienstplan.bezeichnung"
+                :value="dienstplan.id"
             />
         </el-select>
         <el-button @click="pdfExport">

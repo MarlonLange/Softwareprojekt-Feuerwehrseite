@@ -630,15 +630,30 @@ export default {
 
         try {
           const res = await this._strapiClient.collection("terminplans").find({
-            populate: "*",
+            populate: {
+              Dienstplaene_Aktive: { populate: "*" },
+              Dienstplaene_Jugend: { populate: "*" },
+              Foerderverein: { populate: "*" },
+              Veranstaltungen: { populate: "*" },
+            },
           });
 
-          const dienstplaene = Array.isArray(res?.data) ? res.data : [];
+          const terminplaene = Array.isArray(res?.data) ? res.data : [];
           const out = [];
 
-          for (const dp of dienstplaene) {
-            const dpRaw = dp?.attributes ?? dp;
-            const entries = this.extractArray(dpRaw?.Termineintrag ?? []);
+          // Alle Einträge aus den dem Terminplan zugeordneten Objekten sammeln
+          const plaene = terminplaene.flatMap((tp) => {
+            const tpRaw = tp?.attributes ?? tp;
+            return [
+              ...this.extractArray(tpRaw?.Dienstplaene_Aktive),
+              ...this.extractArray(tpRaw?.Dienstplaene_Jugend),
+              ...this.extractArray(tpRaw?.Foerderverein),
+              ...this.extractArray(tpRaw?.Veranstaltungen),
+            ];
+          });
+
+          for (const plan of plaene) {
+            const entries = this.extractArray(plan?.Eintraege);
 
             for (const entry of entries) {
               const raw = entry?.attributes ?? entry;
