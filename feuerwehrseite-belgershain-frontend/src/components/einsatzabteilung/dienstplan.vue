@@ -35,7 +35,7 @@ export default {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
         
-        const ausgewaehlteId = ref(null);
+        const ausgewaehlterJahr = ref(null);
 
         onMounted(async () => {
             checkScreen();
@@ -78,7 +78,7 @@ export default {
         })
 
         const ausgewaehlterDienstplan = computed(() =>
-            dienstplaene.value.find(s => s.id === ausgewaehlteId.value)
+            dienstplaene.value.find(s => s.jahr === ausgewaehlterJahr.value)
         );
 
         return {
@@ -86,7 +86,7 @@ export default {
             attribute,
             client,
             istMobil,
-            ausgewaehlteId,
+            ausgewaehlterJahr,
             ausgewaehlterDienstplan,
             farbschema
         }
@@ -157,7 +157,7 @@ export default {
             doc.setFontSize(16);
 
             doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
-            doc.text(`${this.ausgewaehlterDienstplan.bezeichnung}`, pageWidth / 2, 40, 'center');
+            doc.text(`${this.ausgewaehlterJahr}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
@@ -205,7 +205,7 @@ export default {
                 startY: doc.lastAutoTable.finalY + 60,
             });
 
-            doc.save( "Dienstplan_" + this.ausgewaehlterDienstplan.bezeichnung.replace(/\W+/g, "_") + ".pdf");
+            doc.save( "Dienstplan_" + this.ausgewaehlterJahr + ".pdf");
         },
 
         rowStyle(zeile) {
@@ -219,14 +219,14 @@ export default {
     <h1>Dienstplan</h1>
     <div>
         <el-select
-            v-model="ausgewaehlteId"
+            v-model="ausgewaehlterJahr"
             placeholder="auswählen"
-            style="width: 200px;margin-right:30px;">
+            style="width: 150px;margin-right:30px;">
             <el-option
                 v-for="dienstplan in dienstplaene"
-                :key="dienstplan.id"
-                :label="dienstplan.bezeichnung"
-                :value="dienstplan.id"
+                :key="dienstplan.jahr"
+                :label="dienstplan.jahr"
+                :value="dienstplan.jahr"
             />
         </el-select>
         <el-button @click="pdfExport">
