@@ -1,12 +1,20 @@
 <script>
 import axios from "axios";
-import { strapi } from "@strapi/client"
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { jsPDF } from "jspdf";
 import { applyPlugin } from 'jspdf-autotable';
 import { svg2pdf } from "svg2pdf.js";
 import logoUrl from "@/components/icons/logo_FW-belgershain-vektor.svg";
 import logo2Url from "@/components/icons/feuerwehr-loschen-bergen-retten.svg";
+import {
+    setupStrapiClient,
+    ladeTerminplaene,
+    ladeFarbschema,
+    termineAusBereich,
+    sortiereUndFormatiere,
+    hexToRgb,
+    roh,
+} from "@/utils/terminplan";
 
 export default {
     setup() {
@@ -16,7 +24,6 @@ export default {
             { field: "Tag",              label: "Tag"              },
             { field: "Datum",            label: "Datum"            },
             { field: "Thema",            label: "Thema"            },
-            { field: "Gruppe",           label: "Gruppe"           },
             { field: "Verantwortlicher", label: "Verantwortlicher" },
         ];
 
@@ -34,69 +41,36 @@ export default {
             checkScreen();
             window.addEventListener("resize", checkScreen);
 
-            const res = await client.collection("terminplans").find({
-                populate: "*",
-            });
+            const terminplaene = await ladeTerminplaene(client);
 
-            const dienstplaeneCms = Array.isArray(res?.data) ? res.data : [];
-            
-            dienstplaene.value = [];
+            // Dienstplan Aktive (ganzes Jahr) + Veranstaltungen (ganzes Jahr)
+            dienstplaene.value = terminplaene
+                .map((terminplan) => {
+                    const aktive = roh(terminplan.DienstplanAktive) ?? {};
+                    const eintraege = [
+                        ...termineAusBereich(terminplan, "DienstplanAktive"),
+                        ...termineAusBereich(terminplan, "Veranstaltungen"),
+                    ];
 
-            for (const dp of dienstplaeneCms) {
+                    return {
+                        jahr: terminplan.Jahr,
+                        hinweistext: aktive.Hinweistext,
+                        wehrleiter: aktive.Wehrleiter,
+                        gemeindewehrleiter: aktive.Gemeindewehrleiter,
+                        bürgermeister: aktive.Bürgermeister,
+                        eintraege: sortiereUndFormatiere(eintraege),
+                    };
+                })
+                .sort((a, b) => String(b.jahr).localeCompare(String(a.jahr)));
 
-                if(dp.Termineintrag?.every(e => e.Gruppe === "Förderverein" || e.Gruppe === "Jugend")){
-                    continue;
-                }
+            farbschema.value = await ladeFarbschema(client);
 
-                const dpRaw = dp?.attributes ?? dp;
-
-                const entriesCandidate =
-                    dpRaw?.Termineintrag ??
-                    dpRaw?.termineintrag ??
-                    dpRaw?.Termineintraege ??
-                    dpRaw?.entries ??
-                    [];
-
-                const jahr = dpRaw?.Jahr;
-                const hinweistext = dpRaw?.Hinweistext;
-                const wehrleiter = dpRaw?.Wehrleiter;
-                const gemeindewehrleiter = dpRaw?.Gemeindewehrleiter;
-                const bürgermeister = dpRaw?.Bürgermeister;
-
-                const eintraege = extractArray(entriesCandidate);
-
-                dienstplaene.value.push({
-                    jahr,
-                    hinweistext,
-                    wehrleiter,
-                    gemeindewehrleiter,
-                    bürgermeister,
-                    eintraege: eintraege
-                        .filter(eintrag => eintrag.Gruppe === "Aktive" || eintrag.Gruppe === "Alle")
-                        .map(eintrag => ({
-                            ...eintrag,
-                            rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null
-                        }))
-                        .sort((a, b) => (a.rawDatum && b.rawDatum ? a.rawDatum - b.rawDatum : 0))
-                        .map(eintrag => ({
-                            ...eintrag,
-                            Datum: eintrag.rawDatum ? eintrag.rawDatum.toLocaleDateString("de-DE", { dateStyle: "medium" }) : ""
-                        }))
-                });
-            }
-
-            // Farbschema einmalig nach der Schleife laden
-            const schemaRes = await client.collection("terminplanfarbschema").find({
-                populate: "*",
-            });
-
-            farbschema.value = schemaRes.data.Farbschema.reduce((acc, { Termintyp, Farbe }) => {
-                acc[Termintyp] = Farbe;
-                return acc;
-            }, {});
-
-            // Ersten Dienstplan als Standard auswählen
-            ausgewaehlterJahr.value = dienstplaene.value[0]?.jahr ?? null;
+            // Dienstplan des aktuellen Jahres, sonst den neuesten auswählen
+            const aktuellesJahr = String(new Date().getFullYear());
+            ausgewaehlterJahr.value =
+                dienstplaene.value.find((d) => d.jahr === aktuellesJahr)?.jahr ??
+                dienstplaene.value[0]?.jahr ??
+                null;
         });
 
         onUnmounted(() => {
@@ -235,42 +209,10 @@ export default {
         },
 
         rowStyle(zeile) {
-            return { backgroundColor: this.farbschema[zeile.Termintyp] }
+            return { backgroundColor: this.farbschema?.[zeile.Termintyp] }
         }
     },
 };
-
-function hexToRgb(hex) {
-    const bigint = parseInt(hex.replace("#", ""), 16);
-    return [
-        (bigint >> 16) & 255,
-        (bigint >> 8) & 255,
-        bigint & 255
-    ];
-}
-
-function setupStrapiClient() {
-    const base = import.meta.env.VITE_STRAPI_URL.trim();
-    const token = import.meta.env.VITE_STRAPI_API_TOKEN.trim();
-
-    const baseURL = `${base}/api`;
-    try {
-        return strapi({
-            baseURL,
-            auth: token || undefined,
-        });
-    } catch (e) {
-        console.error(e);
-    }
-}
-
-function extractArray(candidate) {
-    if (Array.isArray(candidate)) return candidate;
-    if (Array.isArray(candidate?.data)) return candidate.data;
-    if (Array.isArray(candidate?.results)) return candidate.results;
-    return [];
-}
-
 </script>
 
 <template>

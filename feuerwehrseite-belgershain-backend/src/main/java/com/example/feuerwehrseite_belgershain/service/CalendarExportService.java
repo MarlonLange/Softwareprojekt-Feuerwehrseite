@@ -22,29 +22,25 @@ public class CalendarExportService {
     this.zone = ZoneId.of(tz);
   }
 
-  @SuppressWarnings("unchecked")
+  /** Bereiche eines Terminplans, die eine Komponente mit Termineintrag-Liste sind. */
+  static final List<String> BEREICHE_MIT_KOPFDATEN = List.of(
+      "DienstplanAktive",
+      "DienstplanJugendHalbjahr1",
+      "DienstplanJugendHalbjahr2",
+      "FoerdervereinHalbjahr1",
+      "FoerdervereinHalbjahr2"
+  );
+
+  /** Bereich, der direkt eine Termineintrag-Liste ist. */
+  static final String VERANSTALTUNGEN = "Veranstaltungen";
+
   public byte[] buildIcs() {
-    List<Map<String, Object>> dienstplaene = strapi.fetchDienstplaeneRaw();
+    List<Map<String, Object>> terminplaene = strapi.fetchDienstplaeneRaw();
     List<CalendarEvent> events = new ArrayList<>();
+    Set<String> gesehen = new HashSet<>();
 
-    for (Map<String, Object> dp : dienstplaene) {
-      Object attrObj = dp.get("attributes");
-      Map<String, Object> dpRaw = (attrObj instanceof Map<?, ?> m) ? (Map<String, Object>) m : dp;
-
-      Object entriesCandidate =
-          firstNonNull(
-              dpRaw.get("Dienstplaneintrag"),
-              dpRaw.get("dienstplaneintrag"),
-              dpRaw.get("Dienstplaneintrags"),
-              dpRaw.get("dienstplaneintrags"),
-              dpRaw.get("entries")
-          );
-
-      List<Map<String, Object>> entries = extractArray(entriesCandidate);
-
-      for (Map<String, Object> entry : entries) {
-        Object entryAttrObj = entry.get("attributes");
-        Map<String, Object> raw = (entryAttrObj instanceof Map<?, ?> m) ? (Map<String, Object>) m : entry;
+    for (Map<String, Object> terminplan : terminplaene) {
+      for (Map<String, Object> raw : collectEntries(unwrap(terminplan))) {
 
         String dateISO = normalizeISODate(raw.get("Datum"));
         if (dateISO == null) dateISO = normalizeISODate(raw.get("date"));
@@ -67,8 +63,11 @@ public class CalendarExportService {
         String description = str(raw.get("Beschreibung"));
         if (description.isBlank()) description = str(raw.get("description"));
 
-        String id = String.valueOf(raw.getOrDefault("id", entry.getOrDefault("id", dateISO + "-" + title + "-" + start)));
-        String uid = "dienstplan-" + id + "@feuerwehr-belgershain";
+        // Gleicher Termin in mehreren Bereichen (z. B. Martinsumzug bei Jugend und Veranstaltungen) nur einmal
+        if (!gesehen.add(dateISO + "|" + title.trim().toLowerCase(Locale.ROOT))) continue;
+
+        String id = String.valueOf(raw.getOrDefault("id", dateISO + "-" + title + "-" + start));
+        String uid = "terminplan-" + id + "@feuerwehr-belgershain";
 
         events.add(new CalendarEvent(uid, title.trim(), dateISO, start, end, location.trim(), description.trim()));
       }
@@ -77,9 +76,35 @@ public class CalendarExportService {
     return IcsBuilder.build("-//Feuerwehr Belgershain//Kalender//DE", zone, events);
   }
 
-  private static Object firstNonNull(Object... o) {
-    for (Object x : o) if (x != null) return x;
-    return null;
+  /**
+   * Sammelt die Termineinträge aller Bereiche eines Terminplans:
+   * Dienstplan Aktive, Dienstplan Jugend (Halbjahre), Termine Förderverein (Halbjahre) und Veranstaltungen.
+   */
+  static List<Map<String, Object>> collectEntries(Map<String, Object> terminplan) {
+    List<Map<String, Object>> out = new ArrayList<>();
+    if (terminplan == null) return out;
+
+    for (String bereich : BEREICHE_MIT_KOPFDATEN) {
+      Object komponente = terminplan.get(bereich);
+      if (komponente instanceof Map<?, ?>) {
+        Map<String, Object> kopf = unwrap(castMap(komponente));
+        for (Map<String, Object> e : extractArray(kopf.get("Termineintrag"))) out.add(unwrap(e));
+      }
+    }
+    for (Map<String, Object> e : extractArray(terminplan.get(VERANSTALTUNGEN))) out.add(unwrap(e));
+
+    return out;
+  }
+
+  /** Entpackt ggf. "attributes" (Strapi v4-Format). */
+  private static Map<String, Object> unwrap(Map<String, Object> m) {
+    Object attr = m.get("attributes");
+    return (attr instanceof Map<?, ?>) ? castMap(attr) : m;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> castMap(Object o) {
+    return (Map<String, Object>) o;
   }
 
   @SuppressWarnings("unchecked")

@@ -218,7 +218,12 @@
 import KalenderToolbar from "./kalenderToolbar.vue";
 import KalenderEventModal from "./kalenderEventModal.vue";
 import "@/assets/kalender.css";
-import { strapi } from "@strapi/client";
+import {
+  setupStrapiClient,
+  ladeTerminplaene,
+  ladeFarbschema,
+  alleTermine,
+} from "@/utils/terminplan";
 
 export default {
   name: "Kalender",
@@ -547,32 +552,10 @@ export default {
     },
 
     setupStrapiClient() {
-      const base = (import.meta.env.VITE_STRAPI_URL || "").trim();
-      const token = (import.meta.env.VITE_STRAPI_API_TOKEN || "").trim();
-
-      if (!base) {
-        this.loadError = "Strapi URL fehlt (VITE_STRAPI_URL).";
-        return;
+      this._strapiClient = setupStrapiClient();
+      if (!this._strapiClient) {
+        this.loadError = "Strapi Client konnte nicht initialisiert werden (VITE_STRAPI_URL prüfen).";
       }
-
-      const baseURL = `${base.replace(/\/+$/, "")}/api`;
-
-      try {
-        this._strapiClient = strapi({
-          baseURL,
-          auth: token || undefined,
-        });
-      } catch (e) {
-        console.error(e);
-        this.loadError = "Strapi Client konnte nicht initialisiert werden.";
-      }
-    },
-
-    extractArray(candidate) {
-      if (Array.isArray(candidate)) return candidate;
-      if (Array.isArray(candidate?.data)) return candidate.data;
-      if (Array.isArray(candidate?.results)) return candidate.results;
-      return [];
     },
 
     normalizeISODate(value) {
@@ -595,30 +578,6 @@ export default {
       return `${hh}:${mm}`;
     },
 
-    async fetchColorScheme() {
-      if (!this._strapiClient) return {};
-
-      try {
-        const res = await this._strapiClient.collection("terminplanfarbschema").find({
-          populate: "*",
-        });
-
-        // Res.data.Farbschema enthält die Array-Einträge
-        const arr = res?.data?.Farbschema ?? [];
-        const scheme = arr.reduce((acc, item) => {
-          const typ = String(item.Termintyp ?? "").trim();
-          const color = String(item.Farbe ?? "").trim();
-          if (typ && color) acc[typ] = color;
-          return acc;
-        }, {});
-
-        return scheme;
-      } catch (e) {
-        console.error("Farbschema konnte nicht geladen werden:", e);
-        return {};
-      }
-    },
-
       async fetchEventsFromStrapi() {
         if (!this._strapiClient) return;
 
@@ -626,22 +585,17 @@ export default {
         this.loadError = null;
 
         // --- zuerst das Farbschema laden ---
-        const colorScheme = await this.fetchColorScheme();
+        const colorScheme = await ladeFarbschema(this._strapiClient);
 
         try {
-          const res = await this._strapiClient.collection("terminplans").find({
-            populate: "*",
-          });
-
-          const dienstplaene = Array.isArray(res?.data) ? res.data : [];
+          // Ein Terminplan je Jahr: Dienstplan Aktive, Dienstplan Jugend (Halbjahre),
+          // Termine Förderverein (Halbjahre) und Veranstaltungen
+          const terminplaene = await ladeTerminplaene(this._strapiClient);
           const out = [];
+          const gesehen = new Set();
 
-          for (const dp of dienstplaene) {
-            const dpRaw = dp?.attributes ?? dp;
-            const entries = this.extractArray(dpRaw?.Termineintrag ?? []);
-
-            for (const entry of entries) {
-              const raw = entry?.attributes ?? entry;
+          for (const terminplan of terminplaene) {
+            for (const raw of alleTermine(terminplan)) {
 
               const dateISO = this.normalizeISODate(raw?.Datum ?? raw?.date ?? raw?.datum);
               if (!dateISO) continue;
@@ -650,6 +604,11 @@ export default {
               const title = String(raw?.Thema ?? raw?.title ?? "Termin").trim();
               const start = this.normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
               const end = this.normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
+
+              // Gleicher Termin in mehreren Bereichen/Jahresplänen nur einmal anzeigen
+              const key = `${dateISO}|${title.toLowerCase()}`;
+              if (gesehen.has(key)) continue;
+              gesehen.add(key);
 
               out.push({
                 id: raw?.id ?? `${dateISO}-${title}-${start || "x"}`,

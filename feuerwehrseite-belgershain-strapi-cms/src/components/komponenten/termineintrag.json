@@ -26,17 +26,6 @@
       "type": "string",
       "required": true
     },
-    "Gruppe": {
-      "type": "enumeration",
-      "enum": [
-        "Aktive",
-        "Jugend",
-        "Förderverein",
-        "Alle"
-      ],
-      "multiple": true,
-      "required": true
-    },
     "Verantwortlicher": {
       "type": "string"
     },
@@ -59,7 +48,8 @@
         "Arbeitseinsatz",
         "Weiterbildung",
         "Veranstaltung",
-        "wichtiger Dienst/Sicherheitsbelehrung"
+        "wichtiger Dienst/Sicherheitsbelehrung",
+        "Vereinstreffen"
       ]
     },
     "Intern": {

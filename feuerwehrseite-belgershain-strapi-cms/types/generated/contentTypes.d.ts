@@ -678,6 +678,7 @@ export interface ApiSatzungSatzung extends Struct.SingleTypeSchema {
 export interface ApiTerminplanTerminplan extends Struct.CollectionTypeSchema {
   collectionName: 'terminplans';
   info: {
+    description: 'Terminplan f\u00FCr ein Jahr: Dienstplan Aktive, Dienstplan Jugend (Halbjahre), Termine F\u00F6rderverein (Halbjahre) und Veranstaltungen';
     displayName: 'Terminplan';
     pluralName: 'terminplans';
     singularName: 'terminplan';
@@ -686,17 +687,29 @@ export interface ApiTerminplanTerminplan extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    Bürgermeister: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Mai, G.'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Gemeindewehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Reuter-Maneck, M.'>;
-    Hinweistext: Schema.Attribute.Text &
-      Schema.Attribute.DefaultTo<'\u2022 Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr! \u2022 Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben! \u2022 Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstungen (mind. 14 Dienste) am Standort teilnehmen!  \u2022 Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
+    DienstplanAktive: Schema.Attribute.Component<
+      'komponenten.dienstplan-aktive',
+      false
+    >;
+    DienstplanJugendHalbjahr1: Schema.Attribute.Component<
+      'komponenten.dienstplan-jugend',
+      false
+    >;
+    DienstplanJugendHalbjahr2: Schema.Attribute.Component<
+      'komponenten.dienstplan-jugend',
+      false
+    >;
+    FoerdervereinHalbjahr1: Schema.Attribute.Component<
+      'komponenten.termine-foerderverein',
+      false
+    >;
+    FoerdervereinHalbjahr2: Schema.Attribute.Component<
+      'komponenten.termine-foerderverein',
+      false
+    >;
     Jahr: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
@@ -707,16 +720,13 @@ export interface ApiTerminplanTerminplan extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
-    Termineintrag: Schema.Attribute.Component<
-      'komponenten.termineintrag',
-      true
-    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Wehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Freitag, M.'>;
+    Veranstaltungen: Schema.Attribute.Component<
+      'komponenten.termineintrag',
+      true
+    >;
   };
 }
 

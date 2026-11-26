@@ -1,5 +1,69 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface KomponentenDienstplanAktive extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_dienstplan_aktives';
+  info: {
+    description: 'Dienstplan der aktiven Einsatzabteilung f\u00FCr ein ganzes Jahr';
+    displayName: 'Dienstplan Aktive';
+  };
+  attributes: {
+    Bürgermeister: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Mai, G.'>;
+    Gemeindewehrleiter: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Reuter-Maneck, M.'>;
+    Hinweistext: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'- Die Dienste und Arbeitseins\u00E4tze beginnen generell 18:30 Uhr und enden 20:45 Uhr!\n- Verhinderungen sind dem Durchf\u00FChrenden bzw. Wehrleiter rechtzeitig bekannt zu geben!\n- Auf Grundlage der FwDV2 und des S\u00E4chsBRKG muss jeder j\u00E4hrlich an mind. 40 Ausbildungsstunden (mind. 14 Dienste) am Standort teilnehmen!\n- Der Dienstf\u00FChrende hat das Dienstbuch (FWportal) zu f\u00FChren und f\u00FCr Sauberkeit und Ordnung im Ger\u00E4tehaus zu sorgen!'>;
+    Termineintrag: Schema.Attribute.Component<
+      'komponenten.termineintrag',
+      true
+    >;
+    Wehrleiter: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Freitag, M.'>;
+  };
+}
+
+export interface KomponentenDienstplanJugend extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_dienstplan_jugends';
+  info: {
+    description: 'Dienstplan der Jugendfeuerwehr f\u00FCr ein Halbjahr';
+    displayName: 'Dienstplan Jugend';
+  };
+  attributes: {
+    Beginn: Schema.Attribute.Time &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'16:00:00.000'>;
+    Bürgermeister: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Guido Mai'>;
+    E_Mail: Schema.Attribute.Email &
+      Schema.Attribute.DefaultTo<'jfwbelgershain@gmail.com'>;
+    Hinweistext: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Damit wir euch nicht vermissen, gebt uns bitte rechtzeitig Bescheid, falls ihr nicht am Dienst teilnehmen k\u00F6nnt! Eine Nachricht in der WhatsApp-Gruppe reicht aus.'>;
+    Jugendwart: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Anja Heuschkel'>;
+    JugendwartFunktion: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Jugendfeuerwehrwartin'>;
+    JugendwartTelefon: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'0176 84 32 50 78'>;
+    Schlusstext: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Wir freuen uns auf euch!!'>;
+    Termineintrag: Schema.Attribute.Component<
+      'komponenten.termineintrag',
+      true
+    >;
+    Treffpunkt: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Ger\u00E4tehaus der FFW Belgershain'>;
+    Wehrleiter: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Michael Freitag'>;
+  };
+}
+
 export interface KomponentenFarbschema extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_farbschemas';
   info: {
@@ -16,6 +80,7 @@ export interface KomponentenFarbschema extends Struct.ComponentSchema {
         'Weiterbildung',
         'Veranstaltung',
         'wichtiger Dienst/Sicherheitsbelehrung',
+        'Vereinstreffen',
       ]
     > &
       Schema.Attribute.Required;
@@ -100,6 +165,25 @@ export interface KomponentenSpender extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenTermineFoerderverein
+  extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_termine_foerdervereins';
+  info: {
+    description: 'Termine des F\u00F6rdervereins f\u00FCr ein Halbjahr';
+    displayName: 'Termine F\u00F6rderverein';
+  };
+  attributes: {
+    E_Mail: Schema.Attribute.Email &
+      Schema.Attribute.DefaultTo<'fwv.belgershain@gmail.com'>;
+    Hinweistext: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Zu \u00C4nderungen kann es kommen, wir informieren euch \u00FCber unsere WhatsApp Gruppe.\nVereinstreffen finden ab 18:00 Uhr im Ger\u00E4tehaus der FFW Belgershain statt.'>;
+    Termineintrag: Schema.Attribute.Component<
+      'komponenten.termineintrag',
+      true
+    >;
+  };
+}
+
 export interface KomponentenTermineintrag extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_termineintraege';
   info: {
@@ -110,10 +194,6 @@ export interface KomponentenTermineintrag extends Struct.ComponentSchema {
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'20:45:00.000'>;
     Datum: Schema.Attribute.Date & Schema.Attribute.Required;
-    Gruppe: Schema.Attribute.Enumeration<
-      ['Aktive', 'Jugend', 'F\u00F6rderverein', 'Alle']
-    > &
-      Schema.Attribute.Required;
     Intern: Schema.Attribute.Boolean &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<false>;
@@ -138,6 +218,7 @@ export interface KomponentenTermineintrag extends Struct.ComponentSchema {
         'Weiterbildung',
         'Veranstaltung',
         'wichtiger Dienst/Sicherheitsbelehrung',
+        'Vereinstreffen',
       ]
     > &
       Schema.Attribute.Required &
@@ -175,6 +256,8 @@ export interface KomponentenTitelMitText extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'komponenten.dienstplan-aktive': KomponentenDienstplanAktive;
+      'komponenten.dienstplan-jugend': KomponentenDienstplanJugend;
       'komponenten.farbschema': KomponentenFarbschema;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
@@ -183,6 +266,7 @@ declare module '@strapi/strapi' {
       'komponenten.shared-sponsor': KomponentenSharedSponsor;
       'komponenten.social-links': KomponentenSocialLinks;
       'komponenten.spender': KomponentenSpender;
+      'komponenten.termine-foerderverein': KomponentenTermineFoerderverein;
       'komponenten.termineintrag': KomponentenTermineintrag;
       'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;

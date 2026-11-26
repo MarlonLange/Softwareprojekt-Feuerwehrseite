@@ -110,7 +110,7 @@ function onDrawerClosed() {
 
           <el-sub-menu index="2">
             <template #title>Jugendfeuerwehr</template>
-            <el-menu-item index="2-1" disabled>Dienstplan</el-menu-item>
+            <el-menu-item index="/jugendfeuerwehr/dienstplan">Dienstplan</el-menu-item>
             <el-menu-item index="2-3" disabled>Aktuelles</el-menu-item>
             <el-menu-item index="/ueberUns/jugendfeuerwehr">Über uns</el-menu-item> 
           </el-sub-menu>
@@ -189,7 +189,9 @@ function onDrawerClosed() {
               </el-collapse-item>
 
               <el-collapse-item title="Jugendfeuerwehr" name="jugend">
-                <span class="drawer-link is-disabled" aria-disabled="true">Dienstplan <em class="soon">bald</em></span>
+                <router-link to="/jugendfeuerwehr/dienstplan" class="drawer-link" @click="closeMobileNav">
+                  Dienstplan
+                </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelles <em class="soon">bald</em></span>
                 <router-link to="/ueberUns/jugendfeuerwehr" class="drawer-link" @click="closeMobileNav">
                   Über uns
