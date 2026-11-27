@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_komponenten_dienstplan_aktives",
+  "info": {
+    "displayName": "Dienstplan Aktive",
+    "description": "Dienstplan der aktiven Einsatzabteilung für ein ganzes Jahr"
+  },
+  "options": {},
+  "attributes": {
+    "Wehrleiter": {
+      "type": "string",
+      "required": true,
+      "default": "Freitag, M."
+    },
+    "Gemeindewehrleiter": {
+      "type": "string",
+      "required": true,
+      "default": "Reuter-Maneck, M."
+    },
+    "Bürgermeister": {
+      "type": "string",
+      "required": true,
+      "default": "Mai, G."
+    },
+    "Hinweistext": {
+      "type": "text",
+      "default": "- Die Dienste und Arbeitseinsätze beginnen generell 18:30 Uhr und enden 20:45 Uhr!\n- Verhinderungen sind dem Durchführenden bzw. Wehrleiter rechtzeitig bekannt zu geben!\n- Auf Grundlage der FwDV2 und des SächsBRKG muss jeder jährlich an mind. 40 Ausbildungsstunden (mind. 14 Dienste) am Standort teilnehmen!\n- Der Dienstführende hat das Dienstbuch (FWportal) zu führen und für Sauberkeit und Ordnung im Gerätehaus zu sorgen!"
+    },
+    "Termineintrag": {
+      "type": "component",
+      "component": "komponenten.termineintrag",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

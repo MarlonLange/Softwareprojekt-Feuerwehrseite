@@ -1,12 +1,20 @@
 <script>
 import axios from "axios";
-import { strapi } from "@strapi/client"
 import { ref, onMounted, onUnmounted, computed } from "vue";
 import { jsPDF } from "jspdf";
 import { applyPlugin } from 'jspdf-autotable';
 import { svg2pdf } from "svg2pdf.js";
 import logoUrl from "@/components/icons/logo_FW-belgershain-vektor.svg";
 import logo2Url from "@/components/icons/feuerwehr-loschen-bergen-retten.svg";
+import {
+    setupStrapiClient,
+    ladeTerminplaene,
+    ladeFarbschema,
+    termineAusBereich,
+    sortiereUndFormatiere,
+    hexToRgb,
+    roh,
+} from "@/utils/terminplan";
 
 export default {
     setup() {
@@ -27,85 +35,42 @@ export default {
             istMobil.value = window.innerWidth <= 768; // Breakpoint
         };
         
-        const ausgewaehlteId = ref(null);
+        const ausgewaehlterJahr = ref(null);
 
         onMounted(async () => {
             checkScreen();
             window.addEventListener("resize", checkScreen);
 
-            const res = await client.collection("terminplans").find({
-                populate: {
-                    Dienstplaene_Aktive: { populate: "*" },
-                    Veranstaltungen: { populate: "*" },
-                },
-                sort: "Jahr:desc",
-            });
+            const terminplaene = await ladeTerminplaene(client);
 
-            const terminplaene = Array.isArray(res?.data) ? res.data : [];
-
-            dienstplaene.value = [];
-
-            for (const tp of terminplaene) {
-                const tpRaw = tp?.attributes ?? tp;
-
-                // Veranstaltungen gelten für den gesamten Terminplan und werden
-                // jedem Dienstplan der Aktiven im jeweiligen Zeitraum zugeordnet
-                const veranstaltungen = extractArray(tpRaw?.Veranstaltungen)
-                    .flatMap(v => extractArray(v?.Eintraege));
-
-                const aktive = extractArray(tpRaw?.Dienstplaene_Aktive)
-                    .sort((a, b) => String(a.Gueltig_von ?? "").localeCompare(String(b.Gueltig_von ?? "")));
-
-                for (const dp of aktive) {
-                    const imZeitraum = (eintrag) =>
-                        (!dp.Gueltig_von || eintrag.Datum >= dp.Gueltig_von) &&
-                        (!dp.Gueltig_bis || eintrag.Datum <= dp.Gueltig_bis);
-
+            // Dienstplan Aktive (ganzes Jahr) + Veranstaltungen (ganzes Jahr)
+            dienstplaene.value = terminplaene
+                .map((terminplan) => {
+                    const aktive = roh(terminplan.DienstplanAktive) ?? {};
                     const eintraege = [
-                        ...extractArray(dp.Eintraege),
-                        ...veranstaltungen.filter(imZeitraum),
+                        ...termineAusBereich(terminplan, "DienstplanAktive"),
+                        ...termineAusBereich(terminplan, "Veranstaltungen"),
                     ];
 
-                    dienstplaene.value.push({
-                        id: dp.documentId,
-                        jahr: tpRaw?.Jahr,
-                        bezeichnung: dp.Bezeichnung ?? tpRaw?.Jahr,
-                        hinweistext: dp.Hinweistext,
-                        wehrleiter: dp.Wehrleiter,
-                        gemeindewehrleiter: dp.Gemeindewehrleiter,
-                        bürgermeister: dp.Bürgermeister,
-                        eintraege: eintraege
-                            .map(eintrag => ({
-                                ...eintrag,
-                                rawDatum: eintrag.Datum ? new Date(eintrag.Datum) : null
-                            }))
-                            .sort((a, b) => (a.rawDatum && b.rawDatum ? a.rawDatum - b.rawDatum : 0))
-                            .map(eintrag => ({
-                                ...eintrag,
-                                Datum: eintrag.rawDatum ? eintrag.rawDatum.toLocaleDateString("de-DE", { dateStyle: "medium" }) : ""
-                            })),
-                        gueltigVon: dp.Gueltig_von,
-                        gueltigBis: dp.Gueltig_bis,
-                    });
-                }
-            }
+                    return {
+                        jahr: terminplan.Jahr,
+                        hinweistext: aktive.Hinweistext,
+                        wehrleiter: aktive.Wehrleiter,
+                        gemeindewehrleiter: aktive.Gemeindewehrleiter,
+                        bürgermeister: aktive.Bürgermeister,
+                        eintraege: sortiereUndFormatiere(eintraege),
+                    };
+                })
+                .sort((a, b) => String(b.jahr).localeCompare(String(a.jahr)));
 
-            // Farbschema einmalig nach der Schleife laden
-            const schemaRes = await client.collection("terminplanfarbschema").find({
-                populate: "*",
-            });
+            farbschema.value = await ladeFarbschema(client);
 
-            farbschema.value = schemaRes.data.Farbschema.reduce((acc, { Termintyp, Farbe }) => {
-                acc[Termintyp] = Farbe;
-                return acc;
-            }, {});
-
-            // Aktuell gültigen Dienstplan als Standard auswählen, sonst den ersten
-            const heute = new Date().toISOString().slice(0, 10);
-            const aktuell = dienstplaene.value.find(dp =>
-                (dp.gueltigVon ?? dp.jahr + "-01-01") <= heute && heute <= (dp.gueltigBis ?? dp.jahr + "-12-31")
-            );
-            ausgewaehlteId.value = (aktuell ?? dienstplaene.value[0])?.id ?? null;
+            // Dienstplan des aktuellen Jahres, sonst den neuesten auswählen
+            const aktuellesJahr = String(new Date().getFullYear());
+            ausgewaehlterJahr.value =
+                dienstplaene.value.find((d) => d.jahr === aktuellesJahr)?.jahr ??
+                dienstplaene.value[0]?.jahr ??
+                null;
         });
 
         onUnmounted(() => {
@@ -113,7 +78,7 @@ export default {
         })
 
         const ausgewaehlterDienstplan = computed(() =>
-            dienstplaene.value.find(s => s.id === ausgewaehlteId.value)
+            dienstplaene.value.find(s => s.jahr === ausgewaehlterJahr.value)
         );
 
         return {
@@ -121,7 +86,7 @@ export default {
             attribute,
             client,
             istMobil,
-            ausgewaehlteId,
+            ausgewaehlterJahr,
             ausgewaehlterDienstplan,
             farbschema
         }
@@ -192,7 +157,7 @@ export default {
             doc.setFontSize(16);
 
             doc.text('Freiwillige Feuerwehr Belgershain', pageWidth / 2, 30, 'center');
-            doc.text(`${this.ausgewaehlterDienstplan.bezeichnung}`, pageWidth / 2, 40, 'center');
+            doc.text(`${this.ausgewaehlterJahr}`, pageWidth / 2, 40, 'center');
 
             doc.autoTable({
                 head,
@@ -240,60 +205,28 @@ export default {
                 startY: doc.lastAutoTable.finalY + 60,
             });
 
-            doc.save( "Dienstplan_" + this.ausgewaehlterDienstplan.bezeichnung.replace(/\W+/g, "_") + ".pdf");
+            doc.save( "Dienstplan_" + this.ausgewaehlterJahr + ".pdf");
         },
 
         rowStyle(zeile) {
-            return { backgroundColor: this.farbschema[zeile.Termintyp] }
+            return { backgroundColor: this.farbschema?.[zeile.Termintyp] }
         }
     },
 };
-
-function hexToRgb(hex) {
-    const bigint = parseInt(hex.replace("#", ""), 16);
-    return [
-        (bigint >> 16) & 255,
-        (bigint >> 8) & 255,
-        bigint & 255
-    ];
-}
-
-function setupStrapiClient() {
-    const base = import.meta.env.VITE_STRAPI_URL.trim();
-    const token = import.meta.env.VITE_STRAPI_API_TOKEN.trim();
-
-    const baseURL = `${base}/api`;
-    try {
-        return strapi({
-            baseURL,
-            auth: token || undefined,
-        });
-    } catch (e) {
-        console.error(e);
-    }
-}
-
-function extractArray(candidate) {
-    if (Array.isArray(candidate)) return candidate;
-    if (Array.isArray(candidate?.data)) return candidate.data;
-    if (Array.isArray(candidate?.results)) return candidate.results;
-    return [];
-}
-
 </script>
 
 <template>
     <h1>Dienstplan</h1>
     <div>
         <el-select
-            v-model="ausgewaehlteId"
+            v-model="ausgewaehlterJahr"
             placeholder="auswählen"
-            style="width: 200px;margin-right:30px;">
+            style="width: 150px;margin-right:30px;">
             <el-option
                 v-for="dienstplan in dienstplaene"
-                :key="dienstplan.id"
-                :label="dienstplan.bezeichnung"
-                :value="dienstplan.id"
+                :key="dienstplan.jahr"
+                :label="dienstplan.jahr"
+                :value="dienstplan.jahr"
             />
         </el-select>
         <el-button @click="pdfExport">

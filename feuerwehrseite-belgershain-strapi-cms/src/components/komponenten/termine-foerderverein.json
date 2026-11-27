@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_komponenten_termine_foerdervereins",
+  "info": {
+    "displayName": "Termine Förderverein",
+    "description": "Termine des Fördervereins für ein Halbjahr"
+  },
+  "options": {},
+  "attributes": {
+    "Hinweistext": {
+      "type": "text",
+      "default": "Zu Änderungen kann es kommen, wir informieren euch über unsere WhatsApp Gruppe.\nVereinstreffen finden ab 18:00 Uhr im Gerätehaus der FFW Belgershain statt."
+    },
+    "E_Mail": {
+      "type": "email",
+      "default": "fwv.belgershain@gmail.com"
+    },
+    "Termineintrag": {
+      "type": "component",
+      "component": "komponenten.termineintrag",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

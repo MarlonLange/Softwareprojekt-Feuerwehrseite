@@ -189,7 +189,9 @@ function onDrawerClosed() {
               </el-collapse-item>
 
               <el-collapse-item title="Jugendfeuerwehr" name="jugend">
-                <span class="drawer-link is-disabled" aria-disabled="true">Dienstplan <em class="soon">bald</em></span>
+                <router-link to="/jugendfeuerwehr/dienstplan" class="drawer-link" @click="closeMobileNav">
+                  Dienstplan
+                </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelles <em class="soon">bald</em></span>
                 <router-link to="/ueberUns/jugendfeuerwehr" class="drawer-link" @click="closeMobileNav">
                   Über uns

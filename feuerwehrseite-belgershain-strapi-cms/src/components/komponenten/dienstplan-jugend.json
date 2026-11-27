@@ -1,0 +1,61 @@
+{
+  "collectionName": "components_komponenten_dienstplan_jugends",
+  "info": {
+    "displayName": "Dienstplan Jugend",
+    "description": "Dienstplan der Jugendfeuerwehr für ein Halbjahr"
+  },
+  "options": {},
+  "attributes": {
+    "Jugendwart": {
+      "type": "string",
+      "required": true,
+      "default": "Anja Heuschkel"
+    },
+    "JugendwartFunktion": {
+      "type": "string",
+      "default": "Jugendfeuerwehrwartin"
+    },
+    "JugendwartTelefon": {
+      "type": "string",
+      "default": "0176 84 32 50 78"
+    },
+    "Wehrleiter": {
+      "type": "string",
+      "required": true,
+      "default": "Michael Freitag"
+    },
+    "Bürgermeister": {
+      "type": "string",
+      "required": true,
+      "default": "Guido Mai"
+    },
+    "Beginn": {
+      "type": "time",
+      "required": true,
+      "default": "16:00:00.000"
+    },
+    "Treffpunkt": {
+      "type": "string",
+      "required": true,
+      "default": "Gerätehaus der FFW Belgershain"
+    },
+    "Hinweistext": {
+      "type": "text",
+      "default": "Damit wir euch nicht vermissen, gebt uns bitte rechtzeitig Bescheid, falls ihr nicht am Dienst teilnehmen könnt! Eine Nachricht in der WhatsApp-Gruppe reicht aus."
+    },
+    "Schlusstext": {
+      "type": "string",
+      "default": "Wir freuen uns auf euch!!"
+    },
+    "E_Mail": {
+      "type": "email",
+      "default": "jfwbelgershain@gmail.com"
+    },
+    "Termineintrag": {
+      "type": "component",
+      "component": "komponenten.termineintrag",
+      "repeatable": true
+    }
+  },
+  "config": {}
+}

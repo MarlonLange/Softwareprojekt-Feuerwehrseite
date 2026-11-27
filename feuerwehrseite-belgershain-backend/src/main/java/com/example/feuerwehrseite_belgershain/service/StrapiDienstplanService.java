@@ -14,6 +14,19 @@ public class StrapiDienstplanService {
   private final String baseApiUrl;   // .../api
   private final String token;
 
+  /**
+   * Ein Terminplan je Jahr mit allen Bereichen. populate=* lädt nur eine Ebene,
+   * daher werden die Termineinträge in den Bereichs-Komponenten explizit mitgeladen.
+   */
+  static final String TERMINPLAN_POPULATE = String.join("&",
+      "populate[DienstplanAktive][populate]=*",
+      "populate[DienstplanJugendHalbjahr1][populate]=*",
+      "populate[DienstplanJugendHalbjahr2][populate]=*",
+      "populate[FoerdervereinHalbjahr1][populate]=*",
+      "populate[FoerdervereinHalbjahr2][populate]=*",
+      "populate[Veranstaltungen]=true"
+  );
+
   public StrapiDienstplanService(
       @Value("${app.strapi.base-url}") String strapiBaseUrl,
       @Value("${app.strapi.token:}") String token
@@ -25,7 +38,7 @@ public class StrapiDienstplanService {
 
   @SuppressWarnings("unchecked")
   public List<Map<String, Object>> fetchDienstplaeneRaw() {
-    String url = baseApiUrl + "/dienstplans?populate=*";
+    String url = baseApiUrl + "/terminplans?" + TERMINPLAN_POPULATE;
 
     HttpHeaders headers = new HttpHeaders();
     headers.setAccept(List.of(MediaType.APPLICATION_JSON));
