@@ -19,6 +19,19 @@
       @changeDate="setDate"
     />
 
+    <div class="kalender-filter" role="group" aria-label="Bereiche filtern">
+      <span class="kalender-filter-label">Bereiche:</span>
+      <el-checkbox-group v-model="aktiveFilter" class="kalender-filter-group">
+        <el-checkbox-button
+          v-for="f in filterOptionen"
+          :key="f.key"
+          :value="f.key"
+        >
+          {{ f.label }}
+        </el-checkbox-button>
+      </el-checkbox-group>
+    </div>
+
     <!-- MONTH (DESKTOP/TABLET) -->
     <div v-if="view === 'month' && !isMobile" class="month-grid" role="grid" aria-label="Monatsansicht">
       <div
@@ -97,7 +110,7 @@
         </section>
 
         <div v-if="monthAgenda.length === 0" class="agenda-empty">
-          Keine Termine in diesem Monat.
+          {{ aktiveFilter.length ? "Keine Termine in diesem Monat." : "Kein Bereich ausgewählt." }}
         </div>
       </template>
     </div>
@@ -188,11 +201,13 @@
       <div class="kal-export-sub">
         Lade die Termine als <strong>.ics</strong> herunter oder abonniere den Kalender in deiner Kalender-App
         (Apple, Google, Outlook).
+        Exportiert werden nur die oben ausgewählten Bereiche<template v-if="exportBereicheLabel">: <strong>{{ exportBereicheLabel }}</strong></template>.
       </div>
     </div>
 
     <div class="kal-export-actions">
       <a
+        v-if="aktiveFilter.length"
         class="kal-btn kal-btn-primary"
         :href="icsUrlDownload"
         target="_blank"
@@ -200,8 +215,11 @@
       >
         .ics herunterladen
       </a>
+      <span v-else class="kal-btn kal-btn-primary is-disabled" aria-disabled="true">
+        .ics herunterladen
+      </span>
 
-      <button class="kal-btn kal-btn-ghost" type="button" @click="copyIcsUrl">
+      <button class="kal-btn kal-btn-ghost" type="button" :disabled="!aktiveFilter.length" @click="copyIcsUrl">
         Kalender abonnieren
       </button>
     </div>
@@ -223,6 +241,10 @@ import {
   ladeTerminplaene,
   ladeFarbschema,
   alleTermine,
+  KALENDER_FILTER,
+  filterFuerBereich,
+  ladeFilterAuswahl,
+  speichereFilterAuswahl,
 } from "@/utils/terminplan";
 
 export default {
@@ -237,6 +259,8 @@ export default {
 
       // Data
       events: [],
+      filterOptionen: KALENDER_FILTER,
+      aktiveFilter: ladeFilterAuswahl(),
       isLoading: false,
       loadError: null,
 
@@ -276,13 +300,24 @@ export default {
       // wenn du Token nutzt: aus env oder user/login ableiten
       return import.meta.env.VITE_ICS_TOKEN || "";
     },
+    /** Ausgewählte Bereiche in fester Reihenfolge, z. B. "aktive,veranstaltungen". */
+    icsBereiche() {
+      return this.filterOptionen
+        .map((f) => f.key)
+        .filter((k) => this.aktiveFilter.includes(k))
+        .join(",");
+    },
+    exportBereicheLabel() {
+      return this.filterOptionen
+        .filter((f) => this.aktiveFilter.includes(f.key))
+        .map((f) => f.label)
+        .join(", ");
+    },
     icsUrlDownload() {
-      const t = this.icsToken ? `&token=${encodeURIComponent(this.icsToken)}` : "";
-      return `${this.icsBase}?download=1${t}`;
+      return this.icsUrl({ download: "1" });
     },
     icsUrlSubscribe() {
-      const t = this.icsToken ? `?token=${encodeURIComponent(this.icsToken)}` : "";
-      return `${this.icsBase}${t}`;
+      return this.icsUrl();
     },
     month() {
       return this.currentDate.getMonth();
@@ -317,11 +352,19 @@ export default {
     },
 
     /**
+     * Nur Termine, die zu mindestens einem aktiven Bereichs-Filter gehören.
+     */
+    gefilterteEvents() {
+      const aktiv = new Set(this.aktiveFilter);
+      return (this.events || []).filter((e) => (e.filter || []).some((k) => aktiv.has(k)));
+    },
+
+    /**
      * Index events by ISO date for cheaper lookups than repeated .filter().
      */
     eventsByDate() {
       const map = Object.create(null);
-      for (const e of this.events || []) {
+      for (const e of this.gefilterteEvents) {
         if (!e || !e.date) continue;
         (map[e.date] ||= []).push(e);
       }
@@ -521,13 +564,26 @@ export default {
         }
       });
     },
+    aktiveFilter(auswahl) {
+      speichereFilterAuswahl(auswahl);
+    },
     isMobile(newVal) {
       if (newVal && this.view === "week") this.view = "month";
     },
   },
 
   methods: {
+    icsUrl(extra = {}) {
+      const params = [];
+      for (const [k, v] of Object.entries(extra)) params.push(`${k}=${encodeURIComponent(v)}`);
+      // Schlüssel sind feste ASCII-Werte – Komma bleibt für eine lesbare Abo-URL unkodiert
+      params.push(`bereiche=${this.icsBereiche}`);
+      if (this.icsToken) params.push(`token=${encodeURIComponent(this.icsToken)}`);
+      return `${this.icsBase}?${params.join("&")}`;
+    },
+
     async copyIcsUrl() {
+        if (!this.aktiveFilter.length) return;
         await navigator.clipboard.writeText(this.icsUrlSubscribe);
         alert("Abo-URL kopiert. In Kalender-App als Internetkalender hinzufügen.");
     },
@@ -592,7 +648,7 @@ export default {
           // Termine Förderverein (Halbjahre) und Veranstaltungen
           const terminplaene = await ladeTerminplaene(this._strapiClient);
           const out = [];
-          const gesehen = new Set();
+          const gesehen = new Map();
 
           for (const terminplan of terminplaene) {
             for (const raw of alleTermine(terminplan)) {
@@ -605,12 +661,20 @@ export default {
               const start = this.normalizeHHMM(raw?.Von ?? raw?.time ?? raw?.von);
               const end = this.normalizeHHMM(raw?.Bis ?? raw?.endTime ?? raw?.bis);
 
-              // Gleicher Termin in mehreren Bereichen/Jahresplänen nur einmal anzeigen
-              const key = `${dateISO}|${title.toLowerCase()}`;
-              if (gesehen.has(key)) continue;
-              gesehen.add(key);
+              const filter = [...new Set(
+                (raw?.Bereiche ?? [raw?.Bereich]).map(filterFuerBereich).filter(Boolean)
+              )];
 
-              out.push({
+              // Gleicher Termin in mehreren Bereichen/Jahresplänen nur einmal anzeigen,
+              // aber unter allen Bereichen filterbar
+              const key = `${dateISO}|${title.toLowerCase()}`;
+              const vorhanden = gesehen.get(key);
+              if (vorhanden) {
+                for (const k of filter) if (!vorhanden.filter.includes(k)) vorhanden.filter.push(k);
+                continue;
+              }
+
+              const event = {
                 id: raw?.id ?? `${dateISO}-${title}-${start || "x"}`,
                 title,
                 date: dateISO,
@@ -619,8 +683,11 @@ export default {
                 location: String(raw?.Ort ?? raw?.location ?? "").trim(),
                 description: String(raw?.Beschreibung ?? raw?.description ?? "").trim(),
                 category,
+                filter,
                 color: colorScheme[category] || "#1e88e5", // fallback
-              });
+              };
+              gesehen.set(key, event);
+              out.push(event);
             }
           }
 

@@ -133,6 +133,47 @@
   gap: 10px;
 }
 
+/* ---------- Bereichs-Filter ---------- */
+.kalender-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.kalender-filter-label {
+  font-weight: 700;
+  color: var(--kal-text-muted);
+}
+
+.kalender-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.kalender-filter-group .el-checkbox-button__inner {
+  min-height: var(--kal-hit);
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .kalender-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kalender-filter-group .el-checkbox-button {
+    flex: 1 1 auto;
+  }
+
+  .kalender-filter-group .el-checkbox-button__inner {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ---------- Month grid (desktop/tablet) ---------- */
 .month-grid {
   display: grid;
@@ -759,6 +800,13 @@
 }
 
 .kal-btn-ghost:hover { filter: brightness(0.98); }
+
+.kal-btn.is-disabled,
+.kal-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 
 .kal-export-hint {
   grid-column: 1 / -1;
