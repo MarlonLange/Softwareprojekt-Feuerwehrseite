@@ -479,129 +479,6 @@ export interface ApiDatenschutzerklaerungDatenschutzerklaerung
   };
 }
 
-export interface ApiDienstplanAktiveDienstplanAktive
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'dienstplaene_aktive';
-  info: {
-    displayName: 'Dienstplan Aktive';
-    pluralName: 'dienstplaene-aktive';
-    singularName: 'dienstplan-aktive';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Bezeichnung: Schema.Attribute.String & Schema.Attribute.Required;
-    Bürgermeister: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Mai, G.'>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Eintraege: Schema.Attribute.Component<'komponenten.termineintrag', true>;
-    Gemeindewehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Reuter-Maneck, M.'>;
-    Gueltig_bis: Schema.Attribute.Date;
-    Gueltig_von: Schema.Attribute.Date;
-    Hinweistext: Schema.Attribute.Text;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dienstplan-aktive.dienstplan-aktive'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Terminplan: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::terminplan.terminplan'
-    >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Wehrleiter: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Freitag, M.'>;
-  };
-}
-
-export interface ApiDienstplanJugendDienstplanJugend
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'dienstplaene_jugend';
-  info: {
-    displayName: 'Dienstplan Jugend';
-    pluralName: 'dienstplaene-jugend';
-    singularName: 'dienstplan-jugend';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Bezeichnung: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Eintraege: Schema.Attribute.Component<'komponenten.termineintrag', true>;
-    Gueltig_bis: Schema.Attribute.Date;
-    Gueltig_von: Schema.Attribute.Date;
-    Hinweistext: Schema.Attribute.Text;
-    Jugendwart: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Lehmann, T.'>;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::dienstplan-jugend.dienstplan-jugend'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Terminplan: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::terminplan.terminplan'
-    >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Wehrleiter: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Freitag, M.'>;
-  };
-}
-
-export interface ApiFoerdervereinFoerderverein
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'foerdervereine';
-  info: {
-    displayName: 'F\u00F6rderverein';
-    pluralName: 'foerdervereine';
-    singularName: 'foerderverein';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Bezeichnung: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Eintraege: Schema.Attribute.Component<'komponenten.termineintrag', true>;
-    Gueltig_bis: Schema.Attribute.Date;
-    Gueltig_von: Schema.Attribute.Date;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::foerderverein.foerderverein'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Terminplan: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::terminplan.terminplan'
-    >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
 export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
   collectionName: 'histories';
   info: {
@@ -1020,42 +897,6 @@ export interface ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr
     Textabschnitt: Schema.Attribute.Component<
       'komponenten.textabschnitt',
       true
-    >;
-    updatedAt: Schema.Attribute.DateTime;
-    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-  };
-}
-
-export interface ApiVeranstaltungVeranstaltung
-  extends Struct.CollectionTypeSchema {
-  collectionName: 'veranstaltungen';
-  info: {
-    displayName: 'Veranstaltung';
-    pluralName: 'veranstaltungen';
-    singularName: 'veranstaltung';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    Bezeichnung: Schema.Attribute.String & Schema.Attribute.Required;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    Eintraege: Schema.Attribute.Component<'komponenten.termineintrag', true>;
-    Gueltig_bis: Schema.Attribute.Date;
-    Gueltig_von: Schema.Attribute.Date;
-    locale: Schema.Attribute.String & Schema.Attribute.Private;
-    localizations: Schema.Attribute.Relation<
-      'oneToMany',
-      'api::veranstaltung.veranstaltung'
-    > &
-      Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Terminplan: Schema.Attribute.Relation<
-      'manyToOne',
-      'api::terminplan.terminplan'
     >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1575,9 +1416,6 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
-      'api::dienstplan-aktive.dienstplan-aktive': ApiDienstplanAktiveDienstplanAktive;
-      'api::dienstplan-jugend.dienstplan-jugend': ApiDienstplanJugendDienstplanJugend;
-      'api::foerderverein.foerderverein': ApiFoerdervereinFoerderverein;
       'api::historie.historie': ApiHistorieHistorie;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;
@@ -1589,7 +1427,6 @@ declare module '@strapi/strapi' {
       'api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung': ApiUeberUnsEinsatzabteilungUeberUnsEinsatzabteilung;
       'api::ueber-uns-foerderverein.ueber-uns-foerderverein': ApiUeberUnsFoerdervereinUeberUnsFoerderverein;
       'api::ueber-uns-jugendfeuerwehr.ueber-uns-jugendfeuerwehr': ApiUeberUnsJugendfeuerwehrUeberUnsJugendfeuerwehr;
-      'api::veranstaltung.veranstaltung': ApiVeranstaltungVeranstaltung;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
