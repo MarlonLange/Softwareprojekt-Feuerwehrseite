@@ -1,6 +1,7 @@
 package com.example.feuerwehrseite_belgershain.service;
 
 import com.example.feuerwehrseite_belgershain.model.CalendarEvent;
+import com.example.feuerwehrseite_belgershain.model.KalenderBereich;
 import com.example.feuerwehrseite_belgershain.util.IcsBuilder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -22,25 +23,22 @@ public class CalendarExportService {
     this.zone = ZoneId.of(tz);
   }
 
-  /** Bereiche eines Terminplans, die eine Komponente mit Termineintrag-Liste sind. */
-  static final List<String> BEREICHE_MIT_KOPFDATEN = List.of(
-      "DienstplanAktive",
-      "DienstplanJugendHalbjahr1",
-      "DienstplanJugendHalbjahr2",
-      "FoerdervereinHalbjahr1",
-      "FoerdervereinHalbjahr2"
-  );
-
-  /** Bereich, der direkt eine Termineintrag-Liste ist. */
+  /** Feld, das direkt eine Termineintrag-Liste ist (alle anderen sind Komponenten mit Termineintrag-Liste). */
   static final String VERANSTALTUNGEN = "Veranstaltungen";
 
+  /** ICS mit allen Bereichen. */
   public byte[] buildIcs() {
+    return buildIcs(EnumSet.allOf(KalenderBereich.class));
+  }
+
+  /** ICS nur mit den Terminen der ausgewählten Bereiche. */
+  public byte[] buildIcs(Set<KalenderBereich> bereiche) {
     List<Map<String, Object>> terminplaene = strapi.fetchDienstplaeneRaw();
     List<CalendarEvent> events = new ArrayList<>();
     Set<String> gesehen = new HashSet<>();
 
     for (Map<String, Object> terminplan : terminplaene) {
-      for (Map<String, Object> raw : collectEntries(unwrap(terminplan))) {
+      for (Map<String, Object> raw : collectEntries(unwrap(terminplan), bereiche)) {
 
         String dateISO = normalizeISODate(raw.get("Datum"));
         if (dateISO == null) dateISO = normalizeISODate(raw.get("date"));
@@ -77,23 +75,31 @@ public class CalendarExportService {
   }
 
   /**
-   * Sammelt die Termineinträge aller Bereiche eines Terminplans:
+   * Sammelt die Termineinträge der ausgewählten Bereiche eines Terminplans:
    * Dienstplan Aktive, Dienstplan Jugend (Halbjahre), Termine Förderverein (Halbjahre) und Veranstaltungen.
    */
-  static List<Map<String, Object>> collectEntries(Map<String, Object> terminplan) {
+  static List<Map<String, Object>> collectEntries(Map<String, Object> terminplan, Set<KalenderBereich> bereiche) {
     List<Map<String, Object>> out = new ArrayList<>();
-    if (terminplan == null) return out;
+    if (terminplan == null || bereiche == null) return out;
 
-    for (String bereich : BEREICHE_MIT_KOPFDATEN) {
-      Object komponente = terminplan.get(bereich);
-      if (komponente instanceof Map<?, ?>) {
-        Map<String, Object> kopf = unwrap(castMap(komponente));
-        for (Map<String, Object> e : extractArray(kopf.get("Termineintrag"))) out.add(unwrap(e));
+    // Feste Reihenfolge (Aktive, Jugend, Förderverein, Veranstaltungen) unabhängig von der Eingabe
+    for (KalenderBereich bereich : KalenderBereich.values()) {
+      if (!bereiche.contains(bereich)) continue;
+      for (String feld : bereich.felder()) {
+        Object wert = terminplan.get(feld);
+        List<Map<String, Object>> eintraege = VERANSTALTUNGEN.equals(feld)
+            ? extractArray(wert)
+            : (wert instanceof Map<?, ?> ? extractArray(unwrap(castMap(wert)).get("Termineintrag")) : List.of());
+        for (Map<String, Object> e : eintraege) out.add(unwrap(e));
       }
     }
-    for (Map<String, Object> e : extractArray(terminplan.get(VERANSTALTUNGEN))) out.add(unwrap(e));
 
     return out;
+  }
+
+  /** Termineinträge aller Bereiche eines Terminplans. */
+  static List<Map<String, Object>> collectEntries(Map<String, Object> terminplan) {
+    return collectEntries(terminplan, EnumSet.allOf(KalenderBereich.class));
   }
 
   /** Entpackt ggf. "attributes" (Strapi v4-Format). */

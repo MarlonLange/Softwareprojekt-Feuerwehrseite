@@ -1,11 +1,13 @@
 package com.example.feuerwehrseite_belgershain.service;
 
+import com.example.feuerwehrseite_belgershain.model.KalenderBereich;
 import org.junit.jupiter.api.Test;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -85,6 +87,53 @@ class CalendarExportServiceTest {
     String ics = buildIcs(List.of(terminplan()));
 
     assertThat(anzahl(ics, "SUMMARY:Martinsumzug")).isEqualTo(1);
+  }
+
+  private static String buildIcs(List<Map<String, Object>> terminplaene, Set<KalenderBereich> bereiche) {
+    StrapiDienstplanService strapi = mock(StrapiDienstplanService.class);
+    when(strapi.fetchDienstplaeneRaw()).thenReturn(terminplaene);
+    return new String(new CalendarExportService(strapi, "Europe/Berlin").buildIcs(bereiche), StandardCharsets.UTF_8);
+  }
+
+  @Test
+  void exportiertNurAusgewaehlteBereiche() {
+    String ics = buildIcs(List.of(terminplan()), EnumSet.of(KalenderBereich.AKTIVE, KalenderBereich.VERANSTALTUNGEN));
+
+    assertThat(ics).contains("SUMMARY:Eisrettung / Knotenkunde");
+    assertThat(ics).contains("SUMMARY:Martinsumzug");
+    assertThat(ics).doesNotContain("SUMMARY:Einkleidung / FwDV 3 Wasserabgabe (Wasserspiele)");
+    assertThat(ics).doesNotContain("SUMMARY:Vereinstreffen");
+    assertThat(anzahl(ics, "BEGIN:VEVENT")).isEqualTo(2);
+  }
+
+  @Test
+  void terminAusMehrerenBereichenErscheintAuchMitNurEinemDavon() {
+    String ics = buildIcs(List.of(terminplan()), EnumSet.of(KalenderBereich.VERANSTALTUNGEN));
+
+    assertThat(anzahl(ics, "SUMMARY:Martinsumzug")).isEqualTo(1);
+    assertThat(anzahl(ics, "BEGIN:VEVENT")).isEqualTo(1);
+  }
+
+  @Test
+  void jugendUmfasstBeideHalbjahre() {
+    Map<String, Object> tp = terminplan();
+    tp.put("DienstplanJugendHalbjahr1", bereich(eintrag(6, "2026-02-06", "Erste Hilfe", "16:00:00.000", "18:00:00.000")));
+
+    String ics = buildIcs(List.of(tp), EnumSet.of(KalenderBereich.JUGEND));
+
+    assertThat(ics).contains("SUMMARY:Erste Hilfe");
+    assertThat(ics).contains("SUMMARY:Einkleidung / FwDV 3 Wasserabgabe (Wasserspiele)");
+    assertThat(ics).contains("SUMMARY:Martinsumzug");
+    assertThat(anzahl(ics, "BEGIN:VEVENT")).isEqualTo(3);
+  }
+
+  @Test
+  void parstBereicheAusUrlParameter() {
+    assertThat(KalenderBereich.parse(List.of("aktive,Veranstaltungen", " foerderverein ")))
+        .containsExactlyInAnyOrder(KalenderBereich.AKTIVE, KalenderBereich.VERANSTALTUNGEN, KalenderBereich.FOERDERVEREIN);
+    assertThat(KalenderBereich.parse(List.of(""))).isEmpty();
+    assertThatThrownBy(() -> KalenderBereich.parse(List.of("aktive,unbekannt")))
+        .isInstanceOf(IllegalArgumentException.class);
   }
 
   @Test

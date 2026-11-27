@@ -14,6 +14,52 @@ export const BEREICHE_MIT_KOPFDATEN = [
 ];
 
 /**
+ * Filter im Kalender: fasst die Bereiche eines Terminplans zu den
+ * auswählbaren Gruppen zusammen (Halbjahre gehören zur selben Gruppe).
+ */
+export const KALENDER_FILTER = [
+    { key: "aktive", label: "Aktive", bereiche: ["DienstplanAktive"] },
+    { key: "jugend", label: "Jugend", bereiche: ["DienstplanJugendHalbjahr1", "DienstplanJugendHalbjahr2"] },
+    { key: "foerderverein", label: "Förderverein", bereiche: ["FoerdervereinHalbjahr1", "FoerdervereinHalbjahr2"] },
+    { key: "veranstaltungen", label: "Veranstaltungen", bereiche: ["Veranstaltungen"] },
+];
+
+/** Standardmäßig im Kalender sichtbare Filter. */
+export const KALENDER_FILTER_STANDARD = ["aktive", "veranstaltungen"];
+
+const FILTER_STORAGE_KEY = "kalender.bereichsfilter";
+
+/**
+ * Gespeicherte Filterauswahl aus dem localStorage. Unbekannte Keys werden
+ * verworfen; fehlt eine gültige Auswahl, gilt der Standard.
+ */
+export function ladeFilterAuswahl() {
+    try {
+        const gespeichert = JSON.parse(localStorage.getItem(FILTER_STORAGE_KEY));
+        if (Array.isArray(gespeichert)) {
+            const gueltig = gespeichert.filter((k) => KALENDER_FILTER.some((f) => f.key === k));
+            if (gueltig.length) return gueltig;
+        }
+    } catch {
+        // localStorage nicht verfügbar oder Inhalt ungültig
+    }
+    return [...KALENDER_FILTER_STANDARD];
+}
+
+export function speichereFilterAuswahl(auswahl) {
+    try {
+        localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(auswahl));
+    } catch {
+        // z. B. privater Modus ohne Speicher – Auswahl gilt dann nur für die Sitzung
+    }
+}
+
+/** Bereich (z. B. "FoerdervereinHalbjahr2") → Filter-Key (z. B. "foerderverein"). */
+export function filterFuerBereich(bereich) {
+    return KALENDER_FILTER.find((f) => f.bereiche.includes(bereich))?.key ?? null;
+}
+
+/**
  * `populate: "*"` lädt nur eine Ebene – die Termineinträge innerhalb der
  * Bereichs-Komponenten müssen explizit mitgeladen werden.
  */
@@ -79,17 +125,23 @@ function dedupeSchluessel(eintrag) {
 /**
  * Alle Termineinträge eines Terminplans aus allen Bereichen.
  * Termine mit gleichem Datum und Thema (z. B. Martinsumzug bei Jugend und
- * Veranstaltungen) werden nur einmal geliefert.
+ * Veranstaltungen) werden nur einmal geliefert. `Bereich` ist der erste
+ * Bereich, `Bereiche` enthält alle Bereiche, in denen der Termin vorkommt.
  */
 export function alleTermine(terminplan) {
-    const gesehen = new Set();
+    const gesehen = new Map();
     const out = [];
     for (const bereich of [...BEREICHE_MIT_KOPFDATEN, "Veranstaltungen"]) {
         for (const eintrag of termineAusBereich(terminplan, bereich)) {
             const key = dedupeSchluessel(eintrag);
-            if (gesehen.has(key)) continue;
-            gesehen.add(key);
-            out.push({ ...eintrag, Bereich: bereich });
+            const vorhanden = gesehen.get(key);
+            if (vorhanden) {
+                if (!vorhanden.Bereiche.includes(bereich)) vorhanden.Bereiche.push(bereich);
+                continue;
+            }
+            const neu = { ...eintrag, Bereich: bereich, Bereiche: [bereich] };
+            gesehen.set(key, neu);
+            out.push(neu);
         }
     }
     return out;
