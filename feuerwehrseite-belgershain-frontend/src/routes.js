@@ -13,6 +13,7 @@ import ueberUnsfoe from './components/ueberUns/foerderverein.vue'
 import historie from './components/historie.vue';
 import projektübersicht from './components/foerderverein/projektübersicht.vue'
 import projekt from './components/foerderverein/projekt.vue'
+import veranstaltungen_foerderverein from './components/foerderverein/veranstaltungen.vue'
 
 export default [
   { path: '/', component: start},
@@ -26,6 +27,7 @@ export default [
   { path: '/foerderverein/satzung', component: satzung_foerderverein},
   { path: '/foerderverein/aktuelle-projekte', component: projektübersicht},
   { path: '/foerderverein/projekt/:slug', component: projekt },
+  { path: '/foerderverein/veranstaltungen', component: veranstaltungen_foerderverein },
   { path: '/ueberUns/einsatzabteilung', component: ueberUnsein },
   { path: '/ueberUns/jugendfeuerwehr', component: ueberUnsjug },
   { path: '/ueberUns/foerderverein', component: ueberUnsfoe },

@@ -1,0 +1,26 @@
+{
+  "kind": "singleType",
+  "collectionName": "foerderverein_veranstaltungen",
+  "info": {
+    "singularName": "foerderverein-veranstaltung",
+    "pluralName": "foerderverein-veranstaltungen",
+    "displayName": "Foerderverein_Veranstaltungen",
+    "description": "Seite \"Veranstaltungen\" des Fördervereins"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Seitentitel": {
+      "type": "component",
+      "component": "komponenten.titel-mit-text",
+      "repeatable": false
+    },
+    "Veranstaltungen": {
+      "type": "component",
+      "component": "komponenten.veranstaltung",
+      "repeatable": true
+    }
+  }
+}

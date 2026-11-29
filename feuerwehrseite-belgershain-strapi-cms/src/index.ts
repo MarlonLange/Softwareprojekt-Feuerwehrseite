@@ -240,6 +240,15 @@ export default {
         }],
     });
 
+    await single_type_fixture_laden('api::foerderverein-veranstaltung.foerderverein-veranstaltung', {
+        Seitentitel:
+        {
+          Titel: 'Veranstaltungen des Fördervereins',
+          Text: 'Hier findet ihr die kommenden Veranstaltungen des Fördervereins der FFW Belgershain.',
+        },
+        Veranstaltungen: [],
+    });
+
     await single_type_fixture_laden("api::historie.historie", {
       Titel: "Die Geschichte der Freiwilligen Feuerwehr Belgershain",
 
