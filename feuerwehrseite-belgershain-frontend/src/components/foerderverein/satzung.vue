@@ -85,6 +85,7 @@ async function load() {
         Textabschnitt: true,
         SatzungPDF: true,
         MitgliedsantragPDF: true,
+        WeitereDokumente: { populate: ["Datei"] },
       },
     })
 
@@ -97,6 +98,32 @@ async function load() {
   } finally {
     loading.value = false
   }
+}
+
+// Weitere Dokumente (wiederholbare Komponente "WeitereDokumente" im Single-Type "satzung")
+const dokumenteListe = computed(() =>
+  (Array.isArray(data.value?.WeitereDokumente) ? data.value.WeitereDokumente : [])
+    .map((d, i) => {
+      const a = d?.attributes ?? d ?? {}
+      const file = normalizeFile(a.Datei)
+      return {
+        id: d?.id ?? i,
+        titel: a.Titel,
+        beschreibung: a.Beschreibung,
+        datum: a.Datum,
+        url: toAbsoluteUrl(file?.url),
+        endung: (file?.name?.split(".").pop() || "").toUpperCase(),
+      }
+    })
+    .filter((d) => d.url)
+    .sort((a, b) => (b.datum || "").localeCompare(a.datum || ""))
+)
+
+function formatDatum(datum) {
+  if (!datum) return ""
+  const d = new Date(datum)
+  if (Number.isNaN(d.getTime())) return ""
+  return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" })
 }
 
 const hasTextabschnitte = computed(() => {
@@ -222,6 +249,32 @@ onMounted(load)
           <p v-if="t.Text" style="white-space: pre-line;">{{ t.Text }}</p>
         </div>
       </div>
+
+      <!-- Weitere Dokumente -->
+      <section class="card documents">
+        <div class="card-head">
+          <h2>Weitere Dokumente</h2>
+        </div>
+
+        <p v-if="!dokumenteListe.length" class="micro">Aktuell sind keine weiteren Dokumente verfügbar.</p>
+
+        <ul v-else class="doc-list">
+          <li v-for="d in dokumenteListe" :key="d.id" class="doc-item">
+            <div class="doc-info">
+              <span class="doc-title">{{ d.titel }}</span>
+              <span v-if="d.datum || d.endung" class="doc-meta">
+                <template v-if="d.datum">Stand: {{ formatDatum(d.datum) }}</template>
+                <template v-if="d.datum && d.endung"> · </template>
+                <template v-if="d.endung">{{ d.endung }}</template>
+              </span>
+              <p v-if="d.beschreibung" class="doc-desc">{{ d.beschreibung }}</p>
+            </div>
+            <a class="btn primary" :href="d.url" target="_blank" rel="noopener noreferrer">
+              Öffnen / herunterladen
+            </a>
+          </li>
+        </ul>
+      </section>
     </template>
   </div>
 </template>
@@ -482,6 +535,68 @@ onMounted(load)
 .legal-card h3 {
   margin: 0 0 8px;
   font-size: 1.05rem;
+}
+
+/* Weitere Dokumente */
+.documents {
+  margin-top: 14px;
+}
+
+.doc-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.doc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.doc-item:first-child {
+  border-top: 0;
+}
+
+.doc-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.doc-title {
+  font-weight: 650;
+}
+
+.doc-meta {
+  font-size: 0.88rem;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.doc-desc {
+  margin: 4px 0 0;
+  color: rgba(0, 0, 0, 0.65);
+  white-space: pre-line;
+}
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .doc-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  a.btn {
+    text-align: center;
+  }
 }
 
 code {

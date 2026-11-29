@@ -64,6 +64,21 @@ export interface KomponentenDienstplanJugend extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenDokument extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_dokumente';
+  info: {
+    description: 'Ein herunterladbares Dokument mit Titel, Beschreibung und Datum';
+    displayName: 'Dokument';
+  };
+  attributes: {
+    Beschreibung: Schema.Attribute.Text;
+    Datei: Schema.Attribute.Media<'files' | 'images'> &
+      Schema.Attribute.Required;
+    Datum: Schema.Attribute.Date;
+    Titel: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface KomponentenFarbschema extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_farbschemas';
   info: {
@@ -258,6 +273,7 @@ declare module '@strapi/strapi' {
     export interface ComponentSchemas {
       'komponenten.dienstplan-aktive': KomponentenDienstplanAktive;
       'komponenten.dienstplan-jugend': KomponentenDienstplanJugend;
+      'komponenten.dokument': KomponentenDokument;
       'komponenten.farbschema': KomponentenFarbschema;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;

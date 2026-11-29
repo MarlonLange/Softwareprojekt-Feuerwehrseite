@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_komponenten_dokumente",
+  "info": {
+    "displayName": "Dokument",
+    "description": "Ein herunterladbares Dokument mit Titel, Beschreibung und Datum"
+  },
+  "options": {},
+  "attributes": {
+    "Titel": {
+      "type": "string",
+      "required": true
+    },
+    "Beschreibung": {
+      "type": "text"
+    },
+    "Datei": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
+    },
+    "Datum": {
+      "type": "date"
+    }
+  },
+  "config": {}
+}

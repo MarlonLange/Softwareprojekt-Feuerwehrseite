@@ -117,7 +117,7 @@ function onDrawerClosed() {
 
           <el-sub-menu index="3">
             <template #title>Förderverein</template>
-            <el-menu-item index="/foerderverein/satzung">Satzung und Mitgliedsantrag</el-menu-item>
+            <el-menu-item index="/foerderverein/satzung">Satzung und Dokumente</el-menu-item>
             <el-menu-item index="/foerderverein/aktuelle-projekte">Aktuelle Projekte</el-menu-item>
             <el-menu-item index="3-3" disabled>Veranstaltungen</el-menu-item>
             <el-menu-item index="/ueberUns/foerderverein">Über uns</el-menu-item> 
@@ -200,7 +200,7 @@ function onDrawerClosed() {
 
               <el-collapse-item title="Förderverein" name="foerder">
                 <router-link to="/foerderverein/satzung" class="drawer-link" @click="closeMobileNav">
-                  Satzung und Mitgliedsantrag
+                  Satzung und Dokumente
                 </router-link>
                 <router-link to="/foerderverein/aktuelle-projekte" class="drawer-link" @click="closeMobileNav">
                   Aktuelle Projekte

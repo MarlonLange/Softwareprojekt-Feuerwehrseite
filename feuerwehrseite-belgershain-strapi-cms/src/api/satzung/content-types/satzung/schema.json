@@ -34,6 +34,11 @@
       "allowedTypes": [
         "files"
       ]
+    },
+    "WeitereDokumente": {
+      "type": "component",
+      "component": "komponenten.dokument",
+      "repeatable": true
     }
   }
 }

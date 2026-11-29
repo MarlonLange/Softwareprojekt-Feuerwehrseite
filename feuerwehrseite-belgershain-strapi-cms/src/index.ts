@@ -162,7 +162,7 @@ export default {
     await single_type_fixture_laden('api::satzung.satzung', {
       Seitentitel: 
         {
-          Titel: 'Satzung und Mitgliedsantrag',
+          Titel: 'Satzung und Dokumente',
         },
       Textabschnitt: {},
     });
