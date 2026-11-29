@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_komponenten_veranstaltungen",
+  "info": {
+    "displayName": "Veranstaltung",
+    "description": "Eine Veranstaltung mit Termin, Bild und Beschreibung"
+  },
+  "options": {},
+  "attributes": {
+    "Termin": {
+      "type": "component",
+      "component": "komponenten.termineintrag",
+      "repeatable": false,
+      "required": true
+    },
+    "Bild": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "Beschreibung": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

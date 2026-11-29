@@ -268,6 +268,20 @@ export interface KomponentenTitelMitText extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenVeranstaltung extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_veranstaltungen';
+  info: {
+    description: 'Eine Veranstaltung mit Termin, Bild und Beschreibung';
+    displayName: 'Veranstaltung';
+  };
+  attributes: {
+    Beschreibung: Schema.Attribute.Text;
+    Bild: Schema.Attribute.Media<'images'>;
+    Termin: Schema.Attribute.Component<'komponenten.termineintrag', false> &
+      Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -286,6 +300,7 @@ declare module '@strapi/strapi' {
       'komponenten.termineintrag': KomponentenTermineintrag;
       'komponenten.textabschnitt': KomponentenTextabschnitt;
       'komponenten.titel-mit-text': KomponentenTitelMitText;
+      'komponenten.veranstaltung': KomponentenVeranstaltung;
     }
   }
 }
