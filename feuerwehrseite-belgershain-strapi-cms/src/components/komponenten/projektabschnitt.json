@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_komponenten_projektabschnitte",
+  "info": {
+    "displayName": "Projektabschnitt",
+    "description": "Abschnitt bzw. Zwischenstand innerhalb eines Projekts"
+  },
+  "options": {},
+  "attributes": {
+    "Titel": {
+      "type": "string",
+      "required": true
+    },
+    "Datum": {
+      "type": "date"
+    },
+    "Status": {
+      "type": "enumeration",
+      "enum": [
+        "Geplant",
+        "Aktiv",
+        "Abgeschlossen"
+      ]
+    },
+    "Text": {
+      "type": "text"
+    },
+    "Bilder": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  },
+  "config": {}
+}

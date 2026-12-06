@@ -1,0 +1,69 @@
+/* projekte.css – gemeinsame Styles für "Unsere Projekte" */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-aktiv {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-geplant {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.status-abgeschlossen {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.projekt-zeitraum {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.spenden-button,
+.spenden-button:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.65rem 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.spenden-button:hover {
+  background: #8f0000;
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.spenden-button:focus-visible {
+  outline: 3px solid rgba(176, 0, 0, 0.35);
+  outline-offset: 2px;
+}

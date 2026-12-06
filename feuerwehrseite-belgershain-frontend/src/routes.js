@@ -25,8 +25,11 @@ export default [
   { path: '/datenschutzerklaerung', component: datenschutzerklaerung },
   { path: '/kalenderbereich/kalender', component: kalender },
   { path: '/foerderverein/satzung', component: satzung_foerderverein},
-  { path: '/foerderverein/aktuelle-projekte', component: projektübersicht},
-  { path: '/foerderverein/projekt/:slug', component: projekt },
+  { path: '/foerderverein/unsere-projekte', component: projektübersicht },
+  { path: '/foerderverein/unsere-projekte/:slug', component: projekt },
+  // Alte Adressen weiterhin erreichbar halten
+  { path: '/foerderverein/aktuelle-projekte', redirect: '/foerderverein/unsere-projekte' },
+  { path: '/foerderverein/projekt/:slug', redirect: (to) => `/foerderverein/unsere-projekte/${to.params.slug}` },
   { path: '/foerderverein/veranstaltungen', component: veranstaltungen_foerderverein },
   { path: '/ueberUns/einsatzabteilung', component: ueberUnsein },
   { path: '/ueberUns/jugendfeuerwehr', component: ueberUnsjug },
