@@ -715,6 +715,7 @@ export interface ApiKontaktKontakt extends Struct.SingleTypeSchema {
 export interface ApiProjektProjekt extends Struct.CollectionTypeSchema {
   collectionName: 'projekts';
   info: {
+    description: 'Projekte des F\u00F6rdervereins (Seite "Unsere Projekte")';
     displayName: 'Projekt';
     pluralName: 'projekts';
     singularName: 'projekt';
@@ -723,28 +724,33 @@ export interface ApiProjektProjekt extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    Artikel: Schema.Attribute.RichText &
-      Schema.Attribute.DefaultTo<'<p>Hier den Projektartikel eintragen.</p>'>;
-    Bild: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    Abschlussdatum: Schema.Attribute.Date;
+    Abschnitte: Schema.Attribute.Component<
+      'komponenten.projektabschnitt',
+      true
+    >;
+    Bild: Schema.Attribute.Media<'images'>;
+    Bilder: Schema.Attribute.Media<'images', true>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    Kurzbeschreibung: Schema.Attribute.Text &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Kurzbeschreibung des Projekts'>;
+    Kurzbeschreibung: Schema.Attribute.Text & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::projekt.projekt'
     > &
       Schema.Attribute.Private;
-    publishedAt: Schema.Attribute.DateTime;
-    Slug: Schema.Attribute.String &
+    Projektstatus: Schema.Attribute.Enumeration<
+      ['Geplant', 'Aktiv', 'Abgeschlossen']
+    > &
       Schema.Attribute.Required &
-      Schema.Attribute.Unique &
-      Schema.Attribute.DefaultTo<'projekt'>;
-    Startdatum: Schema.Attribute.Date;
-    Status: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Aktiv'>;
+      Schema.Attribute.DefaultTo<'Aktiv'>;
+    Projektziel: Schema.Attribute.Text & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    Slug: Schema.Attribute.UID<'Titel'> & Schema.Attribute.Required;
+    Spendenlink: Schema.Attribute.String;
+    Startdatum: Schema.Attribute.Date & Schema.Attribute.Required;
     Titel: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;

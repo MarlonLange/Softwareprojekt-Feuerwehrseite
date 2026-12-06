@@ -123,6 +123,21 @@ export interface KomponentenNurTextabschnitte extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenProjektabschnitt extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_projektabschnitte';
+  info: {
+    description: 'Abschnitt bzw. Zwischenstand innerhalb eines Projekts';
+    displayName: 'Projektabschnitt';
+  };
+  attributes: {
+    Bilder: Schema.Attribute.Media<'images', true>;
+    Datum: Schema.Attribute.Date;
+    Status: Schema.Attribute.Enumeration<['Geplant', 'Aktiv', 'Abgeschlossen']>;
+    Text: Schema.Attribute.Text;
+    Titel: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface KomponentenSharedSpecRow extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_shared_spec_rows';
   info: {
@@ -292,6 +307,7 @@ declare module '@strapi/strapi' {
       'komponenten.farbschema': KomponentenFarbschema;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;
+      'komponenten.projektabschnitt': KomponentenProjektabschnitt;
       'komponenten.shared-spec-row': KomponentenSharedSpecRow;
       'komponenten.shared-spec-table': KomponentenSharedSpecTable;
       'komponenten.shared-sponsor': KomponentenSharedSponsor;

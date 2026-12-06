@@ -176,9 +176,23 @@ export default {
     await collection_fixture_laden('api::projekt.projekt', {
       Titel: 'Neues Gerätehaus für den Förderverein',
       Kurzbeschreibung: 'Ein aktuelles Projekt zur Unterstützung der Feuerwehr Belgershain mit modernem Equipment und einem neuen sozialen Treffpunkt.',
-      Status: 'Aktiv',
+      Projektstatus: 'Aktiv',
       Slug: 'neues-geraetehaus-fuer-den-foerderverein',
-      Artikel: '<h2>Projektziel</h2><p>Mit diesem Projekt möchten wir die Ausstattung der Feuerwehr und den sozialen Austausch in der Gemeinschaft stärken.</p><p>Die Umsetzung erfolgt in enger Zusammenarbeit mit der Gemeinde und dem Förderverein.</p>',
+      Startdatum: '2026-01-01',
+      Projektziel: 'Mit diesem Projekt möchten wir die Ausstattung der Feuerwehr und den sozialen Austausch in der Gemeinschaft stärken.\n\nDie Umsetzung erfolgt in enger Zusammenarbeit mit der Gemeinde und dem Förderverein.',
+      Abschnitte: [
+        {
+          Titel: 'Planung',
+          Datum: '2026-01-01',
+          Status: 'Abgeschlossen',
+          Text: 'Bedarf ermittelt und erste Angebote eingeholt.\n\n(Beispieltext – bitte im CMS ersetzen.)',
+        },
+        {
+          Titel: 'Umsetzung',
+          Status: 'Aktiv',
+          Text: 'Hier kann der aktuelle Stand des Projekts beschrieben werden.',
+        },
+      ],
     });
 
     await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {

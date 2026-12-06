@@ -4,7 +4,8 @@
   "info": {
     "singularName": "projekt",
     "pluralName": "projekts",
-    "displayName": "Projekt"
+    "displayName": "Projekt",
+    "description": "Projekte des Fördervereins (Seite \"Unsere Projekte\")"
   },
   "options": {
     "draftAndPublish": true
@@ -17,36 +18,57 @@
       "unique": true
     },
     "Slug": {
-      "type": "string",
-      "required": true,
-      "unique": true,
-      "default": "projekt"
+      "type": "uid",
+      "targetField": "Titel",
+      "required": true
+    },
+    "Projektstatus": {
+      "type": "enumeration",
+      "enum": [
+        "Geplant",
+        "Aktiv",
+        "Abgeschlossen"
+      ],
+      "default": "Aktiv",
+      "required": true
+    },
+    "Startdatum": {
+      "type": "date",
+      "required": true
+    },
+    "Abschlussdatum": {
+      "type": "date"
     },
     "Kurzbeschreibung": {
       "type": "text",
-      "required": true,
-      "default": "Kurzbeschreibung des Projekts"
+      "required": true
+    },
+    "Projektziel": {
+      "type": "text",
+      "required": true
     },
     "Bild": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
-        "images",
-        "files",
-        "videos",
-        "audios"
+        "images"
       ]
     },
-    "Artikel": {
-      "type": "richtext",
-      "default": "<p>Hier den Projektartikel eintragen.</p>"
+    "Bilder": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images"
+      ]
     },
-    "Status": {
+    "Spendenlink": {
       "type": "string",
-      "default": "Aktiv"
+      "regex": "^https?://\\S+$"
     },
-    "Startdatum": {
-      "type": "date"
+    "Abschnitte": {
+      "type": "component",
+      "component": "komponenten.projektabschnitt",
+      "repeatable": true
     }
   }
 }
