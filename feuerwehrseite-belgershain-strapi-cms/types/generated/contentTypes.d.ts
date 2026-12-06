@@ -516,6 +516,43 @@ export interface ApiDatenschutzerklaerungDatenschutzerklaerung
   };
 }
 
+export interface ApiFoerdervereinVeranstaltungFoerdervereinVeranstaltung
+  extends Struct.SingleTypeSchema {
+  collectionName: 'foerderverein_veranstaltungen';
+  info: {
+    description: 'Seite "Veranstaltungen" des F\u00F6rdervereins';
+    displayName: 'Foerderverein_Veranstaltungen';
+    pluralName: 'foerderverein-veranstaltungen';
+    singularName: 'foerderverein-veranstaltung';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::foerderverein-veranstaltung.foerderverein-veranstaltung'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Seitentitel: Schema.Attribute.Component<
+      'komponenten.titel-mit-text',
+      false
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Veranstaltungen: Schema.Attribute.Component<
+      'komponenten.veranstaltung',
+      true
+    >;
+  };
+}
+
 export interface ApiHistorieHistorie extends Struct.SingleTypeSchema {
   collectionName: 'histories';
   info: {
@@ -1478,6 +1515,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
+      'api::foerderverein-veranstaltung.foerderverein-veranstaltung': ApiFoerdervereinVeranstaltungFoerdervereinVeranstaltung;
       'api::historie.historie': ApiHistorieHistorie;
       'api::homepage.homepage': ApiHomepageHomepage;
       'api::impressum.impressum': ApiImpressumImpressum;

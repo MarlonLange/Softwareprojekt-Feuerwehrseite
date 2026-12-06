@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_komponenten_veranstaltungen",
+  "info": {
+    "displayName": "Veranstaltung",
+    "description": "Verweis auf eine Veranstaltung aus einem Terminplan, ergänzt um Bild und Beschreibung"
+  },
+  "options": {},
+  "attributes": {
+    "Termin": {
+      "type": "customField",
+      "customField": "global::veranstaltung-auswahl",
+      "required": true
+    },
+    "Bild": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "Beschreibung": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}
