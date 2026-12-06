@@ -271,14 +271,15 @@ export interface KomponentenTitelMitText extends Struct.ComponentSchema {
 export interface KomponentenVeranstaltung extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_veranstaltungen';
   info: {
-    description: 'Eine Veranstaltung mit Termin, Bild und Beschreibung';
+    description: 'Verweis auf eine Veranstaltung aus einem Terminplan, erg\u00E4nzt um Bild und Beschreibung';
     displayName: 'Veranstaltung';
   };
   attributes: {
     Beschreibung: Schema.Attribute.Text;
     Bild: Schema.Attribute.Media<'images'>;
-    Termin: Schema.Attribute.Component<'komponenten.termineintrag', false> &
-      Schema.Attribute.Required;
+    Termin: Schema.Attribute.JSON &
+      Schema.Attribute.Required &
+      Schema.Attribute.CustomField<'global::veranstaltung-auswahl'>;
   };
 }
 

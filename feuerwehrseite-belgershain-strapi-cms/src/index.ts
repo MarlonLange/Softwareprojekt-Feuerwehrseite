@@ -66,7 +66,13 @@ export default {
    * This gives you an opportunity to extend code.
    */
   
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    // Auswahl einer Veranstaltung aus einem Terminplan (Admin-UI: src/admin/components/VeranstaltungAuswahl.tsx)
+    strapi.customFields.register({
+      name: 'veranstaltung-auswahl',
+      type: 'json',
+    });
+  },
 
     /**
    * An asynchronous bootstrap function that runs before

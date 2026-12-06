@@ -4,6 +4,7 @@ import veranstaltungSchema from '../components/komponenten/veranstaltung.json';
 
 type Attribut = {
   type: string;
+  customField?: string;
   component?: string;
   repeatable?: boolean;
   required?: boolean;
@@ -36,13 +37,13 @@ describe('Förderverein Veranstaltungen Schema', () => {
 describe('Komponente Veranstaltung', () => {
   const attribute = veranstaltungSchema.attributes as Record<string, Attribut>;
 
-  it('nutzt den Termineintrag als Pflicht-Termin.', () => {
+  it('legt keinen eigenen Termin an, sondern wählt ihn aus einem Terminplan aus.', () => {
     expect(attribute.Termin).toMatchObject({
-      type: 'component',
-      component: 'komponenten.termineintrag',
-      repeatable: false,
+      type: 'customField',
+      customField: 'global::veranstaltung-auswahl',
       required: true,
     });
+    expect(attribute).not.toHaveProperty('Termin.component');
   });
 
   it('hat ein einzelnes Bild und eine Beschreibung.', () => {

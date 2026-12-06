@@ -147,6 +147,22 @@ export function alleTermine(terminplan) {
     return out;
 }
 
+/**
+ * Löst eine im CMS getroffene Auswahl "Veranstaltung aus Terminplan"
+ * ({ terminplanId, jahr, datum, thema }) zum aktuellen Termineintrag auf.
+ * Terminplan über documentId (Fallback: Jahr), Termin über Datum + Thema.
+ * Gibt null zurück, wenn der Termin nicht (mehr) existiert.
+ */
+export function findeVeranstaltung(terminplaene, auswahl) {
+    if (!auswahl?.datum || !auswahl?.thema) return null;
+    const plan =
+        terminplaene.find((p) => p?.documentId && p.documentId === auswahl.terminplanId) ??
+        terminplaene.find((p) => auswahl.jahr && String(p?.Jahr) === String(auswahl.jahr));
+    if (!plan) return null;
+    const gesucht = dedupeSchluessel({ Datum: auswahl.datum, Thema: auswahl.thema });
+    return termineAusBereich(plan, "Veranstaltungen").find((t) => dedupeSchluessel(t) === gesucht) ?? null;
+}
+
 /** "2026-08-21" → Date in lokaler Zeit (ohne UTC-Verschiebung). */
 export function datumAusIso(iso) {
     const m = String(iso ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/);

@@ -2,14 +2,13 @@
   "collectionName": "components_komponenten_veranstaltungen",
   "info": {
     "displayName": "Veranstaltung",
-    "description": "Eine Veranstaltung mit Termin, Bild und Beschreibung"
+    "description": "Verweis auf eine Veranstaltung aus einem Terminplan, ergänzt um Bild und Beschreibung"
   },
   "options": {},
   "attributes": {
     "Termin": {
-      "type": "component",
-      "component": "komponenten.termineintrag",
-      "repeatable": false,
+      "type": "customField",
+      "customField": "global::veranstaltung-auswahl",
       "required": true
     },
     "Bild": {

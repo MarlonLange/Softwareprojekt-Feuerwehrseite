@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import {
   datumAusIso,
   extractArray,
+  findeVeranstaltung,
   formatiereUhrzeit,
   roh,
   setupStrapiClient,
@@ -11,6 +12,7 @@ import {
 const client = setupStrapiClient()
 
 const page = ref(null)
+const terminplaene = ref([])
 const loading = ref(true)
 const errorMsg = ref('')
 
@@ -31,12 +33,27 @@ function heuteOhneUhrzeit() {
   return new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate())
 }
 
-/** Veranstaltungen aus dem CMS, interne Termine ausgeblendet. */
+/** JSON-Feld kann je nach Datenbank als Objekt oder String ankommen. */
+function parseAuswahl(wert) {
+  if (typeof wert !== 'string') return wert ?? null
+  try {
+    return JSON.parse(wert)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Veranstaltungen der Seite: Termindaten kommen aus dem im CMS ausgewählten
+ * Eintrag des Terminplans, Bild und Beschreibung von der Seite selbst.
+ * Nicht (mehr) auffindbare und interne Termine werden ausgeblendet.
+ */
 const veranstaltungen = computed(() =>
   extractArray(page.value?.Veranstaltungen)
     .map(roh)
     .map((v, i) => {
-      const termin = roh(v?.Termin) ?? {}
+      const termin = findeVeranstaltung(terminplaene.value, parseAuswahl(v?.Termin))
+      if (!termin) return null
       const bild = roh(v?.Bild?.data ?? v?.Bild)
       return {
         id: v?.id ?? i,
@@ -52,7 +69,7 @@ const veranstaltungen = computed(() =>
         bildAlt: bild?.alternativeText || termin.Thema || 'Veranstaltungsbild',
       }
     })
-    .filter((v) => v.datum && !v.intern),
+    .filter((v) => v && v.datum && !v.intern),
 )
 
 const kommende = computed(() =>
@@ -88,13 +105,21 @@ async function load() {
   }
 
   try {
-    const res = await client.single('foerderverein-veranstaltung').find({
-      populate: {
-        Seitentitel: true,
-        Veranstaltungen: { populate: { Termin: true, Bild: true } },
-      },
-    })
-    page.value = roh(res?.data)
+    const [seite, plaene] = await Promise.all([
+      client.single('foerderverein-veranstaltung').find({
+        populate: {
+          Seitentitel: true,
+          Veranstaltungen: { populate: { Bild: true } },
+        },
+      }),
+      client.collection('terminplans').find({
+        fields: ['Jahr'],
+        populate: { Veranstaltungen: true },
+        pagination: { pageSize: 100 },
+      }),
+    ])
+    page.value = roh(seite?.data)
+    terminplaene.value = extractArray(plaene).map(roh).filter(Boolean)
   } catch (e) {
     console.error('Fehler beim Laden der Veranstaltungen:', e)
     errorMsg.value = 'Die Veranstaltungen konnten nicht geladen werden.'
