@@ -516,6 +516,80 @@ export interface ApiDatenschutzerklaerungDatenschutzerklaerung
   };
 }
 
+export interface ApiEinsatzEinsatz extends Struct.CollectionTypeSchema {
+  collectionName: 'einsaetze';
+  info: {
+    description: 'Eins\u00E4tze der Einsatzabteilung (Seite "Einsatzchronik"). Datenschutz: keine Namen, Hausnummern, Kennzeichen oder Angaben zu Verletzten eintragen; nur Fotos ohne erkennbare Personen und Kennzeichen hochladen.';
+    displayName: 'Einsatz';
+    pluralName: 'einsaetze';
+    singularName: 'einsatz';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    Alarmierungszeit: Schema.Attribute.Time & Schema.Attribute.Required;
+    Bericht: Schema.Attribute.Text;
+    Bilder: Schema.Attribute.Media<'images', true>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    Datum: Schema.Attribute.Date & Schema.Attribute.Required;
+    Einsatzart: Schema.Attribute.Enumeration<
+      ['Brandeinsatz', 'Technische Hilfeleistung', 'ABC-Einsatz']
+    > &
+      Schema.Attribute.Required;
+    EinsatzdauerMinuten: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 10080;
+          min: 1;
+        },
+        number
+      >;
+    Einsatznummer: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 30;
+      }>;
+    Einsatzort: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 80;
+      }>;
+    Fahrzeuge: Schema.Attribute.Component<'komponenten.einsatzfahrzeug', true> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    Kurzbeschreibung: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::einsatz.einsatz'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    Slug: Schema.Attribute.UID<'Einsatznummer'> & Schema.Attribute.Required;
+    Stichwort: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 20;
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiFoerdervereinVeranstaltungFoerdervereinVeranstaltung
   extends Struct.SingleTypeSchema {
   collectionName: 'foerderverein_veranstaltungen';
@@ -1521,6 +1595,7 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::datenschutzerklaerung.datenschutzerklaerung': ApiDatenschutzerklaerungDatenschutzerklaerung;
+      'api::einsatz.einsatz': ApiEinsatzEinsatz;
       'api::foerderverein-veranstaltung.foerderverein-veranstaltung': ApiFoerdervereinVeranstaltungFoerdervereinVeranstaltung;
       'api::historie.historie': ApiHistorieHistorie;
       'api::homepage.homepage': ApiHomepageHomepage;

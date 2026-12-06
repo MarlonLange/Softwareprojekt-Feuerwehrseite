@@ -1,0 +1,103 @@
+/* einsaetze.css – gemeinsame Styles für die Einsatzchronik */
+
+/* Farben je Einsatzart: Brand rot, THL blau, ABC gelb */
+.art-brand {
+  --art-farbe: #dc2626;
+  --art-hell: #fee2e2;
+  --art-text: #991b1b;
+}
+
+.art-thl {
+  --art-farbe: #2563eb;
+  --art-hell: #dbeafe;
+  --art-text: #1e40af;
+}
+
+.art-abc {
+  --art-farbe: #eab308;
+  --art-hell: #fef9c3;
+  --art-text: #854d0e;
+}
+
+.art-sonstige {
+  --art-farbe: #6b7280;
+  --art-hell: #e5e7eb;
+  --art-text: #374151;
+}
+
+.art-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  background: var(--art-hell);
+  color: var(--art-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.art-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--art-hell);
+  box-shadow: inset 0 0 0 2px var(--art-farbe);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.stichwort {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 0.15rem 0.5rem;
+  background: var(--art-farbe);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Gelb braucht dunkle Schrift für ausreichenden Kontrast */
+.art-abc .stichwort,
+.stichwort.art-abc {
+  color: #422006;
+}
+
+.fahrzeug-liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fahrzeug-liste li {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  background: #f9fafb;
+}
+
+.datenschutz-hinweis {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 12px;
+  background: #f3f4f6;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

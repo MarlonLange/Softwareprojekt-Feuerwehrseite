@@ -2,6 +2,7 @@ import type { Core } from '@strapi/strapi';
 import type { UID } from '@strapi/types';
 import { Input } from '@strapi/types/dist/modules/documents/params/data';
 import { terminplanDefault, terminplanFarbschemaDefault } from './fixtures/terminplan';
+import { einsatzBeispiel } from './fixtures/einsatz';
 
 export async function dokument_anlegen<T extends UID.ContentType>(
   api_endpunkt: T,
@@ -194,6 +195,11 @@ export default {
         },
       ],
     });
+
+    await collection_fixture_laden(
+      'api::einsatz.einsatz',
+      einsatzBeispiel as Input<'api::einsatz.einsatz'>
+    );
 
     await single_type_fixture_laden("api::ueber-uns-einsatzabteilung.ueber-uns-einsatzabteilung", {
         Seitentitel: {

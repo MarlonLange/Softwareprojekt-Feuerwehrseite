@@ -4,7 +4,11 @@ import { useRoute } from "vue-router"
 import AppFooter from "@/appFooter.vue"
 
 const route = useRoute()
-const activeIndex = computed(() => route.path)
+// Detailseiten (z. B. ein einzelner Einsatz) markieren ihren übergeordneten Menüpunkt
+const MENUE_MIT_DETAILSEITEN = ["/einsatzabteilung/einsatzchronik", "/foerderverein/unsere-projekte"]
+const activeIndex = computed(
+  () => MENUE_MIT_DETAILSEITEN.find((pfad) => route.path.startsWith(`${pfad}/`)) ?? route.path
+)
 
 const mobileNavOpen = ref(false)
 const menuButtonRef = ref(null)
@@ -103,7 +107,7 @@ function onDrawerClosed() {
           <el-sub-menu index="1">
             <template #title>Einsatzabteilung</template>
             <el-menu-item index="/einsatzabteilung/dienstplan">Dienstplan</el-menu-item>
-            <el-menu-item index="1-4" disabled>Einsatzchronik</el-menu-item>
+            <el-menu-item index="/einsatzabteilung/einsatzchronik">Einsatzchronik</el-menu-item>
             <el-menu-item index="1-5" disabled>Aktuelles</el-menu-item>
             <el-menu-item index="/ueberUns/einsatzabteilung">Über uns</el-menu-item> 
           </el-sub-menu>
@@ -181,7 +185,9 @@ function onDrawerClosed() {
                 <router-link to="/einsatzabteilung/dienstplan" class="drawer-link" @click="closeMobileNav">
                   Dienstplan
                 </router-link>
-                <span class="drawer-link is-disabled" aria-disabled="true">Einsatzchronik <em class="soon">bald</em></span>
+                <router-link to="/einsatzabteilung/einsatzchronik" class="drawer-link" @click="closeMobileNav">
+                  Einsatzchronik
+                </router-link>
                 <span class="drawer-link is-disabled" aria-disabled="true">Aktuelles <em class="soon">bald</em></span>
                 <router-link to="/ueberUns/einsatzabteilung" class="drawer-link" @click="closeMobileNav">
                   Über uns
