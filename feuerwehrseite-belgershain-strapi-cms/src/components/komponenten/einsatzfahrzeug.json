@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_komponenten_einsatzfahrzeuge",
+  "info": {
+    "displayName": "Einsatzfahrzeug",
+    "description": "Bei einem Einsatz eingesetztes Fahrzeug, z. B. \"LF 10\""
+  },
+  "options": {},
+  "attributes": {
+    "Bezeichnung": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  },
+  "config": {}
+}

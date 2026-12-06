@@ -79,6 +79,21 @@ export interface KomponentenDokument extends Struct.ComponentSchema {
   };
 }
 
+export interface KomponentenEinsatzfahrzeug extends Struct.ComponentSchema {
+  collectionName: 'components_komponenten_einsatzfahrzeuge';
+  info: {
+    description: 'Bei einem Einsatz eingesetztes Fahrzeug, z. B. "LF 10"';
+    displayName: 'Einsatzfahrzeug';
+  };
+  attributes: {
+    Bezeichnung: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 40;
+      }>;
+  };
+}
+
 export interface KomponentenFarbschema extends Struct.ComponentSchema {
   collectionName: 'components_komponenten_farbschemas';
   info: {
@@ -304,6 +319,7 @@ declare module '@strapi/strapi' {
       'komponenten.dienstplan-aktive': KomponentenDienstplanAktive;
       'komponenten.dienstplan-jugend': KomponentenDienstplanJugend;
       'komponenten.dokument': KomponentenDokument;
+      'komponenten.einsatzfahrzeug': KomponentenEinsatzfahrzeug;
       'komponenten.farbschema': KomponentenFarbschema;
       'komponenten.kontaktperson': KomponentenKontaktperson;
       'komponenten.nur-textabschnitte': KomponentenNurTextabschnitte;

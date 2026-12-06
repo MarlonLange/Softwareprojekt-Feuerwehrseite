@@ -2,6 +2,8 @@ import start from './components/start.vue'
 import login from './components/login.vue'
 import dienstplan from './components/einsatzabteilung/dienstplan.vue'
 import dienstplanJugend from './components/jugendfeuerwehr/dienstplan.vue'
+import einsatzchronik from './components/einsatzabteilung/einsatzchronik.vue'
+import einsatz from './components/einsatzabteilung/einsatz.vue'
 import kontakt from './components/kontakt.vue'
 import impressum from './components/impressum.vue'
 import datenschutzerklaerung from './components/datenschutzerklaerung.vue'
@@ -19,6 +21,8 @@ export default [
   { path: '/', component: start},
   { path: '/login', component: login },
   { path: '/einsatzabteilung/dienstplan', component: dienstplan },
+  { path: '/einsatzabteilung/einsatzchronik', component: einsatzchronik },
+  { path: '/einsatzabteilung/einsatzchronik/:slug', component: einsatz },
   { path: '/jugendfeuerwehr/dienstplan', component: dienstplanJugend },
   { path: '/kontakt', component: kontakt },
   { path: '/impressum', component: impressum },
